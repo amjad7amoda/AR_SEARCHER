@@ -1,0 +1,12 @@
+test,status
+static,PASS
+rotation,PASS
+tilt_tracking,FAIL
+scale_tracking,PASS
+occlusion,PASS
+lighting,PASS
+blur,PASS
+voting,PASS
+negatives,FAIL
+recovery,PASS
+replacement,NOT VERIFIED
