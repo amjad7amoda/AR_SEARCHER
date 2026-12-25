@@ -7,37 +7,9 @@ from wordsearch.tracking.states import TrackingState
 from wordsearch.utils.geometry import planar_centers
 
 
-def draw_corners(out, quad, ids, bottom, mirror, occluded):
-    """Keep labels upright and attached to tracked vertices, even in mirror mode."""
-    height, width = out.shape[:2]
-    points = quad.copy()
-    if mirror:
-        points[:, 0] = width - 1 - points[:, 0]
-    radius = int(np.clip(round(min(height, width) * .019), 9, 28))
-    if min(bottom, width) <= 2 * radius + 4:
-        return
-    navy = (80, 48, 23)
-    corners = ((0, 0), (0, -1), (-1, -1), (-1, 0))
-    for number, point, cell in zip(ids, points, corners):
-        if occluded is not None and occluded[cell]:
-            continue
-        x, y = point
-        if not (0 <= x < width and 0 <= y < height):
-            continue
-        badge = np.clip(point, radius + 1, (width - radius - 2, bottom - radius - 2))
-        bx, by = pos = tuple(np.rint(badge).astype(int))
-        cv2.circle(out, pos, radius, navy, -1, cv2.LINE_AA)
-        font = cv2.FONT_HERSHEY_SIMPLEX
-        scale, stroke = radius / 19, max(1, round(radius / 8))
-        label = str(number)
-        (w, h), _ = cv2.getTextSize(label, font, scale, stroke)
-        cv2.putText(out, label, (bx - w // 2, by + h // 2), font, scale, (255, 255, 255), stroke, cv2.LINE_AA)
-
-
 class WordOverlay:
 
-    def __init__(self, selected=None):
-        self.selected = selected
+    def __init__(self):
         self.board_id = None
         self.quad = self.canvas = self.results = None
 
@@ -49,8 +21,6 @@ class WordOverlay:
         centers = planar_centers(tracker.measured, tracker.bounds, rows, cols, cell)
         width = max(2, round(cell * 0.34))
         for i, result in enumerate(tracker.results.values()):
-            if self.selected is not None and i != self.selected:
-                continue
             color = AR_COLORS[i % len(AR_COLORS)]
             opacity = 84 if result["status"] == "uncertain" else 120
             for hit in result["matches"]:
@@ -84,7 +54,5 @@ class WordOverlay:
 
         if mirror:
             out = cv2.flip(out, 1)
-        bottom = status_bar(out, tracker, elapsed_ms, debug)
-        if self.quad is not None:
-            draw_corners(out, self.quad, tracker.corner_ids, bottom, mirror, tracker.occluded)
+        status_bar(out, tracker, elapsed_ms, debug)
         return out

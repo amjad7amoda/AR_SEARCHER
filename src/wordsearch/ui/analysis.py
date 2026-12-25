@@ -14,33 +14,15 @@ from PySide6.QtWidgets import (
 from wordsearch import use_backend
 from wordsearch.detection.layout import sampling_grid
 from wordsearch.detection.perspective import warp_grid
-from wordsearch.recognition.segmentation import prepare_cells, get_cells, normalize_letter
-from wordsearch.arabic.marks import split_arabic_letter
+from wordsearch.recognition.segmentation import prepare_cells
 from wordsearch.preprocessing.thresholding import grid_binary_mask, threshold_cell
 from .diagnostics import number
 from .widgets import Canvas, choices, label
 
 
-AR_LABELS = {
-    "Source": "المصدر", "Type": "النوع", "File size": "حجم الملف",
-    "Resolution": "الأبعاد", "Format": "التنسيق", "Source FPS": "معدل الإطارات",
-    "Horizontal flip": "الانعكاس الأفقي", "Duration": "المدة", "Frame": "الإطار",
-    "Position (nominal)": "الوقت التقريبي", "Stabilization pass": "تمرير الصورة",
-    "State": "الحالة", "Reason": "السبب", "Visible area": "الجزء الظاهر",
-    "Sharpness": "الحدّة", "Inliers": "النقاط المتوافقة", "Projection error": "خطأ الإسقاط",
-    "Occluded cells": "الخلايا المحجوبة", "Stable frames": "الإطارات المستقرّة",
-    "Track age": "عمر التتبّع", "Detections": "مرات الكشف", "Reads": "القراءات",
-    "Searches": "مرات البحث", "Votes": "التصويت", "Last read": "آخر قراءة",
-    "Accepted frame": "الإطار المعتمد", "Rotation": "الدوران", "Cell width": "عرض الخلية",
-    "Frames by state": "الإطارات حسب الحالة", "Read": "القراءة", "Prep": "التحضير",
-    "Detect": "الكشف", "Flow": "التدفّق", "Update": "التحديث", "Search": "البحث",
-    "Tracker": "التتبّع", "Overlay": "الإسقاط", "Total": "المجموع",
-}
-
-
-def table(rows, arabic=False):
+def table(rows):
     cells = "".join(
-        f"<tr><td>{escape(AR_LABELS.get(key, key) if arabic else key)}</td><td><b>{escape(str(value))}</b></td></tr>"
+        f"<tr><td>{escape(str(key))}</td><td><b>{escape(str(value))}</b></td></tr>"
         for key, value in rows.items())
     return f'<table width="100%" cellpadding="6">{cells}</table>'
 
@@ -84,8 +66,6 @@ class Timeline(QWidget):
 
 
 class Grid(QWidget):
-    arabic = False
-
     def __init__(self):
         super().__init__()
         layout = QVBoxLayout(self)
@@ -93,18 +73,14 @@ class Grid(QWidget):
         self.summary.setWordWrap(True)
         layout.addWidget(self.summary)
         self.cells = QTableWidget()
-        self.cells.setLayoutDirection(Qt.LeftToRight)
         self.cells.setEditTriggers(QAbstractItemView.NoEditTriggers)
         self.cells.setSelectionMode(QAbstractItemView.SingleSelection)
         self.cells.currentCellChanged.connect(self.inspect)
         self.cells.horizontalHeader().setSectionResizeMode(QHeaderView.Stretch)
-        self.cells.horizontalHeader().setMinimumSectionSize(18)
-        self.cells.verticalHeader().setMinimumSectionSize(21)
-        self.cells.verticalHeader().setSectionResizeMode(QHeaderView.Stretch)
+        self.cells.horizontalHeader().setMinimumSectionSize(26)
         layout.addWidget(self.cells)
         self.details = label("")
         self.details.setWordWrap(True)
-        self.details.setMinimumHeight(54)
         layout.addWidget(self.details)
         self.matrix = None
 
@@ -114,7 +90,7 @@ class Grid(QWidget):
             self.matrix = None
             self.cells.setRowCount(0)
             self.cells.setColumnCount(0)
-            self.summary.setText("بانتظار قراءة الشبكة" if self.arabic else "Waiting for an accepted grid.")
+            self.summary.setText("Waiting for an accepted grid.")
             self.details.clear()
             return
         if matrix is self.matrix:
@@ -122,9 +98,6 @@ class Grid(QWidget):
         self.matrix, self.confidence, self.margins, self.candidates = reading
         self.summary.setText(f"Mean confidence {confidence.mean():.1%}   ·   "
                              f"Unknown {int((matrix == '?').sum())}   ·   Select a cell")
-        if self.arabic:
-            self.summary.setText(f"متوسط الثقة {confidence.mean():.1%}   ·   "
-                                 f"غير مقروء {int((matrix == '?').sum())}   ·   اختر خلية")
         rows, cols = matrix.shape
         self.cells.setRowCount(rows)
         self.cells.setColumnCount(cols)
@@ -144,10 +117,6 @@ class Grid(QWidget):
             return
         pos = row, col
         options = "    ".join(f"{v['letter']} {v['score']:.3f}" for v in self.candidates[pos])
-        if self.arabic:
-            self.details.setText(f"صف {row+1} عمود {col+1}   ·   الثقة {self.confidence[pos]:.1%}"
-                                 f"   ·   الفارق {self.margins[pos]:.3f}\nالمرشّحات   {options or '—'}")
-            return
         self.details.setText(f"R{row+1} C{col+1}   ·   Confidence {self.confidence[pos]:.1%}"
                              f"   ·   Margin {self.margins[pos]:.3f}\nCandidates   {options or '—'}")
 
@@ -157,9 +126,8 @@ class Signals(QObject):
 
 
 class Preview(QRunnable):
-    def __init__(self, signals, key, backend, data, arabic):
+    def __init__(self, signals, key, backend, data):
         super().__init__()
-        self.arabic = arabic
         self.signals, self.key, self.backend, self.data = signals, key, backend, data
 
     def run(self):
@@ -176,20 +144,9 @@ class Preview(QRunnable):
                     gray = cv2.cvtColor(frame, cv2.COLOR_BGR2GRAY)
                     frame = warp_grid(gray, data.quad, cols * cell, rows * cell)[0]
                     if mode >= 5:
-                        if self.arabic and data.media.get("Bilateral"):
-                            frame = cv2.bilateralFilter(frame, 5, 25, 25)
                         frame = sampling_grid(dict(warped=frame, measured=measured, cell=cell))
                         if mode == 6:
-                            if self.arabic:
-                                frame = np.rot90(frame, rotation or 0)
-                                rotation = 0
-                                rows, cols = (length // cell for length in frame.shape)
-                                bodies = [split_arabic_letter(tile)[0]
-                                          for tile in get_cells(frame, rows, cols, cell)]
-                                shapes = np.array([normalize_letter(b, b)[0] for b in bodies])
-                                shapes = shapes.reshape(rows, cols, *shapes.shape[1:])
-                            else:
-                                shapes, _ = prepare_cells(frame, rows, cols, cell)
+                            shapes, _ = prepare_cells(frame, rows, cols, cell)
                             tiles = np.block([list(row) for row in shapes])
                             frame = cv2.normalize(tiles, None, 0, 255, cv2.NORM_MINMAX, cv2.CV_8U)
                         frame = np.ascontiguousarray(np.rot90(frame, rotation or 0))
@@ -234,7 +191,7 @@ class Stages(QWidget):
             return
         self.busy = True
         key = self.token, self.mode.checkedId(), self.data.index
-        self.pool.start(Preview(self.signals, key, self.backend, self.data, self.arabic))
+        self.pool.start(Preview(self.signals, key, self.backend, self.data))
 
     def done(self, key, image, message):
         self.busy = False
@@ -275,14 +232,7 @@ class Analysis(QStackedWidget):
         self.currentChanged.connect(self.refresh)
         self.data = None
 
-    def reset(self, backend, arabic=False):
-        self.arabic = self.grid.arabic = self.stages.arabic = arabic
-        for i, (en, ar) in enumerate(zip(("Time", "Inliers", "Visible", "Error", "Sharpness"),
-                                        ("الزمن", "النقاط", "الظهور", "الخطأ", "الحدّة"))):
-            self.series.button(i).setText(ar if arabic else en)
-        for i, (en, ar) in enumerate(zip(("Input", "Gray", "Mask", "Otsu", "Warp", "OCR", "Cells"),
-                                        ("دخل", "رمادي", "قناع", "أوتسو", "تقويم", "قراءة", "خلايا"))):
-            self.stages.mode.button(i).setText(ar if arabic else en)
+    def reset(self, backend):
         self.data = None
         self.stages.reset()
         self.stages.backend = backend
@@ -298,27 +248,22 @@ class Analysis(QStackedWidget):
             return
         page = self.currentWidget()
         if page is self.media:
-            report(page, ("<h3>تفاصيل المصدر</h3>" if self.arabic else "<h3>Source details</h3>") + table(data.media, self.arabic))
+            report(page, "<h3>Source details</h3>" + table(data.media))
         elif page is self.grid:
             page.display(data.reading)
         elif page is self.stages:
             page.data = data
             page.request()
         elif page is self.tracking:
-            report(page, ("<h3>تتبّع الرقعة</h3>" if self.arabic else "<h3>Grid tracking</h3>") + table(data.tracking, self.arabic))
+            report(page, "<h3>Grid tracking</h3>" + table(data.tracking))
         elif self.currentIndex() == 5:
             series = self.series.checkedId()
             self.chart.values = [row[series] for row in data.history]
             self.chart.unit = ("ms", "", "%", "px", "")[series]
             self.chart.update()
-            rows = "".join(f"<tr><td>{AR_LABELS.get(key, key) if self.arabic else key}</td><td>{number(now)}</td>"
+            rows = "".join(f"<tr><td>{key}</td><td>{number(now)}</td>"
                            f"<td>{avg:.2f}</td><td>{n}</td></tr>"
                            for key, (now, avg, n) in data.timings.items())
-            if self.arabic:
-                report(self.times, '<h3>أزمنة المعالجة بالميلي ثانية</h3><table width="100%" cellpadding="4">'
-                       '<tr><th>المرحلة</th><th>الآن</th><th>المتوسط</th><th>المرات</th></tr>' + rows +
-                       '</table><p>يشمل المجموع القراءة والتتبّع والإسقاط. يعتمد متوسط كل مرحلة على الإطارات التي نُفّذت فيها.</p>')
-                return
             report(self.times, '<h3>Pipeline time · ms</h3><table width="100%" cellpadding="4">'
                    '<tr><th>Stage</th><th>Now</th><th>Mean</th><th>Runs</th></tr>' + rows +
                    '</table><p>Total includes read, tracker and overlay. Tracker includes its '

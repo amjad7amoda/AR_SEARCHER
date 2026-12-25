@@ -16,7 +16,7 @@ from wordsearch.tracking.tracker import GridTracker
 from wordsearch.tracking.tracker import track_board
 
 
-def run_ar_wordsearch(source=0, words_path=Path("data/words.txt"), *, mirror=False, correct=False,
+def run_ar_wordsearch(source=0, words_path=Path("data/words.txt"), *, mirror=False,
                       debug=False, display=True, max_frames=None, analyze=False):
 
     words = load_words(words_path)
@@ -55,9 +55,10 @@ def run_ar_wordsearch(source=0, words_path=Path("data/words.txt"), *, mirror=Fal
                 if not ok:
                     break
                 started = time.perf_counter()
-                raw_frame = frame
-                if correct:
-                    frame = cv2.flip(frame, 1)
+                # Iriun on camera 0 delivers mirrored text. Keep tracking and drawing aligned.
+                if source == 0:
+                    raw_frame = frame
+                    frame = cv2.flip(raw_frame, 1)
                 tracker, metrics = track_board(frame, tracker)
                 rendering = time.perf_counter()
                 last_view = overlay.draw(frame, tracker, frame_ms or metrics["ms"], debug, mirror=mirror)
@@ -86,18 +87,10 @@ def run_ar_wordsearch(source=0, words_path=Path("data/words.txt"), *, mirror=Fal
                 paused = False
             if key == ord("d"):
                 debug = not debug
-            if key in (ord("m"), ord("M")):
-                mirror = not mirror
-                if paused:
-                    last_view = overlay.draw(frame, tracker, frame_ms, debug, mirror=mirror)
-            if key in (ord("u"), ord("U")):
-                correct = not correct
-                tracker.reset()
-                overlay = WordOverlay()
-                paused = False
-            if stream.source_type == "camera" and debug and key == ord("b"):
+            # Iriun diagnostic only. Save the camera input before any display overlay.
+            if source == 0 and debug and key == ord("u"):
                 SNAPSHOT_DIR.mkdir(parents=True, exist_ok=True)
-                path = SNAPSHOT_DIR / f"camera_raw_{time.time_ns()}.png"
+                path = SNAPSHOT_DIR / f"iriun_raw_{time.time_ns()}.png"
                 print(path if cv2.imwrite(str(path), raw_frame) else "RAW save failed")
                 found = sum(v["found"] for v in (tracker.results or {}).values())
                 print("Input WxH", frame.shape[1::-1], "grid", (tracker.rows, tracker.cols),
@@ -112,7 +105,7 @@ def run_ar_wordsearch(source=0, words_path=Path("data/words.txt"), *, mirror=Fal
                     patch, _, _ = warp_grid(gray, tracker.quad, tracker.cols * tracker.cell,
                                             tracker.rows * tracker.cell)
                     grid = sampling_grid(dict(warped=patch, measured=tracker.measured, cell=tracker.cell))
-                    for label, sample in (("Current", grid), ("Flipped", cv2.flip(grid, 1))):
+                    for label, sample in (("Corrected", grid), ("Raw orientation", cv2.flip(grid, 1))):
                         result = recognize_board(sample, tracker.words, tracker.cell)
                         print(label, "found/exact", result["score"][:2], "rotation", result["rotation"])
             if key == ord("s"):

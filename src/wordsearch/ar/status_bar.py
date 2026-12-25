@@ -1,21 +1,7 @@
-from functools import lru_cache
 import cv2
 import numpy as np
 from wordsearch.config import AR_COLORS
 from wordsearch.tracking.states import TrackingState
-
-
-@lru_cache(maxsize=256)
-def _arabic_chip(text, height):
-    """Render shaped Unicode once per word and size. OpenCV fonts are ASCII-only."""
-    from PIL import Image, ImageDraw, ImageFont
-    from wordsearch.arabic.reader import arabic_font_paths
-
-    font = ImageFont.truetype(str(arabic_font_paths()[0]), round(height * .76))
-    x, y, right, bottom = font.getbbox(text)
-    mask = Image.new("L", (right-x, bottom-y))
-    ImageDraw.Draw(mask).text((-x, -y), text, font=font, fill=255)
-    return np.asarray(mask, dtype=np.float32)[..., None] / 255
 
 
 def status_bar(out, tracker, elapsed_ms, debug):
@@ -41,8 +27,7 @@ def status_bar(out, tracker, elapsed_ms, debug):
     items = []
     x, row = 8, len(lines)
     for word, color in chips:
-        size = (cv2.getTextSize(word, font, scale, 1)[0][0] if word.isascii()
-                else _arabic_chip(word, row_height).shape[1]) + 16
+        size = cv2.getTextSize(word, font, scale, 1)[0][0] + 16
         if x > 8 and x + size > out.shape[1] - 8:
             x, row = 8, row + 1
         items.append((word, color, x, row))
@@ -52,13 +37,5 @@ def status_bar(out, tracker, elapsed_ms, debug):
     cv2.rectangle(out, (0, top), (out.shape[1] - 1, out.shape[0] - 1), (42, 30, 22), -1)
     items[:0] = [(label, color, 8, i) for i, (label, color) in enumerate(lines)]
     for label, color, x, row in items:
-        y = top + row * row_height
-        if label.isascii():
-            cv2.putText(out, label, (x, y + row_height - 2), font, scale, color, 1, cv2.LINE_AA)
-        else:
-            mask = _arabic_chip(label, row_height)
-            y += max(0, (row_height - len(mask)) // 2)
-            region = out[y:y + len(mask), x:x + mask.shape[1]]
-            alpha = mask[:region.shape[0], :region.shape[1]]
-            region[:] = region * (1 - alpha) + alpha * color
-    return top
+        cv2.putText(out, label, (x, top + (row + 1) * row_height - 2),
+                    font, scale, color, 1, cv2.LINE_AA)

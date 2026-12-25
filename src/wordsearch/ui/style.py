@@ -39,16 +39,11 @@ def glass_style(dark):
     QLabel#tag {{ color: {muted}; font-weight: 600; font-size: 13px; }}
     QLabel#muted {{ color: {muted}; font-size: 13px; }}
     QLabel#error {{ color: {error}; font-weight: 600; }}
-    QPushButton, QLineEdit, QPlainTextEdit, QListWidget, QComboBox, QFrame#segments {{
+    QPushButton, QLineEdit, QPlainTextEdit, QListWidget, QSpinBox, QFrame#segments {{
         background: {field}; border: 1px solid {line}; border-top-color: {edge};
         border-radius: 12px; padding: 9px; selection-background-color: #485e6c;
         selection-color: white;
     }}
-    QComboBox QAbstractItemView {{
-        background: {"#25313b" if dark else "#ffffff"}; selection-background-color: #485e6c;
-        selection-color: white; padding: 5px;
-    }}
-    QPushButton:checked {{ background: #326587; color: white; border-color: #92c9ea; }}
     QPushButton {{ padding: 9px 16px; border-radius: 18px; font-weight: 500; }}
     QFrame#segments {{ border-radius: 21px; padding: 0; }}
     QFrame#segments QPushButton {{
@@ -67,7 +62,7 @@ def glass_style(dark):
     QPushButton#primary:hover {{ background: #526977; }}
     QPushButton:disabled {{ color: {line}; background: transparent; }}
     QPushButton:focus, QFrame#segments QPushButton:focus, QPlainTextEdit:focus,
-    QLineEdit:focus, QComboBox:focus {{ border-color: {focus}; }}
+    QLineEdit:focus, QSpinBox:focus {{ border-color: {focus}; }}
     QListWidget {{ padding: 5px; outline: none; background: transparent; }}
     QListWidget::item {{ padding: 7px; border-bottom: 1px solid {line}; }}
     QListWidget::item:selected {{ background: {hover}; color: {ink}; }}

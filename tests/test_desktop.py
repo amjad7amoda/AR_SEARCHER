@@ -9,14 +9,11 @@ from unittest.mock import patch
 import cv2
 
 try:
-    from PySide6.QtTest import QTest
-    from PySide6.QtCore import Qt
     from PySide6.QtWidgets import QApplication, QFileDialog
 except ImportError:
     raise unittest.SkipTest("Install the desktop extra")
 
 from wordsearch import core
-from wordsearch.ui.cameras import linux_cameras
 from wordsearch.ui.window import Window
 
 
@@ -28,9 +25,6 @@ class DesktopTests(unittest.TestCase):
         cls.app = QApplication.instance() or QApplication([])
 
     def setUp(self):
-        scanner = patch("wordsearch.ui.settings.list_cameras", return_value=[(0, "Front"), (7, "USB")])
-        self.scan = scanner.start()
-        self.addCleanup(scanner.stop)
         self.w = Window()
         self.w.show()
         self.s = self.w.settings
@@ -60,8 +54,9 @@ class DesktopTests(unittest.TestCase):
                 self.assertIsNone(self.w.worker)
         with patch("cv2.VideoCapture") as capture:
             self.s.mode.button(2).click()
-            for i, index in enumerate((0, 7)):
-                self.s.device.setCurrentIndex(i)
+            self.s.index.setValue(7)
+            for i, index in enumerate((0, 1, 7)):
+                self.s.device.button(i).click()
                 self.assertEqual(self.s.session().source, index)
             self.s.file.path.setText("data/images/example_1.png")
             with self.assertRaises(ValueError):
@@ -73,30 +68,6 @@ class DesktopTests(unittest.TestCase):
                     self.s.session()
             self.s.editor.setPlainText(" cat\nCAT\n\nDog")
             self.assertEqual(self.s.session().words, ["CAT", "DOG"])
-            capture.assert_not_called()
-
-    def test_linux_camera_nodes(self):
-        with TemporaryDirectory() as folder:
-            root = Path(folder)
-            for i, caps in [(10, ":capture:"), (11, ":"), (2, ":video_output:")]:
-                node = root / f"video{i}"
-                node.mkdir()
-                (node / "name").write_text(f"Device {i}")
-                (node / "dev").write_text(f"81:{i}")
-                (root / f"c81:{i}").write_text(f"E:ID_V4L_CAPABILITIES={caps}")
-            self.assertEqual(linux_cameras(root, root), [(2, "Device 2"), (10, "Device 10")])
-
-    def test_refresh(self):
-        with patch("cv2.VideoCapture") as capture:
-            self.s.mode.button(2).click()
-            self.s.device.setCurrentIndex(1)
-            self.scan.return_value = [(7, "USB")]
-            self.s.scan_button.click()
-            self.assertEqual(self.s.session().source, 7)
-            self.scan.return_value = []
-            self.s.scan_button.click()
-            self.s.start.click()
-            self.assertTrue(self.s.error.text())
             capture.assert_not_called()
 
     def test_corrupt_files(self):
@@ -153,24 +124,12 @@ class DesktopTests(unittest.TestCase):
     def test_camera_orientation_and_release(self):
         self.s.mode.button(2).click()
         image = cv2.imread("data/images/example_1.png")
-        for index in (0, 7):
+        for index in (0, 1):
             with patch("cv2.VideoCapture") as capture:
                 capture.return_value.read.return_value = (True, cv2.flip(image, 1) if not index else image)
-                self.s.device.setCurrentIndex(self.s.device.findData(index))
+                self.s.device.button(index).click()
                 self.s.start.click()
-                self.wait(lambda: self.w.view is not None)
-                self.assertEqual(self.w.view.diagnostics.media["Horizontal flip"], "No")
-                if not index:
-                    QTest.keyClick(self.w, Qt.Key_U)
-                    self.wait(lambda: self.w.view.diagnostics.media["Horizontal flip"] == "Yes")
-                self.wait(lambda: self.w.view.state == "TRACK")
-                self.w.pause.click()
-                before = self.w.canvas.image
-                QTest.keyClick(self.w, Qt.Key_M)
-                self.wait(self.w.mirror.isChecked)
-                self.assertNotEqual(before, self.w.canvas.image)
-                self.w.mirror.click()
-                self.assertEqual(before, self.w.canvas.image)
+                self.wait(lambda: self.w.view and self.w.view.state == "TRACK")
                 self.assertEqual(self.w.view.statuses.count("exact"), 8)
                 if index:
                     self.w.close()

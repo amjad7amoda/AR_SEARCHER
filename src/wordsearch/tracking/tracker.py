@@ -4,7 +4,6 @@ import cv2
 import numpy as np
 import time
 from wordsearch.config import ASPECT_WEIGHT
-from wordsearch.detection.corners import order_corners_stable
 from wordsearch.detection.layout import sampling_grid
 from wordsearch.detection.perspective import warp_grid
 from wordsearch.detection.pipeline import detect_grid
@@ -32,8 +31,6 @@ class GridTracker:
     def reset(self):
         self.state = TrackingState.SEARCH
         self.quad = self.points = self.previous = None
-        self.corner_ids = (1, 2, 3, 4)
-        self.recent_corners = None
         self.last_shape = None
         self.rows = self.cols = self.cell = 0
         self.rotation = self.matrix = self.results = self.reference = None
@@ -57,30 +54,16 @@ class GridTracker:
         cv2.fillConvexPoly(mask, np.round(self.quad * scale).astype(np.int32), 255)
         self.points = cv2.goodFeaturesToTrack(gray, 140, 0.015, 5, mask=mask, blockSize=5)
 
-    def locate(self, frame):
-        return detect_grid(frame)
-
     def detect(self, frame, gray, scale):
         self.detections += 1
-        grid, info = self.locate(frame)
+        grid, info = detect_grid(frame)
         if grid is None:
             self.reason = info["reason"]
             return
         self.quad = grid["quad"]
         layout = grid["layout"]
-        self.measured = layout.get("measured")
+        self.measured = layout["measured"]
         self.rows, self.cols, self.cell = layout["n_rows"], layout["n_cols"], layout["cell"]
-        # Match only the displayed IDs after a brief flow failure. The detector's
-        # quad and its cell map must stay in the same coordinate system.
-        if self.recent_corners is not None:
-            lost_at, shape, previous = self.recent_corners
-            if self.frame_count - lost_at <= 5 and shape == sorted((self.rows, self.cols)):
-                aligned = order_corners_stable(self.quad, previous)
-                edge = np.linalg.norm(previous - np.roll(previous, 1, axis=0), axis=1).mean()
-                if np.linalg.norm(aligned - previous, axis=1).max() < .6 * edge:
-                    start = int(np.argmin(np.linalg.norm(self.quad - aligned[0], axis=1)))
-                    self.corner_ids = tuple(np.roll(self.corner_ids, start))
-            self.recent_corners = None
         self.occluded = np.zeros((self.rows, self.cols), dtype=bool)
         self.board_id += 1
         self.previous = gray
@@ -170,16 +153,8 @@ class GridTracker:
         if turns % 2:
             ratios = 1 / ratios
         scores = match_grid(shapes, ratios, *get_templates(), ASPECT_WEIGHT)
-        self.vote(warped, signature, scores, np.any(shapes != 0, axis=(-2, -1)))
-
-    def classify(self, mean_scores, empty):
-        return classify_scores(mean_scores, empty)
-
-    def grid_bounds(self, warped):
-        return letter_grid_bounds(warped, self.rows, self.cols)
-
-    def vote(self, warped, signature, scores, valid):
         self.last_read_frame = self.frame_count
+        valid = np.any(shapes != 0, axis=(-2, -1))
         self.votes.append((scores, valid))
         if len(self.votes) < self.votes.maxlen:
             return
@@ -188,7 +163,7 @@ class GridTracker:
         counts = sum(mask.astype(int) for _, mask in self.votes)
         total = sum(values * mask[..., None] for values, mask in self.votes)
         mean_scores = total / np.maximum(counts[..., None], 1)
-        voted, confidence, margins, options = self.classify(mean_scores, counts < 3)
+        voted, confidence, margins, options = classify_scores(mean_scores, counts < 3)
         if np.mean(voted == "?") > 0.10:
             self.reason = "waiting for a more consistent read"
             return
@@ -212,7 +187,7 @@ class GridTracker:
         self.confidence, self.margins = confidence, margins
         self.candidates, self.mean_scores = options, mean_scores
         self.accepted_frame = self.frame_count
-        self.bounds = self.grid_bounds(warped)
+        self.bounds = letter_grid_bounds(warped, self.rows, self.cols)
         if self.reference is None:
             self.reference = signature
         self.state = TrackingState.TRACK
@@ -221,15 +196,8 @@ class GridTracker:
     def step(self, frame):
         start = time.perf_counter()
         self.frame_count += 1
-        if self.last_shape != frame.shape[:2]:
+        if self.state == TrackingState.LOST or self.last_shape != frame.shape[:2]:
             self.reset()
-        elif self.state == TrackingState.LOST:
-            previous = self.quad[np.argsort(self.corner_ids)]
-            shape = sorted((self.rows, self.cols))
-            changed = self.reason == "persistent board content change"
-            self.reset()
-            if not changed:
-                self.recent_corners = (self.frame_count, shape, previous)
         self.last_shape = frame.shape[:2]
         raw, small = prepare_frame(frame)
         scale = np.array([small.shape[1] / raw.shape[1], small.shape[0] / raw.shape[0]],
