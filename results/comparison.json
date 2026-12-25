@@ -1,0 +1,553 @@
+{
+  "data/t2_test/photo_1_2026-12-24_22-59-46.jpg": {
+    "design": "unsupported",
+    "parity": true,
+    "detected": true,
+    "shape": [
+      12,
+      12
+    ],
+    "rows": [
+      "PIDILJJJLIGW",
+      "LOMLLLWDPJML",
+      "LLWLLLLLWILG",
+      "GPLSLDMWLLGL",
+      "LLPSLWJLDLOM",
+      "PLLWGLLLLLUL",
+      "LWIOLEGPELLL",
+      "LPBULLLIIMLD",
+      "LDJMPLLEDWML",
+      "IPJPPLLLLLGS",
+      "DLLDLJUOLGSL",
+      "GLCSPLIGDILL"
+    ],
+    "status": {
+      "CAMERA": "not_found",
+      "PIXEL": "not_found",
+      "KERNEL": "not_found",
+      "FILTER": "not_found",
+      "CORNER": "not_found",
+      "VISION": "not_found",
+      "MATRIX": "not_found",
+      "EDGE": "uncertain",
+      "ROBOT": "not_found"
+    }
+  },
+  "data/t2_test/photo_2_2026-12-24_22-59-46.jpg": {
+    "design": "easy",
+    "parity": true,
+    "detected": true,
+    "shape": [
+      8,
+      8
+    ],
+    "rows": [
+      "CATBOOKT",
+      "HAPPYDOG",
+      "SUNTREEN",
+      "FAMILYOW",
+      "TABLEUOO",
+      "COMBRAIN",
+      "LIGHTHOU",
+      "PENHOUSE"
+    ],
+    "status": {
+      "CAT": "exact",
+      "BOOK": "exact",
+      "HAPPY": "exact",
+      "DOG": "exact",
+      "SUN": "exact",
+      "TREE": "exact",
+      "LIGHT": "exact",
+      "PEN": "exact"
+    },
+    "correct": 62,
+    "cells": 64,
+    "wrong_paths": []
+  },
+  "data/t2_test/photo_3_2026-12-24_22-59-46.jpg": {
+    "design": "easy",
+    "parity": true,
+    "detected": true,
+    "shape": [
+      8,
+      8
+    ],
+    "rows": [
+      "CATBOOKT",
+      "HAPPPDOG",
+      "SUNIREEN",
+      "FAUILYOW",
+      "TABUEUOO",
+      "COUBRAIN",
+      "LIGHTHOU",
+      "PENHOUSE"
+    ],
+    "status": {
+      "CAT": "exact",
+      "BOOK": "exact",
+      "HAPPY": "not_found",
+      "DOG": "exact",
+      "SUN": "exact",
+      "TREE": "not_found",
+      "LIGHT": "exact",
+      "PEN": "exact"
+    },
+    "correct": 57,
+    "cells": 64,
+    "wrong_paths": [
+      "HAPPY",
+      "TREE"
+    ]
+  },
+  "data/t2_test/photo_4_2026-12-24_22-59-46.jpg": {
+    "design": "reading",
+    "parity": true,
+    "detected": true,
+    "shape": [
+      11,
+      11
+    ],
+    "rows": [
+      "YEOPOETRYNL",
+      "RLAKYZYNJWA",
+      "AGURRVPOKJN",
+      "RSTAOLAVCNR",
+      "BKHMTRGEHOU",
+      "IXOKSVELAIO",
+      "LXROCLSWPTJ",
+      "EHBODSKKTCR",
+      "BLXBUWOXEIV",
+      "QAIXBPOBRFL",
+      "READRMBSEOA"
+    ],
+    "status": {
+      "READ": "exact",
+      "CHAPTER": "exact",
+      "JOURNAL": "exact",
+      "BOOKMARK": "exact",
+      "NOVEL": "exact",
+      "POETRY": "exact",
+      "AUTHOR": "exact",
+      "BOOKS": "exact",
+      "FICTION": "exact",
+      "LIBRARY": "exact",
+      "PAGE": "exact",
+      "STORY": "exact"
+    },
+    "correct": 121,
+    "cells": 121,
+    "wrong_paths": []
+  },
+  "data/t2_test/photo_5_2026-12-24_22-59-46.jpg": {
+    "design": "reading",
+    "parity": true,
+    "detected": true,
+    "shape": [
+      11,
+      11
+    ],
+    "rows": [
+      "YEOPOETRYNL",
+      "RLAKYZYNJWA",
+      "AGURRVPOKJN",
+      "RSTAOLAVCNR",
+      "BKHMTRGEHOU",
+      "IXOKSVELAIO",
+      "LXROCLSWPTJ",
+      "EHBODSKKTCR",
+      "BLXBUWOXEIV",
+      "QAIXBPOBRFL",
+      "READRMBSEOA"
+    ],
+    "status": {
+      "READ": "exact",
+      "CHAPTER": "exact",
+      "JOURNAL": "exact",
+      "BOOKMARK": "exact",
+      "NOVEL": "exact",
+      "POETRY": "exact",
+      "AUTHOR": "exact",
+      "BOOKS": "exact",
+      "FICTION": "exact",
+      "LIBRARY": "exact",
+      "PAGE": "exact",
+      "STORY": "exact"
+    },
+    "correct": 121,
+    "cells": 121,
+    "wrong_paths": []
+  },
+  "data/t2_test/photo_6_2026-12-24_22-59-46.jpg": {
+    "design": "example",
+    "parity": true,
+    "detected": true,
+    "shape": [
+      10,
+      10
+    ],
+    "rows": [
+      "ELSBKQGBCN",
+      "NGCMCERNBS",
+      "DHDUUSRBSS",
+      "MBMEBNMNEA",
+      "CAMERAROEN",
+      "PEHDTESIZL",
+      "IRVRTFDSSS",
+      "XUILGLDIRW",
+      "EXICSBTVGP",
+      "LFVRRENROC"
+    ],
+    "status": {
+      "CAMERA": "exact",
+      "PIXEL": "exact",
+      "KERNEL": "exact",
+      "FILTER": "exact",
+      "CORNER": "exact",
+      "VISION": "exact",
+      "MATRIX": "exact",
+      "EDGE": "exact",
+      "ROBOT": "not_found"
+    },
+    "correct": 94,
+    "cells": 100,
+    "wrong_paths": []
+  },
+  "data/t2_test/photo_7_2026-12-24_22-59-46.jpg": {
+    "design": "nature",
+    "parity": true,
+    "detected": true,
+    "shape": [
+      11,
+      11
+    ],
+    "rows": [
+      "RXPEERTYYIQ",
+      "RSTREANSSPQ",
+      "AYBIRDFEIZI",
+      "ILNGEWYSALL",
+      "NFKTFMJODZA",
+      "MRUSAKCRGAV",
+      "LEREGARDENE",
+      "FTIRREWOLFN",
+      "BTVOZAIYQND",
+      "EUEFEHXMPBE",
+      "OBRXAJYUDHR"
+    ],
+    "status": {
+      "FLOWER": "exact",
+      "FOREST": "exact",
+      "RIVER": "exact",
+      "BUTTERFLY": "exact",
+      "STREAM": "uncertain",
+      "BIRD": "exact",
+      "DAISY": "exact",
+      "GARDEN": "exact",
+      "RAIN": "exact",
+      "ROSE": "exact",
+      "TREE": "exact",
+      "LAVENDER": "exact"
+    },
+    "correct": 118,
+    "cells": 121,
+    "wrong_paths": []
+  },
+  "data/t2_test/photo_8_2026-12-24_22-59-46.jpg": {
+    "design": "nature",
+    "parity": true,
+    "detected": true,
+    "shape": [
+      11,
+      11
+    ],
+    "rows": [
+      "RXPEERTYYIG",
+      "RSTREAMSSPQ",
+      "AYBIRDFEIZI",
+      "ILNGEWYSALL",
+      "NFKTFMJODZA",
+      "MRUSAKCRGAV",
+      "LEREGARDENE",
+      "FTIRREWOLFN",
+      "BTVQZAIYQND",
+      "EUEFEHXMPBE",
+      "DBRXAJYUDHR"
+    ],
+    "status": {
+      "FLOWER": "exact",
+      "FOREST": "uncertain",
+      "RIVER": "exact",
+      "BUTTERFLY": "exact",
+      "STREAM": "exact",
+      "BIRD": "exact",
+      "DAISY": "exact",
+      "GARDEN": "exact",
+      "RAIN": "exact",
+      "ROSE": "exact",
+      "TREE": "exact",
+      "LAVENDER": "exact"
+    },
+    "correct": 120,
+    "cells": 121,
+    "wrong_paths": []
+  },
+  "data/t2_test/photo_9_2026-12-24_22-59-46.jpg": {
+    "design": "nature",
+    "parity": true,
+    "detected": true,
+    "shape": [
+      11,
+      11
+    ],
+    "rows": [
+      "RXPEERTYYIG",
+      "RSTREAMSSPQ",
+      "AYBIRDFEIZI",
+      "ILNGEWYSALL",
+      "NFKTFMJODZA",
+      "MRUSAKCRGAV",
+      "LEREGARDENE",
+      "FTIRREWOLFN",
+      "BTVOZAIYQND",
+      "EUEFEHXMPBE",
+      "DBRXAJYUDHR"
+    ],
+    "status": {
+      "FLOWER": "exact",
+      "FOREST": "exact",
+      "RIVER": "exact",
+      "BUTTERFLY": "exact",
+      "STREAM": "exact",
+      "BIRD": "exact",
+      "DAISY": "exact",
+      "GARDEN": "exact",
+      "RAIN": "exact",
+      "ROSE": "exact",
+      "TREE": "exact",
+      "LAVENDER": "exact"
+    },
+    "correct": 121,
+    "cells": 121,
+    "wrong_paths": []
+  },
+  "data/snapshots/nnnn.jpg": {
+    "design": "reading",
+    "parity": true,
+    "detected": true,
+    "shape": [
+      11,
+      11
+    ],
+    "rows": [
+      "YEGPOETRYNL",
+      "RLAKYZYNJWA",
+      "AGURRVPOKJN",
+      "RSTAOLAVCNR",
+      "EKMMTRGEHOU",
+      "IKDKSVELAEG",
+      "LXROCLSWPTW",
+      "EHBODSKKTCR",
+      "BLXBUWDXEZV",
+      "QAIXEPDBRFW",
+      "READRWESEQA"
+    ],
+    "status": {
+      "READ": "exact",
+      "CHAPTER": "exact",
+      "JOURNAL": "not_found",
+      "BOOKMARK": "exact",
+      "NOVEL": "exact",
+      "POETRY": "exact",
+      "AUTHOR": "uncertain",
+      "BOOKS": "not_found",
+      "FICTION": "not_found",
+      "LIBRARY": "uncertain",
+      "PAGE": "exact",
+      "STORY": "exact"
+    },
+    "correct": 105,
+    "cells": 121,
+    "wrong_paths": [
+      "JOURNAL",
+      "BOOKS",
+      "FICTION"
+    ]
+  },
+  "data/snapshots/iriun_raw_1798153820480577454.png": {
+    "design": "reading",
+    "parity": true,
+    "detected": true,
+    "shape": [
+      11,
+      11
+    ],
+    "rows": [
+      "YEOPOETRYNL",
+      "RLAKYZYNJWA",
+      "AGURRVPOKJN",
+      "RSTAOLAVCNR",
+      "BKHMTRGEHOU",
+      "IXOKSVELAIO",
+      "LXROCLSWPTJ",
+      "EHBODSKKTCR",
+      "BLXBUWOXEIV",
+      "QAIXBPOBRFL",
+      "READRMBSEOA"
+    ],
+    "status": {
+      "READ": "exact",
+      "CHAPTER": "exact",
+      "JOURNAL": "exact",
+      "BOOKMARK": "exact",
+      "NOVEL": "exact",
+      "POETRY": "exact",
+      "AUTHOR": "exact",
+      "BOOKS": "exact",
+      "FICTION": "exact",
+      "LIBRARY": "exact",
+      "PAGE": "exact",
+      "STORY": "exact"
+    },
+    "correct": 121,
+    "cells": 121,
+    "wrong_paths": []
+  },
+  "data/snapshots/iriun_raw_1798153840038366286.png": {
+    "design": "reading",
+    "parity": true,
+    "detected": false
+  },
+  "data/snapshots/iriun_raw_1798154026124165005.png": {
+    "design": "reading",
+    "parity": true,
+    "detected": true,
+    "shape": [
+      11,
+      11
+    ],
+    "rows": [
+      "YEOPOETRYNL",
+      "RLAKYZYNJWA",
+      "AGURRVPOKJN",
+      "RSTAOLAVCNR",
+      "BKHMTRGEHOU",
+      "IXOKSVELAIO",
+      "LXROCLSWPTJ",
+      "EHBODSKKTCR",
+      "BLXBUWOXEIV",
+      "QAIXBPQBRFL",
+      "READRMBSEOA"
+    ],
+    "status": {
+      "READ": "exact",
+      "CHAPTER": "exact",
+      "JOURNAL": "exact",
+      "BOOKMARK": "exact",
+      "NOVEL": "exact",
+      "POETRY": "exact",
+      "AUTHOR": "exact",
+      "BOOKS": "uncertain",
+      "FICTION": "exact",
+      "LIBRARY": "exact",
+      "PAGE": "exact",
+      "STORY": "exact"
+    },
+    "correct": 120,
+    "cells": 121,
+    "wrong_paths": []
+  },
+  "data/negatives/Screenshot (266).png": {
+    "design": "negative",
+    "parity": true,
+    "detected": false
+  },
+  "data/negatives/Screenshot (285).png": {
+    "design": "negative",
+    "parity": true,
+    "detected": false
+  },
+  "data/negatives/Screenshot (288).png": {
+    "design": "negative",
+    "parity": true,
+    "detected": false
+  },
+  "data/negatives/Screenshot (299).png": {
+    "design": "negative",
+    "parity": true,
+    "detected": true,
+    "shape": [
+      10,
+      10
+    ],
+    "rows": [
+      "ELSBKOGBCN",
+      "NGCHCERNBS",
+      "DHDUUSRBSS",
+      "MBHEBRMNEJ",
+      "CAMERAROEN",
+      "PERDTESIJL",
+      "IRVRTFDSSS",
+      "XUILGLDIRW",
+      "EXICSBTVGP",
+      "LFVRRENROC"
+    ],
+    "status": {
+      "CAMERA": "exact",
+      "PIXEL": "exact",
+      "KERNEL": "exact",
+      "FILTER": "exact",
+      "CORNER": "exact",
+      "VISION": "exact",
+      "MATRIX": "exact",
+      "EDGE": "exact",
+      "ROBOT": "not_found"
+    }
+  },
+  "data/videos/test_video.mp4": {
+    "frames": 107,
+    "median_fps": 87.51617627684413,
+    "detection_fraction": 0.06542056074766354,
+    "tracked": 61,
+    "shape": [
+      10,
+      10
+    ],
+    "parity": true,
+    "status": {
+      "CAMERA": "exact",
+      "PIXEL": "exact",
+      "KERNEL": "exact",
+      "FILTER": "exact",
+      "CORNER": "exact",
+      "VISION": "exact",
+      "MATRIX": "exact",
+      "EDGE": "exact",
+      "ROBOT": "not_found"
+    }
+  },
+  "data/videos/test_video_2.mp4": {
+    "frames": 116,
+    "median_fps": 110.86550685082602,
+    "detection_fraction": 0.1896551724137931,
+    "tracked": 69,
+    "shape": [
+      11,
+      11
+    ],
+    "parity": true,
+    "status": {
+      "READ": "exact",
+      "CHAPTER": "exact",
+      "JOURNAL": "exact",
+      "BOOKMARK": "exact",
+      "NOVEL": "exact",
+      "POETRY": "exact",
+      "AUTHOR": "exact",
+      "BOOKS": "exact",
+      "FICTION": "exact",
+      "LIBRARY": "exact",
+      "PAGE": "exact",
+      "STORY": "exact"
+    }
+  }
+}

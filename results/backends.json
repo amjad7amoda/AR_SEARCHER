@@ -1,0 +1,1222 @@
+{
+  "template_ms": {
+    "opencv": 52.451348999966285,
+    "manual": 1740.5509670006722
+  },
+  "images": {
+    "data/t2_test/photo_1_2026-12-24_22-59-46.jpg": {
+      "opencv": {
+        "ms": 127.04697299886902,
+        "result": {
+          "shape": [
+            12,
+            12
+          ],
+          "rows": [
+            "PIDILJJJLIGW",
+            "LOMLLLWDPJML",
+            "LLWLLLLLWILG",
+            "GPLSLDMWLLGL",
+            "LLPSLWJLDLOM",
+            "PLLWGLLLLLUL",
+            "LWIOLEGPELLL",
+            "LPBULLLIIMLD",
+            "LDJMPLLEDWML",
+            "IPJPPLLLLLGS",
+            "DLLDLJUOLGSL",
+            "GLCSPLIGDILL"
+          ],
+          "correct": null,
+          "words": {
+            "CAMERA": "not_found",
+            "PIXEL": "not_found",
+            "KERNEL": "not_found",
+            "FILTER": "not_found",
+            "CORNER": "not_found",
+            "VISION": "not_found",
+            "MATRIX": "not_found",
+            "EDGE": "uncertain",
+            "ROBOT": "not_found"
+          }
+        }
+      },
+      "manual": {
+        "ms": 504.25734400050715,
+        "result": {
+          "shape": [
+            12,
+            12
+          ],
+          "rows": [
+            "PIDILJJJLIGW",
+            "LOMLLLWDPJML",
+            "LLWLLLLLWILG",
+            "GPLSLDMWLLGL",
+            "LLPSLWJLDLOM",
+            "PLLWGLLLLLUL",
+            "LWIOLEGPELLL",
+            "LPBULLLIIMLD",
+            "LDJMPLLEDWML",
+            "IPJPPLLLLLGS",
+            "DLLDLJUOLGSL",
+            "GLCSPLIGDILL"
+          ],
+          "correct": null,
+          "words": {
+            "CAMERA": "not_found",
+            "PIXEL": "not_found",
+            "KERNEL": "not_found",
+            "FILTER": "not_found",
+            "CORNER": "not_found",
+            "VISION": "not_found",
+            "MATRIX": "not_found",
+            "EDGE": "uncertain",
+            "ROBOT": "not_found"
+          }
+        }
+      },
+      "same_reading": true,
+      "same_paths": true,
+      "corner_delta_px": 0.0,
+      "ocr_input_mae": 0.00018480088975694444
+    },
+    "data/t2_test/photo_2_2026-12-24_22-59-46.jpg": {
+      "opencv": {
+        "ms": 36.56455500095035,
+        "result": {
+          "shape": [
+            8,
+            8
+          ],
+          "rows": [
+            "CATBOOKT",
+            "HAPPYDOG",
+            "SUNTREEN",
+            "FAMILYOW",
+            "TABLEUOO",
+            "COMBRAIN",
+            "LIGHTHOU",
+            "PENHOUSE"
+          ],
+          "correct": 62,
+          "words": {
+            "CAT": "exact",
+            "BOOK": "exact",
+            "HAPPY": "exact",
+            "DOG": "exact",
+            "SUN": "exact",
+            "TREE": "exact",
+            "LIGHT": "exact",
+            "PEN": "exact"
+          }
+        }
+      },
+      "manual": {
+        "ms": 332.87627800018527,
+        "result": {
+          "shape": [
+            8,
+            8
+          ],
+          "rows": [
+            "CATBOOKT",
+            "HAPPYDOG",
+            "SUNTREEN",
+            "FAMILYOW",
+            "TABLEUOO",
+            "COMBRAIN",
+            "LIGHTHOU",
+            "PENHOUSE"
+          ],
+          "correct": 62,
+          "words": {
+            "CAT": "exact",
+            "BOOK": "exact",
+            "HAPPY": "exact",
+            "DOG": "exact",
+            "SUN": "exact",
+            "TREE": "exact",
+            "LIGHT": "exact",
+            "PEN": "exact"
+          }
+        }
+      },
+      "same_reading": true,
+      "same_paths": true,
+      "corner_delta_px": 0.0,
+      "ocr_input_mae": 0.000171661376953125
+    },
+    "data/t2_test/photo_3_2026-12-24_22-59-46.jpg": {
+      "opencv": {
+        "ms": 43.57774699928996,
+        "result": {
+          "shape": [
+            8,
+            8
+          ],
+          "rows": [
+            "CATBOOKT",
+            "HAPPPDOG",
+            "SUNIREEN",
+            "FAUILYOW",
+            "TABUEUOO",
+            "COUBRAIN",
+            "LIGHTHOU",
+            "PENHOUSE"
+          ],
+          "correct": 57,
+          "words": {
+            "CAT": "exact",
+            "BOOK": "exact",
+            "HAPPY": "not_found",
+            "DOG": "exact",
+            "SUN": "exact",
+            "TREE": "not_found",
+            "LIGHT": "exact",
+            "PEN": "exact"
+          }
+        }
+      },
+      "manual": {
+        "ms": 297.37738499898114,
+        "result": {
+          "shape": [
+            8,
+            8
+          ],
+          "rows": [
+            "CATBOOKT",
+            "HAPPPDOG",
+            "SUNIREEN",
+            "FAUILYOW",
+            "TABUEUOO",
+            "COUBRAIN",
+            "LIGHTHOU",
+            "PENHOUSE"
+          ],
+          "correct": 57,
+          "words": {
+            "CAT": "exact",
+            "BOOK": "exact",
+            "HAPPY": "not_found",
+            "DOG": "exact",
+            "SUN": "exact",
+            "TREE": "not_found",
+            "LIGHT": "exact",
+            "PEN": "exact"
+          }
+        }
+      },
+      "same_reading": true,
+      "same_paths": true,
+      "corner_delta_px": 0.0,
+      "ocr_input_mae": 0.00014495849609375
+    },
+    "data/t2_test/photo_4_2026-12-24_22-59-46.jpg": {
+      "opencv": {
+        "ms": 109.60453400002734,
+        "result": {
+          "shape": [
+            11,
+            11
+          ],
+          "rows": [
+            "YEOPOETRYNL",
+            "RLAKYZYNJWA",
+            "AGURRVPOKJN",
+            "RSTAOLAVCNR",
+            "BKHMTRGEHOU",
+            "IXOKSVELAIO",
+            "LXROCLSWPTJ",
+            "EHBODSKKTCR",
+            "BLXBUWOXEIV",
+            "QAIXBPOBRFL",
+            "READRMBSEOA"
+          ],
+          "correct": 121,
+          "words": {
+            "READ": "exact",
+            "CHAPTER": "exact",
+            "JOURNAL": "exact",
+            "BOOKMARK": "exact",
+            "NOVEL": "exact",
+            "POETRY": "exact",
+            "AUTHOR": "exact",
+            "BOOKS": "exact",
+            "FICTION": "exact",
+            "LIBRARY": "exact",
+            "PAGE": "exact",
+            "STORY": "exact"
+          }
+        }
+      },
+      "manual": {
+        "ms": 426.39357400003064,
+        "result": {
+          "shape": [
+            11,
+            11
+          ],
+          "rows": [
+            "YEOPOETRYNL",
+            "RLAKYZYNJWA",
+            "AGURRVPOKJN",
+            "RSTAOLAVCNR",
+            "BKHMTRGEHOU",
+            "IXOKSVELAIO",
+            "LXROCLSWPTJ",
+            "EHBODSKKTCR",
+            "BLXBUWOXEIV",
+            "QAIXBPOBRFL",
+            "READRMBSEOA"
+          ],
+          "correct": 121,
+          "words": {
+            "READ": "exact",
+            "CHAPTER": "exact",
+            "JOURNAL": "exact",
+            "BOOKMARK": "exact",
+            "NOVEL": "exact",
+            "POETRY": "exact",
+            "AUTHOR": "exact",
+            "BOOKS": "exact",
+            "FICTION": "exact",
+            "LIBRARY": "exact",
+            "PAGE": "exact",
+            "STORY": "exact"
+          }
+        }
+      },
+      "same_reading": true,
+      "same_paths": true,
+      "corner_delta_px": 0.0,
+      "ocr_input_mae": 8.676071797520661e-05
+    },
+    "data/t2_test/photo_5_2026-12-24_22-59-46.jpg": {
+      "opencv": {
+        "ms": 109.16705000090587,
+        "result": {
+          "shape": [
+            11,
+            11
+          ],
+          "rows": [
+            "YEOPOETRYNL",
+            "RLAKYZYNJWA",
+            "AGURRVPOKJN",
+            "RSTAOLAVCNR",
+            "BKHMTRGEHOU",
+            "IXOKSVELAIO",
+            "LXROCLSWPTJ",
+            "EHBODSKKTCR",
+            "BLXBUWOXEIV",
+            "QAIXBPOBRFL",
+            "READRMBSEOA"
+          ],
+          "correct": 121,
+          "words": {
+            "READ": "exact",
+            "CHAPTER": "exact",
+            "JOURNAL": "exact",
+            "BOOKMARK": "exact",
+            "NOVEL": "exact",
+            "POETRY": "exact",
+            "AUTHOR": "exact",
+            "BOOKS": "exact",
+            "FICTION": "exact",
+            "LIBRARY": "exact",
+            "PAGE": "exact",
+            "STORY": "exact"
+          }
+        }
+      },
+      "manual": {
+        "ms": 446.6776690005645,
+        "result": {
+          "shape": [
+            11,
+            11
+          ],
+          "rows": [
+            "YEOPOETRYNL",
+            "RLAKYZYNJWA",
+            "AGURRVPOKJN",
+            "RSTAOLAVCNR",
+            "BKHMTRGEHOU",
+            "IXOKSVELAIO",
+            "LXROCLSWPTJ",
+            "EHBODSKKTCR",
+            "BLXBUWOXEIV",
+            "QAIXBPOBRFL",
+            "READRMBSEOA"
+          ],
+          "correct": 121,
+          "words": {
+            "READ": "exact",
+            "CHAPTER": "exact",
+            "JOURNAL": "exact",
+            "BOOKMARK": "exact",
+            "NOVEL": "exact",
+            "POETRY": "exact",
+            "AUTHOR": "exact",
+            "BOOKS": "exact",
+            "FICTION": "exact",
+            "LIBRARY": "exact",
+            "PAGE": "exact",
+            "STORY": "exact"
+          }
+        }
+      },
+      "same_reading": true,
+      "same_paths": true,
+      "corner_delta_px": 0.0,
+      "ocr_input_mae": 7.061918904958677e-05
+    },
+    "data/t2_test/photo_6_2026-12-24_22-59-46.jpg": {
+      "opencv": {
+        "ms": 68.71008699999948,
+        "result": {
+          "shape": [
+            10,
+            10
+          ],
+          "rows": [
+            "ELSBKQGBCN",
+            "NGCMCERNBS",
+            "DHDUUSRBSS",
+            "MBMEBNMNEA",
+            "CAMERAROEN",
+            "PEHDTESIZL",
+            "IRVRTFDSSS",
+            "XUILGLDIRW",
+            "EXICSBTVGP",
+            "LFVRRENROC"
+          ],
+          "correct": 94,
+          "words": {
+            "CAMERA": "exact",
+            "PIXEL": "exact",
+            "KERNEL": "exact",
+            "FILTER": "exact",
+            "CORNER": "exact",
+            "VISION": "exact",
+            "MATRIX": "exact",
+            "EDGE": "exact",
+            "ROBOT": "not_found"
+          }
+        }
+      },
+      "manual": {
+        "ms": 394.95138799975393,
+        "result": {
+          "shape": [
+            10,
+            10
+          ],
+          "rows": [
+            "ELSBKQGBCN",
+            "NGCMCERNBS",
+            "DHDUUSRBSS",
+            "MBMEBNMNEA",
+            "CAMERAROEN",
+            "PEHDTESIZL",
+            "IRVRTFDSSS",
+            "XUILGLDIRW",
+            "EXICSBTVGP",
+            "LFVRRENROC"
+          ],
+          "correct": 94,
+          "words": {
+            "CAMERA": "exact",
+            "PIXEL": "exact",
+            "KERNEL": "exact",
+            "FILTER": "exact",
+            "CORNER": "exact",
+            "VISION": "exact",
+            "MATRIX": "exact",
+            "EDGE": "exact",
+            "ROBOT": "not_found"
+          }
+        }
+      },
+      "same_reading": true,
+      "same_paths": true,
+      "corner_delta_px": 0.0,
+      "ocr_input_mae": 9.27734375e-05
+    },
+    "data/t2_test/photo_7_2026-12-24_22-59-46.jpg": {
+      "opencv": {
+        "ms": 102.4843459999829,
+        "result": {
+          "shape": [
+            11,
+            11
+          ],
+          "rows": [
+            "RXPEERTYYIQ",
+            "RSTREANSSPQ",
+            "AYBIRDFEIZI",
+            "ILNGEWYSALL",
+            "NFKTFMJODZA",
+            "MRUSAKCRGAV",
+            "LEREGARDENE",
+            "FTIRREWOLFN",
+            "BTVOZAIYQND",
+            "EUEFEHXMPBE",
+            "OBRXAJYUDHR"
+          ],
+          "correct": 118,
+          "words": {
+            "FLOWER": "exact",
+            "FOREST": "exact",
+            "RIVER": "exact",
+            "BUTTERFLY": "exact",
+            "STREAM": "uncertain",
+            "BIRD": "exact",
+            "DAISY": "exact",
+            "GARDEN": "exact",
+            "RAIN": "exact",
+            "ROSE": "exact",
+            "TREE": "exact",
+            "LAVENDER": "exact"
+          }
+        }
+      },
+      "manual": {
+        "ms": 434.385807999206,
+        "result": {
+          "shape": [
+            11,
+            11
+          ],
+          "rows": [
+            "RXPEERTYYIQ",
+            "RSTREANSSPQ",
+            "AYBIRDFEIZI",
+            "ILNGEWYSALL",
+            "NFKTFMJODZA",
+            "MRUSAKCRGAV",
+            "LEREGARDENE",
+            "FTIRREWOLFN",
+            "BTVOZAIYQND",
+            "EUEFEHXMPBE",
+            "OBRXAJYUDHR"
+          ],
+          "correct": 118,
+          "words": {
+            "FLOWER": "exact",
+            "FOREST": "exact",
+            "RIVER": "exact",
+            "BUTTERFLY": "exact",
+            "STREAM": "uncertain",
+            "BIRD": "exact",
+            "DAISY": "exact",
+            "GARDEN": "exact",
+            "RAIN": "exact",
+            "ROSE": "exact",
+            "TREE": "exact",
+            "LAVENDER": "exact"
+          }
+        }
+      },
+      "same_reading": true,
+      "same_paths": true,
+      "corner_delta_px": 0.0,
+      "ocr_input_mae": 0.00013316761363636363
+    },
+    "data/t2_test/photo_8_2026-12-24_22-59-46.jpg": {
+      "opencv": {
+        "ms": 105.97254300046188,
+        "result": {
+          "shape": [
+            11,
+            11
+          ],
+          "rows": [
+            "RXPEERTYYIG",
+            "RSTREAMSSPQ",
+            "AYBIRDFEIZI",
+            "ILNGEWYSALL",
+            "NFKTFMJODZA",
+            "MRUSAKCRGAV",
+            "LEREGARDENE",
+            "FTIRREWOLFN",
+            "BTVQZAIYQND",
+            "EUEFEHXMPBE",
+            "DBRXAJYUDHR"
+          ],
+          "correct": 120,
+          "words": {
+            "FLOWER": "exact",
+            "FOREST": "uncertain",
+            "RIVER": "exact",
+            "BUTTERFLY": "exact",
+            "STREAM": "exact",
+            "BIRD": "exact",
+            "DAISY": "exact",
+            "GARDEN": "exact",
+            "RAIN": "exact",
+            "ROSE": "exact",
+            "TREE": "exact",
+            "LAVENDER": "exact"
+          }
+        }
+      },
+      "manual": {
+        "ms": 434.2317109985743,
+        "result": {
+          "shape": [
+            11,
+            11
+          ],
+          "rows": [
+            "RXPEERTYYIG",
+            "RSTREAMSSPQ",
+            "AYBIRDFEIZI",
+            "ILNGEWYSALL",
+            "NFKTFMJODZA",
+            "MRUSAKCRGAV",
+            "LEREGARDENE",
+            "FTIRREWOLFN",
+            "BTVQZAIYQND",
+            "EUEFEHXMPBE",
+            "DBRXAJYUDHR"
+          ],
+          "correct": 120,
+          "words": {
+            "FLOWER": "exact",
+            "FOREST": "uncertain",
+            "RIVER": "exact",
+            "BUTTERFLY": "exact",
+            "STREAM": "exact",
+            "BIRD": "exact",
+            "DAISY": "exact",
+            "GARDEN": "exact",
+            "RAIN": "exact",
+            "ROSE": "exact",
+            "TREE": "exact",
+            "LAVENDER": "exact"
+          }
+        }
+      },
+      "same_reading": true,
+      "same_paths": true,
+      "corner_delta_px": 0.0,
+      "ocr_input_mae": 4.6406895661157026e-05
+    },
+    "data/t2_test/photo_9_2026-12-24_22-59-46.jpg": {
+      "opencv": {
+        "ms": 100.3230819987948,
+        "result": {
+          "shape": [
+            11,
+            11
+          ],
+          "rows": [
+            "RXPEERTYYIG",
+            "RSTREAMSSPQ",
+            "AYBIRDFEIZI",
+            "ILNGEWYSALL",
+            "NFKTFMJODZA",
+            "MRUSAKCRGAV",
+            "LEREGARDENE",
+            "FTIRREWOLFN",
+            "BTVOZAIYQND",
+            "EUEFEHXMPBE",
+            "DBRXAJYUDHR"
+          ],
+          "correct": 121,
+          "words": {
+            "FLOWER": "exact",
+            "FOREST": "exact",
+            "RIVER": "exact",
+            "BUTTERFLY": "exact",
+            "STREAM": "exact",
+            "BIRD": "exact",
+            "DAISY": "exact",
+            "GARDEN": "exact",
+            "RAIN": "exact",
+            "ROSE": "exact",
+            "TREE": "exact",
+            "LAVENDER": "exact"
+          }
+        }
+      },
+      "manual": {
+        "ms": 432.62089699965145,
+        "result": {
+          "shape": [
+            11,
+            11
+          ],
+          "rows": [
+            "RXPEERTYYIG",
+            "RSTREAMSSPQ",
+            "AYBIRDFEIZI",
+            "ILNGEWYSALL",
+            "NFKTFMJODZA",
+            "MRUSAKCRGAV",
+            "LEREGARDENE",
+            "FTIRREWOLFN",
+            "BTVOZAIYQND",
+            "EUEFEHXMPBE",
+            "DBRXAJYUDHR"
+          ],
+          "correct": 121,
+          "words": {
+            "FLOWER": "exact",
+            "FOREST": "exact",
+            "RIVER": "exact",
+            "BUTTERFLY": "exact",
+            "STREAM": "exact",
+            "BIRD": "exact",
+            "DAISY": "exact",
+            "GARDEN": "exact",
+            "RAIN": "exact",
+            "ROSE": "exact",
+            "TREE": "exact",
+            "LAVENDER": "exact"
+          }
+        }
+      },
+      "same_reading": true,
+      "same_paths": true,
+      "corner_delta_px": 0.0,
+      "ocr_input_mae": 5.2459969008264464e-05
+    },
+    "data/snapshots/nnnn.jpg": {
+      "opencv": {
+        "ms": 103.93167000074754,
+        "result": {
+          "shape": [
+            11,
+            11
+          ],
+          "rows": [
+            "YEGPOETRYNL",
+            "RLAKYZYNJWA",
+            "AGURRVPOKJN",
+            "RSTAOLAVCNR",
+            "EKMMTRGEHOU",
+            "IKDKSVELAEG",
+            "LXROCLSWPTW",
+            "EHBODSKKTCR",
+            "BLXBUWDXEZV",
+            "QAIXEPDBRFW",
+            "READRWESEQA"
+          ],
+          "correct": 105,
+          "words": {
+            "READ": "exact",
+            "CHAPTER": "exact",
+            "JOURNAL": "not_found",
+            "BOOKMARK": "exact",
+            "NOVEL": "exact",
+            "POETRY": "exact",
+            "AUTHOR": "uncertain",
+            "BOOKS": "not_found",
+            "FICTION": "not_found",
+            "LIBRARY": "uncertain",
+            "PAGE": "exact",
+            "STORY": "exact"
+          }
+        }
+      },
+      "manual": {
+        "ms": 431.9850529991527,
+        "result": {
+          "shape": [
+            11,
+            11
+          ],
+          "rows": [
+            "YEGPOETRYNL",
+            "RLAKYZYNJWA",
+            "AGURRVPOKJN",
+            "RSTAOLAVCNR",
+            "EKMMTRGEHOU",
+            "IKDKSVELAEG",
+            "LXROCLSWPTW",
+            "EHBODSKKTCR",
+            "BLXBUWDXEZV",
+            "QAIXEPDBRFW",
+            "READRWESEQA"
+          ],
+          "correct": 105,
+          "words": {
+            "READ": "exact",
+            "CHAPTER": "exact",
+            "JOURNAL": "not_found",
+            "BOOKMARK": "exact",
+            "NOVEL": "exact",
+            "POETRY": "exact",
+            "AUTHOR": "uncertain",
+            "BOOKS": "not_found",
+            "FICTION": "not_found",
+            "LIBRARY": "uncertain",
+            "PAGE": "exact",
+            "STORY": "exact"
+          }
+        }
+      },
+      "same_reading": true,
+      "same_paths": true,
+      "corner_delta_px": 0.0,
+      "ocr_input_mae": 2.6229984504132232e-05
+    },
+    "data/snapshots/iriun_raw_1798153820480577454.png": {
+      "opencv": {
+        "ms": 100.60416600026656,
+        "result": {
+          "shape": [
+            11,
+            11
+          ],
+          "rows": [
+            "YEOPOETRYNL",
+            "RLAKYZYNJWA",
+            "AGURRVPOKJN",
+            "RSTAOLAVCNR",
+            "BKHMTRGEHOU",
+            "IXOKSVELAIO",
+            "LXROCLSWPTJ",
+            "EHBODSKKTCR",
+            "BLXBUWOXEIV",
+            "QAIXBPOBRFL",
+            "READRMBSEOA"
+          ],
+          "correct": 121,
+          "words": {
+            "READ": "exact",
+            "CHAPTER": "exact",
+            "JOURNAL": "exact",
+            "BOOKMARK": "exact",
+            "NOVEL": "exact",
+            "POETRY": "exact",
+            "AUTHOR": "exact",
+            "BOOKS": "exact",
+            "FICTION": "exact",
+            "LIBRARY": "exact",
+            "PAGE": "exact",
+            "STORY": "exact"
+          }
+        }
+      },
+      "manual": {
+        "ms": 422.3530219987879,
+        "result": {
+          "shape": [
+            11,
+            11
+          ],
+          "rows": [
+            "YEOPOETRYNL",
+            "RLAKYZYNJWA",
+            "AGURRVPOKJN",
+            "RSTAOLAVCNR",
+            "BKHMTRGEHOU",
+            "IXOKSVELAIO",
+            "LXROCLSWPTJ",
+            "EHBODSKKTCR",
+            "BLXBUWOXEIV",
+            "QAIXBPOBRFL",
+            "READRMBSEOA"
+          ],
+          "correct": 121,
+          "words": {
+            "READ": "exact",
+            "CHAPTER": "exact",
+            "JOURNAL": "exact",
+            "BOOKMARK": "exact",
+            "NOVEL": "exact",
+            "POETRY": "exact",
+            "AUTHOR": "exact",
+            "BOOKS": "exact",
+            "FICTION": "exact",
+            "LIBRARY": "exact",
+            "PAGE": "exact",
+            "STORY": "exact"
+          }
+        }
+      },
+      "same_reading": true,
+      "same_paths": true,
+      "corner_delta_px": 0.0,
+      "ocr_input_mae": 3.631844008264463e-05
+    },
+    "data/snapshots/iriun_raw_1798153840038366286.png": {
+      "opencv": {
+        "ms": 2.7162540009157965,
+        "result": null
+      },
+      "manual": {
+        "ms": 4.1370119997736765,
+        "result": null
+      },
+      "same_reading": true
+    },
+    "data/snapshots/iriun_raw_1798154026124165005.png": {
+      "opencv": {
+        "ms": 106.09235400079342,
+        "result": {
+          "shape": [
+            11,
+            11
+          ],
+          "rows": [
+            "YEOPOETRYNL",
+            "RLAKYZYNJWA",
+            "AGURRVPOKJN",
+            "RSTAOLAVCNR",
+            "BKHMTRGEHOU",
+            "IXOKSVELAIO",
+            "LXROCLSWPTJ",
+            "EHBODSKKTCR",
+            "BLXBUWOXEIV",
+            "QAIXBPQBRFL",
+            "READRMBSEOA"
+          ],
+          "correct": 120,
+          "words": {
+            "READ": "exact",
+            "CHAPTER": "exact",
+            "JOURNAL": "exact",
+            "BOOKMARK": "exact",
+            "NOVEL": "exact",
+            "POETRY": "exact",
+            "AUTHOR": "exact",
+            "BOOKS": "uncertain",
+            "FICTION": "exact",
+            "LIBRARY": "exact",
+            "PAGE": "exact",
+            "STORY": "exact"
+          }
+        }
+      },
+      "manual": {
+        "ms": 425.9883300001093,
+        "result": {
+          "shape": [
+            11,
+            11
+          ],
+          "rows": [
+            "YEOPOETRYNL",
+            "RLAKYZYNJWA",
+            "AGURRVPOKJN",
+            "RSTAOLAVCNR",
+            "BKHMTRGEHOU",
+            "IXOKSVELAIO",
+            "LXROCLSWPTJ",
+            "EHBODSKKTCR",
+            "BLXBUWOXEIV",
+            "QAIXBPQBRFL",
+            "READRMBSEOA"
+          ],
+          "correct": 120,
+          "words": {
+            "READ": "exact",
+            "CHAPTER": "exact",
+            "JOURNAL": "exact",
+            "BOOKMARK": "exact",
+            "NOVEL": "exact",
+            "POETRY": "exact",
+            "AUTHOR": "exact",
+            "BOOKS": "uncertain",
+            "FICTION": "exact",
+            "LIBRARY": "exact",
+            "PAGE": "exact",
+            "STORY": "exact"
+          }
+        }
+      },
+      "same_reading": true,
+      "same_paths": true,
+      "corner_delta_px": 0.0,
+      "ocr_input_mae": 6.86014979338843e-05
+    },
+    "data/negatives/Screenshot (266).png": {
+      "opencv": {
+        "ms": 3.781692999837105,
+        "result": null
+      },
+      "manual": {
+        "ms": 12.098322000383632,
+        "result": null
+      },
+      "same_reading": true
+    },
+    "data/negatives/Screenshot (285).png": {
+      "opencv": {
+        "ms": 11.02562400046736,
+        "result": null
+      },
+      "manual": {
+        "ms": 168.7102550004056,
+        "result": null
+      },
+      "same_reading": true
+    },
+    "data/negatives/Screenshot (288).png": {
+      "opencv": {
+        "ms": 9.43888700021489,
+        "result": null
+      },
+      "manual": {
+        "ms": 41.41201899983571,
+        "result": null
+      },
+      "same_reading": true
+    },
+    "data/negatives/Screenshot (299).png": {
+      "opencv": {
+        "ms": 69.89592600075412,
+        "result": {
+          "shape": [
+            10,
+            10
+          ],
+          "rows": [
+            "ELSBKOGBCN",
+            "NGCHCERNBS",
+            "DHDUUSRBSS",
+            "MBHEBRMNEJ",
+            "CAMERAROEN",
+            "PERDTESIJL",
+            "IRVRTFDSSS",
+            "XUILGLDIRW",
+            "EXICSBTVGP",
+            "LFVRRENROC"
+          ],
+          "correct": null,
+          "words": {
+            "CAMERA": "exact",
+            "PIXEL": "exact",
+            "KERNEL": "exact",
+            "FILTER": "exact",
+            "CORNER": "exact",
+            "VISION": "exact",
+            "MATRIX": "exact",
+            "EDGE": "exact",
+            "ROBOT": "not_found"
+          }
+        }
+      },
+      "manual": {
+        "ms": 425.2925349992438,
+        "result": {
+          "shape": [
+            10,
+            10
+          ],
+          "rows": [
+            "ELSBKOGBCN",
+            "NGCHCERNBS",
+            "DHDUUSRBSS",
+            "MBHEBRMNEJ",
+            "CAMERAROEN",
+            "PERDTESIJL",
+            "IRVRTFDSSS",
+            "XUILGLDIRW",
+            "EXICSBTVGP",
+            "LFVRRENROC"
+          ],
+          "correct": null,
+          "words": {
+            "CAMERA": "exact",
+            "PIXEL": "exact",
+            "KERNEL": "exact",
+            "FILTER": "exact",
+            "CORNER": "exact",
+            "VISION": "exact",
+            "MATRIX": "exact",
+            "EDGE": "exact",
+            "ROBOT": "not_found"
+          }
+        }
+      },
+      "same_reading": true,
+      "same_paths": true,
+      "corner_delta_px": 0.0,
+      "ocr_input_mae": 0.00010009765625
+    }
+  },
+  "videos": {
+    "test_video": {
+      "opencv": {
+        "frames": 60,
+        "tracked": 14,
+        "first_track": 47,
+        "detections": 7,
+        "reads": 6,
+        "median_fps": 331.2251504256499,
+        "overall_fps": 131.91116564069188,
+        "final": {
+          "shape": [
+            10,
+            10
+          ],
+          "rows": [
+            "ELSBKQGBCN",
+            "NGCHCERNBS",
+            "DHDUUSRBSS",
+            "MBHEBRMNEJ",
+            "CAMERAROEN",
+            "PERDTESIJL",
+            "IRVRTFDSSS",
+            "XUILGLDIRW",
+            "EXICSBTVGP",
+            "LFVRRENROC"
+          ],
+          "correct": 100,
+          "words": {
+            "CAMERA": "exact",
+            "PIXEL": "exact",
+            "KERNEL": "exact",
+            "FILTER": "exact",
+            "CORNER": "exact",
+            "VISION": "exact",
+            "MATRIX": "exact",
+            "EDGE": "exact",
+            "ROBOT": "not_found"
+          }
+        }
+      },
+      "manual": {
+        "frames": 60,
+        "tracked": 14,
+        "first_track": 47,
+        "detections": 7,
+        "reads": 6,
+        "median_fps": 73.41431710334429,
+        "overall_fps": 16.25111601933871,
+        "final": {
+          "shape": [
+            10,
+            10
+          ],
+          "rows": [
+            "ELSBKQGBCN",
+            "NGCHCERNBS",
+            "DHDUUSRBSS",
+            "MBHEBRMNEJ",
+            "CAMERAROEN",
+            "PERDTESIJL",
+            "IRVRTFDSSS",
+            "XUILGLDIRW",
+            "EXICSBTVGP",
+            "LFVRRENROC"
+          ],
+          "correct": 100,
+          "words": {
+            "CAMERA": "exact",
+            "PIXEL": "exact",
+            "KERNEL": "exact",
+            "FILTER": "exact",
+            "CORNER": "exact",
+            "VISION": "exact",
+            "MATRIX": "exact",
+            "EDGE": "exact",
+            "ROBOT": "not_found"
+          }
+        }
+      },
+      "same_states": true,
+      "common_track_frames": 14,
+      "corner_delta_rmse_px": 0.09642971215651755,
+      "ar_view_mae": 0.006399607735814631
+    },
+    "test_video_2": {
+      "opencv": {
+        "frames": 60,
+        "tracked": 13,
+        "first_track": 48,
+        "detections": 22,
+        "reads": 5,
+        "median_fps": 321.9775700489862,
+        "overall_fps": 137.71725140337438,
+        "final": {
+          "shape": [
+            11,
+            11
+          ],
+          "rows": [
+            "YEOPOETRYNL",
+            "RLAKYZYNJWA",
+            "AGURRVPOKJN",
+            "RSTAOLAVCNR",
+            "BKHMTRGEHOU",
+            "IXOKSVELAIO",
+            "LXROCLSWPTJ",
+            "EHBODSKKTCR",
+            "BLXBUWOXEIV",
+            "QAIXBPOBRFL",
+            "READRMBSEOA"
+          ],
+          "correct": 121,
+          "words": {
+            "READ": "exact",
+            "CHAPTER": "exact",
+            "JOURNAL": "exact",
+            "BOOKMARK": "exact",
+            "NOVEL": "exact",
+            "POETRY": "exact",
+            "AUTHOR": "exact",
+            "BOOKS": "exact",
+            "FICTION": "exact",
+            "LIBRARY": "exact",
+            "PAGE": "exact",
+            "STORY": "exact"
+          }
+        }
+      },
+      "manual": {
+        "frames": 60,
+        "tracked": 13,
+        "first_track": 48,
+        "detections": 22,
+        "reads": 5,
+        "median_fps": 77.19990986925845,
+        "overall_fps": 24.001156145210892,
+        "final": {
+          "shape": [
+            11,
+            11
+          ],
+          "rows": [
+            "YEOPOETRYNL",
+            "RLAKYZYNJWA",
+            "AGURRVPOKJN",
+            "RSTAOLAVCNR",
+            "BKHMTRGEHOU",
+            "IXOKSVELAIO",
+            "LXROCLSWPTJ",
+            "EHBODSKKTCR",
+            "BLXBUWOXEIV",
+            "QAIXBPOBRFL",
+            "READRMBSEOA"
+          ],
+          "correct": 121,
+          "words": {
+            "READ": "exact",
+            "CHAPTER": "exact",
+            "JOURNAL": "exact",
+            "BOOKMARK": "exact",
+            "NOVEL": "exact",
+            "POETRY": "exact",
+            "AUTHOR": "exact",
+            "BOOKS": "exact",
+            "FICTION": "exact",
+            "LIBRARY": "exact",
+            "PAGE": "exact",
+            "STORY": "exact"
+          }
+        }
+      },
+      "same_states": true,
+      "common_track_frames": 13,
+      "corner_delta_rmse_px": 0.06186174694377357,
+      "ar_view_mae": 0.004700670498084291
+    }
+  }
+}
