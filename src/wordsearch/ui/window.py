@@ -45,16 +45,45 @@ class Window(QStackedWidget):
         header.addWidget(Logo())
         header.addWidget(label(" AR Searcher", "brand"))
         header.addStretch()
+        self.arabic = False
+        self.language = button("العربية", self.switch_language)
+        header.addWidget(self.language)
         self.appearance = button("☼   Light mode", self.toggle_theme)
         header.addWidget(self.appearance)
         layout.addLayout(header)
-        self.settings = Settings(self.start)
-        layout.addWidget(self.settings)
+        self.forms = QStackedWidget()
+        self.forms.addWidget(Settings(self.start))
+        self.forms.addWidget(Settings(self.start, arabic=True))
+        layout.addWidget(self.forms)
         self.build_viewer()
+
+    @property
+    def settings(self):
+        return self.forms.currentWidget()
+
+    def text_for(self, english, arabic):
+        return arabic if self.arabic else english
+
+    def switch_language(self):
+        if self.currentIndex() == 1:
+            self.finish("switch")
+            return
+        self.arabic = not self.arabic
+        self.forms.setCurrentIndex(int(self.arabic))
+        self.setLayoutDirection(Qt.RightToLeft if self.arabic else Qt.LeftToRight)
+        self.language.setText(self.text_for("العربية", "English"))
+        self.switch_view.setText(self.language.text())
+        self.settings.error.clear()
+        self.settings.refresh()
+        self.update_theme()
 
     def toggle_theme(self):
         self.dark = not self.dark
-        self.appearance.setText("☼   Light mode" if self.dark else "☾   Dark mode")
+        self.update_theme()
+
+    def update_theme(self):
+        self.appearance.setText(self.text_for("☼   Light mode", "☼   فاتح") if self.dark
+                                else self.text_for("☾   Dark mode", "☾   داكن"))
         self.setStyleSheet(glass_style(self.dark))
         self.update()
 
@@ -75,7 +104,10 @@ class Window(QStackedWidget):
         self.source = label("", "tag")
         top.addWidget(self.source)
         top.addSpacing(12)
-        top.addWidget(button("←  Settings", lambda: self.finish("back")))
+        self.switch_view = button("العربية", self.switch_language)
+        top.addWidget(self.switch_view)
+        self.back = button("←  Settings", lambda: self.finish("back"))
+        top.addWidget(self.back)
         toolbar = QHBoxLayout()
         layout.addLayout(toolbar)
         self.tabs = QTabBar()
@@ -100,14 +132,20 @@ class Window(QStackedWidget):
         side = QVBoxLayout(panel)
         side.setContentsMargins(0, 0, 0, 0)
         info = card(side, "Tracking")
+        self.tracking_title = info.itemAt(0).widget()
         self.state = label("", "tag")
         self.metrics = label("")
         self.metrics.setWordWrap(True)
         info.addWidget(self.state)
         info.addWidget(self.metrics)
         results = card(side, "Words")
+        self.word_title = results.itemAt(0).widget()
         self.total = label("")
-        results.addWidget(self.total)
+        word_tools = QHBoxLayout()
+        word_tools.addWidget(self.total, 1)
+        self.all_paths = button("All paths", lambda: self.words.setCurrentRow(-1))
+        word_tools.addWidget(self.all_paths)
+        results.addLayout(word_tools)
         self.words = QListWidget()
         results.addWidget(self.words, 1)
         self.paths = label("Select a word to inspect its path.")
@@ -125,10 +163,18 @@ class Window(QStackedWidget):
         self.tabs.tabBarClicked.connect(self.open_tab)
         self.tabs.tabBarDoubleClicked.connect(lambda: self.resize_analysis("expand"))
         controls = QHBoxLayout()
+        controls.setSpacing(6)
         layout.addLayout(controls)
         self.message = label("")
         self.message.setWordWrap(True)
         controls.addWidget(self.message, 1)
+        self.mirror = button("Mirror")
+        self.correct = button("Correct")
+        for control in (self.mirror, self.correct):
+            control.setCheckable(True)
+            controls.addWidget(control)
+            control.toggled.connect(self.sync_orientation)
+        self.mirror.toggled.connect(self.update_image)
         self.pause = button("Pause", self.toggle)
         self.reset = button("Reset", lambda: self.finish("reset"))
         self.stop = button("Stop", lambda: self.finish("stop"))
@@ -151,13 +197,28 @@ class Window(QStackedWidget):
         else:
             self.canvas.show()
             self.analysis.show()
-        self.expand.setText("Restore" if self.canvas.isHidden() else "Expand")
-        self.hide_panel.setText("Show" if self.analysis.isHidden() else "Hide")
+        self.expand.setText(self.text_for("Restore", "استعادة") if self.canvas.isHidden() else self.text_for("Expand", "تكبير"))
+        self.hide_panel.setText(self.text_for("Show", "إظهار") if self.analysis.isHidden() else self.text_for("Hide", "إخفاء"))
         self.analysis.refresh()
 
+    def sync_orientation(self):
+        if self.worker:
+            for control, flag in ((self.correct, self.worker.correct), (self.mirror, self.worker.mirror)):
+                if control.isChecked():
+                    flag.set()
+                else:
+                    flag.clear()
+
+    def update_image(self):
+        if self.view is not None:
+            self.canvas.image = self.view.selected_image(self.words.currentRow(), self.mirror.isChecked())
+            self.canvas.update()
+
     def inspect_word(self, index):
+        self.update_image()
         if index < 0 or self.view is None:
-            self.paths.setText("Select a word to inspect its path.")
+            self.paths.setText(self.text_for("Select a word to inspect its path.", "اختر كلمة لمعاينة مسارها."))
+            self.paths.setToolTip("")
             return
         word = self.session.words[index]
         result = self.view.diagnostics.results.get(word, {})
@@ -176,29 +237,55 @@ class Window(QStackedWidget):
         except (ValueError, OSError) as exc:
             self.settings.error.setText(str(exc))
             return
+        self.mirror.setChecked(False)
+        self.correct.setChecked(False)
         self.setCurrentIndex(1)
         self.launch()
 
     def launch(self):
         self.view = None
-        self.analysis.reset(self.session.backend)
+        self.analysis.reset(self.session.backend, self.arabic)
+        for i, name in enumerate(("الكلمات", "المصدر", "المراحل", "الحروف", "التتبّع", "الأداء")):
+            self.tabs.setTabText(i, self.text_for(Analysis.titles[i], name))
+        self.tracking_title.setText(self.text_for("Tracking", "التتبّع"))
+        self.word_title.setText(self.text_for("Words", "الكلمات"))
+        self.back.setText(self.text_for("←  Settings", "الإعدادات  →"))
+        self.all_paths.setText(self.text_for("All paths", "كل المسارات"))
+        self.save.setText(self.text_for("Save snapshot", "حفظ صورة"))
+        if self.settings.mode.checkedId() == 2:
+            self.save.setText(self.text_for("Save", "حفظ"))
+        self.reset.setText(self.text_for("Reset", "إعادة"))
+        self.stop.setText(self.text_for("Stop", "إيقاف"))
+        self.canvas.empty_text = self.text_for("Reading source…", "جارٍ فتح المصدر…")
         self.resize_analysis("restore")
         self.canvas.image = None
         self.canvas.update()
-        self.state.setText("INITIALIZING")
+        self.state.setText(self.text_for("INITIALIZING", "جارٍ التحضير"))
         self.metrics.clear()
-        self.message.setText("Opening source…")
+        self.message.setText(self.text_for("Opening source…", "جارٍ فتح المصدر…"))
         mode = self.settings.mode.checkedId()
         name = ("IMAGE", "VIDEO", f"CAMERA {self.session.source}")[mode]
+        if self.arabic:
+            name = ("صورة", "فيديو", f"كاميرا {self.session.source}")[mode]
         self.source.setText(f"{name}    /    {self.session.backend.upper()}")
         self.show_words((None,) * len(self.session.words))
+        self.inspect_word(-1)
+        self.mirror.setText(self.text_for("Mirror (M)", "عكس العرض (M)"))
+        self.correct.setText(self.text_for("Correct (U)", "تصحيح (U)"))
+        self.mirror.setToolTip(self.text_for("Mirror display only", "عكس العرض فقط"))
+        self.correct.setToolTip(self.text_for("Flip camera input before reading", "عكس صورة الكاميرا قبل القراءة"))
+        for control, key in ((self.mirror, "M"), (self.correct, "U")):
+            control.setVisible(mode == 2)
+            control.setEnabled(mode == 2)
+            control.setShortcut(key)
         self.pause.setVisible(mode != 0)
-        self.pause.setText("Pause")
+        self.pause.setText(self.text_for("Pause", "إيقاف مؤقت"))
         self.pause.setEnabled(True)
         self.stop.setEnabled(True)
         self.reset.setEnabled(True)
         self.save.setEnabled(False)
         self.worker = Worker(self.session)
+        self.sync_orientation()
         self.worker.finished.connect(self.finished)
         self.worker.start()
         self.timer.start()
@@ -209,9 +296,13 @@ class Window(QStackedWidget):
         uncertain = statuses.count("uncertain") + statuses.count("ambiguous")
         missing = statuses.count("not_found")
         self.total.setWordWrap(True)
-        self.total.setText(f"{found} found · {missing} missing · {uncertain} uncertain")
+        self.total.setText(self.text_for(f"{found} found · {missing} missing · {uncertain} uncertain",
+                                          f"{found} مطابقة · {missing} غائبة · {uncertain} غير مؤكدة"))
         for i, (word, status) in enumerate(zip(self.session.words, statuses)):
             tag = {None: "Pending", "exact": "Found", "not_found": "Missing"}.get(status, "Uncertain")
+            if self.arabic:
+                tag = {None: "انتظار", "exact": "مطابقة", "not_found": "غير موجودة",
+                       "ambiguous": "عدّة احتمالات", "uncertain": "غير مؤكدة"}[status]
             item = QListWidgetItem(f"{word}    ·    {tag}")
             if status in ("exact", "uncertain"):
                 dot = QPixmap(14, 14)
@@ -240,25 +331,29 @@ class Window(QStackedWidget):
             selected = self.words.currentRow()
             self.show_words(view.statuses)
             self.words.setCurrentRow(selected)
-        self.canvas.image = view.image
-        self.canvas.update()
+        self.update_image()
         self.save.setEnabled(True)
-        self.state.setText(view.state)
+        self.state.setText({"SEARCH": "بحث", "LOCK": "تثبيت", "READ": "قراءة",
+                            "TRACK": "تتبّع", "LOST": "فقدان الرقعة"}.get(view.state, view.state)
+                           if self.arabic else view.state)
         self.metrics.setText(f"Grid   {view.grid}     ·     {view.fps:.1f} FPS\n"
                              f"Frame   {view.image.width()} × {view.image.height()}")
+        if self.arabic:
+            self.metrics.setText(f"الرقعة   {view.grid}   ·   {view.fps:.1f} إطار/ث\n"
+                                 f"الصورة   {view.image.width()} × {view.image.height()}")
         if not self.worker.paused.is_set() and not self.pending:
-            self.message.setText(view.reason or "Processing")
+            self.message.setText(view.reason or self.text_for("Processing", "جارٍ المعالجة"))
 
     def toggle(self):
         paused = self.worker.paused
         if paused.is_set():
             paused.clear()
-            self.pause.setText("Pause")
-            self.message.setText("Processing")
+            self.pause.setText(self.text_for("Pause", "إيقاف مؤقت"))
+            self.message.setText(self.text_for("Processing", "جارٍ المعالجة"))
         else:
             paused.set()
-            self.pause.setText("Resume")
-            self.message.setText("Paused")
+            self.pause.setText(self.text_for("Resume", "متابعة"))
+            self.message.setText(self.text_for("Paused", "متوقف مؤقتاً"))
 
     def finish(self, action):
         if self.pending == "close":
@@ -266,7 +361,7 @@ class Window(QStackedWidget):
         self.pending = action
         if self.worker:
             self.worker.stop.set()
-            self.message.setText("Stopping…")
+            self.message.setText(self.text_for("Stopping…", "جارٍ الإيقاف…"))
             for control in (self.reset, self.stop, self.pause):
                 control.setEnabled(False)
         else:
@@ -278,6 +373,7 @@ class Window(QStackedWidget):
         error = self.worker.error
         self.worker.deleteLater()
         self.worker = None
+        self.correct.setEnabled(False)
         self.pause.setEnabled(False)
         self.stop.setEnabled(False)
         self.reset.setEnabled(True)
@@ -290,16 +386,18 @@ class Window(QStackedWidget):
         action, self.pending = self.pending, None
         if action == "close":
             self.close()
-        elif action == "back":
+        elif action in ("back", "switch"):
             self.analysis.stages.reset()
             self.setCurrentIndex(0)
+            if action == "switch":
+                self.switch_language()
         elif action == "reset":
             self.launch()
         elif action == "stop":
-            self.message.setText("Stopped")
+            self.message.setText(self.text_for("Stopped", "توقّف"))
         elif self.view:
-            self.message.setText(self.view.reason or ("Video ended" if self.settings.mode.checkedId()
-                                                      else "Image processed"))
+            self.message.setText(self.view.reason or (self.text_for("Video ended", "انتهى الفيديو")
+                              if self.settings.mode.checkedId() else self.text_for("Image processed", "تمت قراءة الصورة")))
 
     def closeEvent(self, event):
         if self.worker:
@@ -311,7 +409,7 @@ class Window(QStackedWidget):
     def snapshot(self):
         image = self.canvas.image
         name = datetime.now().strftime("AR_%Y%m%d_%H%M%S.png")
-        dialog = QFileDialog(self, "Save snapshot")
+        dialog = QFileDialog(self, self.text_for("Save snapshot", "حفظ صورة"))
         dialog.setAcceptMode(QFileDialog.AcceptSave)
         dialog.setNameFilter("PNG (*.png)")
         dialog.setDefaultSuffix("png")

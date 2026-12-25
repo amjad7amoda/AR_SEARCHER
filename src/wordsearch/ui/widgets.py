@@ -60,7 +60,8 @@ class Picker(QWidget):
         self.path.setPlaceholderText(f"Choose {kind.lower()} file…")
         self.path.textChanged.connect(self.path.setToolTip)
         row.addWidget(self.path)
-        row.addWidget(button("Browse", self.browse))
+        self.browse_button = button("Browse", self.browse)
+        row.addWidget(self.browse_button)
 
     def browse(self):
         path, _ = QFileDialog.getOpenFileName(

@@ -8,3 +8,5 @@ Main_Project_*
 build/
 dist/
 .pytest_cache/
+
+.venv/
