@@ -10,11 +10,12 @@ def main(argv=None):
     parser = argparse.ArgumentParser(
         prog="python -m ar_wordsearch",
         description="Solve a word search and display the projected paths.",
-        epilog="Keys: q/Esc quit, p pause, r reset, d debug, s snapshot, u raw camera 0 in debug.")
+        epilog="Keys: q/Esc quit, p pause, r reset, d debug, s snapshot, u raw camera 0 in debug, n next path (--free).")
     parser.add_argument("--backend", choices=("opencv", "manual"), default="opencv",
                         help="use OpenCV (default) or the slower NumPy implementations")
     parser.add_argument("--source", default="0", help="0 (Iriun), 1 (Acer), video, image or folder")
     parser.add_argument("--words", default="words.txt", help="English words, one per line")
+    parser.add_argument("--free", action="store_true", help="words may turn (B2 bonus)")
     parser.add_argument("--debug", action="store_true", help="show timings and tracking diagnostics")
     parser.add_argument("--mirror", action="store_true", help="mirror the displayed scene after recognition")
     parser.add_argument("--no-display", action="store_true", help="process without opening a window")
@@ -30,7 +31,7 @@ def main(argv=None):
         with use_backend(args.backend):
             tracker, logs = run_ar_wordsearch(
                 source, path, mirror=args.mirror, debug=args.debug,
-                display=not args.no_display, max_frames=args.max_frames,
+                display=not args.no_display, max_frames=args.max_frames, free=args.free,
             )
     except (ValueError, OSError, RuntimeError) as error:
         parser.error(str(error))

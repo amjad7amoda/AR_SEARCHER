@@ -4,7 +4,7 @@ from wordsearch.config import AR_COLORS
 from wordsearch.tracking.states import TrackingState
 
 
-def status_bar(out, tracker, elapsed_ms, debug):
+def status_bar(out, tracker, elapsed_ms, debug, path_index=0):
     title = f"{tracker.state.value}  |  {1000 / max(elapsed_ms, 0.01):.1f} FPS"
     lines = [(title, (255, 255, 255))]
     if debug:
@@ -17,6 +17,9 @@ def status_bar(out, tracker, elapsed_ms, debug):
     if tracker.state == TrackingState.TRACK and tracker.results is not None:
         for i, (word, result) in enumerate(tracker.results.items()):
             suffix = " ?" if result["status"] in ("uncertain", "ambiguous") else ""
+            count = len(result["matches"])
+            if tracker.free and count > 1:  # which alternative is shown, e.g. 1/2
+                suffix = f" {path_index % count + 1}/{count}"
             color = AR_COLORS[i % len(AR_COLORS)] if result["found"] else (170, 175, 184)
             chips.append((word + suffix, color))
         count = sum(result["found"] for result in tracker.results.values())

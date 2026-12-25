@@ -72,6 +72,7 @@ class Settings(QWidget):
         columns.addLayout(right, 1)
         words = card(right, "Search words")
         self.method = choices(words, "Select Words", "Enter Words")
+        self.paths = choices(words, "Straight words", "Free path")
         self.file = Picker("Text", [".txt"])
         words.addWidget(self.file)
         self.count = label("", "tag")
@@ -152,4 +153,5 @@ class Settings(QWidget):
             source = self.index.value() if device == 2 else device
         else:
             source = media_path(self.inputs.currentWidget().path.text(), VIDEOS if mode else IMAGES)
-        return Session(source, self.words(), ("opencv", "manual")[self.backend.checkedId()])
+        return Session(source, self.words(), ("opencv", "manual")[self.backend.checkedId()],
+                       bool(self.paths.checkedId()))

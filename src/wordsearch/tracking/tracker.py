@@ -22,7 +22,8 @@ from wordsearch.tracking.states import TrackingState
 
 class GridTracker:
 
-    def __init__(self, words):
+    def __init__(self, words, free=False):
+        self.free = free  # B2: allow turning words
         self.words = tuple(words)
         self.frame_count = self.detections = self.reads = self.searches = 0
         self.board_id = 0
@@ -135,7 +136,7 @@ class GridTracker:
         warped = sampling_grid(dict(warped=warped, measured=self.measured, cell=self.cell))
         self.reads += 1
         if self.rotation is None:
-            solution = recognize_board(warped, self.words, self.cell)
+            solution = recognize_board(warped, self.words, self.cell, self.free)
             self.searches += 4
             if solution["ambiguous"]:
 
@@ -172,7 +173,7 @@ class GridTracker:
             return
         self.last_searched = voted
         started = time.perf_counter()
-        results = search_words(voted, self.words, confidence, margins, options)
+        results = search_words(voted, self.words, confidence, margins, options, self.free)
         self.timings["search"] = (time.perf_counter() - started) * 1000
         self.searches += 1
         if self.results is not None:

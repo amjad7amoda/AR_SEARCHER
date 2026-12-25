@@ -41,6 +41,7 @@ class Session:
     source: Path | int
     words: list[str]
     backend: str
+    free: bool = False
 
 
 @dataclass
@@ -62,6 +63,7 @@ class Worker(QThread):
         self.session = session
         self.stop = Event()
         self.paused = Event()
+        self.next_path = Event()
         self.latest = None
         self.error = ""
 
@@ -77,7 +79,7 @@ class Worker(QThread):
             self.error = str(exc) or type(exc).__name__
 
     def process(self, stream):
-        tracker = GridTracker(self.session.words)
+        tracker = GridTracker(self.session.words, self.session.free)
         overlay = WordOverlay()
         recorder = Recorder(stream)
         still = stream.source_type == "image"
@@ -103,8 +105,14 @@ class Worker(QThread):
                 return
             read_ms = (perf_counter() - start) * 1000
             metrics = tracker.step(frame)
+            if self.next_path.is_set():
+                self.next_path.clear()
+                overlay.next_path()
             rendering = perf_counter()
-            output = overlay.draw(frame, tracker, metrics["ms"])
+            output = overlay.draw(
+                frame, tracker, metrics["ms"],
+                mirror=(stream.source_type == "camera"),
+            )
             render_ms = (perf_counter() - rendering) * 1000
             diagnostics = recorder.snapshot(frame, tracker, metrics, read_ms, render_ms)
             height, width = output.shape[:2]
@@ -118,7 +126,9 @@ class Worker(QThread):
             self.latest = View(image, tracker.state.value, grid, 1 / average,
                                statuses, tracker.reason, diagnostics)
             count += 1
-            if still and count == 12:
-                return
+            if still and count >= 12:
+                if not tracker.free:
+                    return
+                self.stop.wait(0.1)  # free mode: stay alive so "Next path" works
             if interval:
                 self.stop.wait(max(0, interval - (perf_counter() - start)))

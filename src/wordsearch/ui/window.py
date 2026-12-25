@@ -134,7 +134,9 @@ class Window(QStackedWidget):
         self.stop = button("Stop", lambda: self.finish("stop"))
         self.save = button("Save snapshot", self.snapshot)
         self.save.setObjectName("primary")
-        for control in (self.pause, self.reset, self.stop, self.save):
+        self.next = button("Next path (N)", lambda: self.worker and self.worker.next_path.set())
+        self.next.setShortcut("N")
+        for control in (self.next, self.pause, self.reset, self.stop, self.save):
             controls.addWidget(control)
 
     def open_tab(self, index):
@@ -164,7 +166,7 @@ class Window(QStackedWidget):
         paths = []
         for hit in result.get("matches", []):
             cells = " → ".join(f"R{r+1} C{c+1}" for r, c in hit["cells"])
-            paths.append(f"{hit['direction']}   {cells}")
+            paths.append(f"{hit.get('direction', 'free')}   {cells}")
         text = "\n".join(paths) or result.get("status", "Pending").replace("_", " ").title()
         self.paths.setText(text if len(text) <= 85 else text[:80] + "…")
         self.paths.setToolTip(text)
@@ -193,6 +195,7 @@ class Window(QStackedWidget):
         self.source.setText(f"{name}    /    {self.session.backend.upper()}")
         self.show_words((None,) * len(self.session.words))
         self.pause.setVisible(mode != 0)
+        self.next.setVisible(self.session.free)
         self.pause.setText("Pause")
         self.pause.setEnabled(True)
         self.stop.setEnabled(True)

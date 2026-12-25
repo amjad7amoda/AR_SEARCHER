@@ -17,12 +17,12 @@ from wordsearch.tracking.tracker import track_board
 
 
 def run_ar_wordsearch(source=0, words_path=Path("data/words.txt"), *, mirror=False,
-                      debug=False, display=True, max_frames=None, analyze=False):
+                      debug=False, display=True, max_frames=None, analyze=False, free=False):
 
     words = load_words(words_path)
     if not words:
         raise ValueError("Provide at least one search word.")
-    tracker = GridTracker(words)
+    tracker = GridTracker(words, free)
     overlay = WordOverlay()
     stream = VideoSource(source)
     still = stream.source_type == "image"
@@ -61,7 +61,10 @@ def run_ar_wordsearch(source=0, words_path=Path("data/words.txt"), *, mirror=Fal
                     frame = cv2.flip(raw_frame, 1)
                 tracker, metrics = track_board(frame, tracker)
                 rendering = time.perf_counter()
-                last_view = overlay.draw(frame, tracker, frame_ms or metrics["ms"], debug, mirror=mirror)
+                last_view = overlay.draw(
+                    frame, tracker, frame_ms or metrics["ms"], debug,
+                    mirror=(mirror or stream.source_type == "camera"),
+                )
                 metrics["timing_ms"]["render"] = (time.perf_counter() - rendering) * 1000
                 elapsed = (time.perf_counter() - started) * 1000
                 frame_ms = elapsed if frame_ms is None else 0.85 * frame_ms + 0.15 * elapsed
@@ -85,6 +88,13 @@ def run_ar_wordsearch(source=0, words_path=Path("data/words.txt"), *, mirror=Fal
                 tracker.reset()
                 overlay = WordOverlay()
                 paused = False
+            if key == ord("n") and free:
+                overlay.next_path()
+                if paused:  # redraw now, the loop is not doing it
+                    last_view = overlay.draw(
+                        frame, tracker, frame_ms, debug,
+                        mirror=(mirror or stream.source_type == "camera"),
+                    )
             if key == ord("d"):
                 debug = not debug
             # Iriun diagnostic only. Save the camera input before any display overlay.
@@ -106,7 +116,7 @@ def run_ar_wordsearch(source=0, words_path=Path("data/words.txt"), *, mirror=Fal
                                             tracker.rows * tracker.cell)
                     grid = sampling_grid(dict(warped=patch, measured=tracker.measured, cell=tracker.cell))
                     for label, sample in (("Corrected", grid), ("Raw orientation", cv2.flip(grid, 1))):
-                        result = recognize_board(sample, tracker.words, tracker.cell)
+                        result = recognize_board(sample, tracker.words, tracker.cell, tracker.free)
                         print(label, "found/exact", result["score"][:2], "rotation", result["rotation"])
             if key == ord("s"):
                 SNAPSHOT_DIR.mkdir(parents=True, exist_ok=True)
