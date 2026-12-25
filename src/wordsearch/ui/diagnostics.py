@@ -33,9 +33,7 @@ class Recorder:
         self.states = Counter()
         self.rate = self.length = 0
         self.media = {"Source": str(stream.source), "Type": stream.source_type.title()}
-        if stream.source_type == "camera":
-            self.media["Horizontal flip"] = "Yes" if stream.source == 0 else "No"
-        else:
+        if stream.source_type != "camera":
             self.media["File size"] = f"{Path(stream.source).stat().st_size / 1048576:.2f} MiB"
         if stream.source_type == "video":
             self.rate = stream.cap.get(cv2.CAP_PROP_FPS)
@@ -48,6 +46,8 @@ class Recorder:
     def snapshot(self, frame, t, metrics, read_ms, render_ms):
         index = t.frame_count
         media = self.media.copy()
+        if getattr(t, "bilateral", False):
+            media["Bilateral"] = True
         media["Resolution"] = f"{frame.shape[1]} × {frame.shape[0]} px"
         media["Format"] = f"BGR · {frame.dtype}"
         if media["Type"] == "Image":
@@ -71,8 +71,8 @@ class Recorder:
             "Cell width": f"{t.cell} px" if t.cell else "—",
             "Frames by state": " · ".join(f"{k} {v}" for k, v in self.states.items()),
         }
-        if t.quad is not None:
-            for i, (x, y) in enumerate(t.quad.reshape(-1, 2), 1):
+        if t.quad is not None and t.state.value != "LOST":
+            for i, (x, y) in enumerate(t.quad[np.argsort(t.corner_ids)], 1):
                 tracking[f"Corner {i} (x, y)"] = f"{x:.1f}, {y:.1f}"
         times = {"Read": read_ms, **{k.title(): v for k, v in metrics["timing_ms"].items()},
                  "Tracker": metrics["ms"], "Overlay": render_ms,

@@ -1,5 +1,7 @@
 """Optional regression run from repository root against the trusted local notebook."""
+import ast
 import json
+from tempfile import TemporaryDirectory
 from pathlib import Path
 
 import cv2
@@ -25,13 +27,22 @@ LISTS = {"easy": EASY, "nature": NATURE, "reading": READING, "example": EXAMPLE,
 
 
 def reference():
-    cells = json.loads(Path("Main_Project_1.ipynb").read_text())["cells"]
-    scope = {}
-    # Exclude the two invocation cells. Never open a live device during comparison.
-    for cell in cells[:73]:
-        if cell["cell_type"] == "code":
-            exec("".join(cell["source"]), scope)
-    return scope
+    # Run only the trusted export function, never notebook demos or live inputs.
+    path = Path("Main_Project.ipynb")
+    cells = json.loads(path.read_text(encoding="utf-8"))["cells"]
+    scope = {"Path": Path, "__name__": "notebook_reference"}
+    for cell in cells:
+        if cell["cell_type"] != "code":
+            continue
+        tree = ast.parse("".join(cell["source"]))
+        for node in tree.body:
+            if isinstance(node, ast.FunctionDef) and node.name == "export_ar_wordsearch":
+                exec(compile(ast.Module([node], []), str(path), "exec"), scope)
+                with TemporaryDirectory() as folder:
+                    module = scope["export_ar_wordsearch"](folder, path)
+                    exec(compile(module.read_text(encoding="utf-8"), str(module), "exec"), scope)
+                return scope
+    raise RuntimeError("Missing export_ar_wordsearch in Main_Project.ipynb")
 
 
 def cases():

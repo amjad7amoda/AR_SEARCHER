@@ -1,29 +1,50 @@
 from pathlib import Path
 
-from PySide6.QtCore import QTimer
+from PySide6.QtCore import Qt, QTimer
 from PySide6.QtWidgets import (
-    QBoxLayout, QHBoxLayout, QListWidget, QPlainTextEdit, QSpinBox, QStackedWidget,
+    QBoxLayout, QHBoxLayout, QListWidget, QPlainTextEdit, QComboBox, QStackedWidget,
     QVBoxLayout, QWidget,
 )
 
+from .cameras import list_cameras
 from .session import IMAGES, VIDEOS, Session, media_path, read_words
 from .widgets import Picker, button, card, choices, label
 
 
 class Settings(QWidget):
-    def __init__(self, start):
+    def __init__(self, start, arabic=False):
         super().__init__()
+        self.arabic = arabic
+        self.setLayoutDirection(Qt.RightToLeft if arabic else Qt.LeftToRight)
         layout = QVBoxLayout(self)
         layout.setContentsMargins(0, 0, 0, 0)
         layout.setSpacing(18)
-        layout.addWidget(label("New search", "title"))
+        title = QHBoxLayout()
+        title.addWidget(label("بحث جديد" if arabic else "New search", "title"))
+        title.addStretch()
+        self.examples = []
+        samples = (
+            [("الحيوانات", "data/arabic/1.png", "examples/arabic_animals.txt"),
+             ("المفردات", "data/arabic/2.png", "examples/arabic_vocabulary.txt")]
+            if arabic else
+            [("Example image", "data/images/example_1.png", "data/example_words.txt"),
+             ("Example video", "data/videos/test_video.mp4", "data/example_words.txt")]
+        )
+        for name, image, words in samples:
+            if Path(image).is_file() and Path(words).is_file():
+                example = button(name)
+                example.clicked.connect(lambda checked=False, i=image, w=words: self.example(i, w))
+                self.examples.append(example)
+                title.addWidget(example)
+        layout.addLayout(title)
         self.columns = columns = QHBoxLayout()
         columns.setSpacing(18)
         layout.addLayout(columns, 1)
         left = QVBoxLayout()
         columns.addLayout(left, 1)
-        source = card(left, "Source")
-        self.mode = choices(source, "Image", "Video", "Live camera")
+        source = card(left, "المصدر" if arabic else "Source")
+        modes = ("صورة", "فيديو", "كاميرا") if arabic else ("Image", "Video", "Live camera")
+        self.mode = choices(source, *modes)
         self.inputs = QStackedWidget()
         source.addWidget(self.inputs)
         self.image = Picker("Image", IMAGES)
@@ -33,12 +54,12 @@ class Settings(QWidget):
         camera = QWidget()
         row = QHBoxLayout(camera)
         row.setContentsMargins(0, 0, 0, 0)
-        self.device = choices(row, "Iriun · 0", "Acer · 1", "Other")
-        self.index = QSpinBox()
-        self.index.setRange(2, 999)
-        self.index.setEnabled(False)
-        self.device.button(2).toggled.connect(self.index.setEnabled)
-        row.addWidget(self.index)
+        self.device = QComboBox()
+        self.device.setSizeAdjustPolicy(QComboBox.AdjustToMinimumContentsLengthWithIcon)
+        self.device.setMinimumContentsLength(10)
+        row.addWidget(self.device, 1)
+        self.scan_button = button("تحديث" if arabic else "Refresh", self.refresh_cameras)
+        row.addWidget(self.scan_button)
         self.inputs.addWidget(camera)
         self.inputs.setFixedHeight(48)
         self.hint = label("")
@@ -47,19 +68,23 @@ class Settings(QWidget):
         source.addStretch()
         self.mode.idClicked.connect(self.inputs.setCurrentIndex)
         self.mode.idClicked.connect(self.describe)
-        self.device.idClicked.connect(self.describe)
+        self.mode.idClicked.connect(self.refresh_cameras)
         for picker in (self.image, self.video):
             picker.path.textChanged.connect(self.describe)
         self.describe()
 
-        backend = card(left, "Backend")
-        self.backend = choices(backend, "OpenCV (Default)", "Manual (From Scratch)")
+        backend = card(left, "المعالجة" if arabic else "Backend")
+        self.backend = choices(backend, "OpenCV", "يدوي" if arabic else "Manual (From Scratch)")
         description = label("")
         description.setWordWrap(True)
         backend.addWidget(description)
         backend.addStretch()
 
         def explain(manual):
+            if arabic:
+                description.setText("تنفيذ يدوي للهندسة والمورفولوجيا والمكوّنات المتصلة باستخدام NumPy. قد تستغرق القراءة وقتاً أطول."
+                                    if manual else "كشف الرقعة وقراءة الحروف وتتبّعها باستخدام OpenCV وNumPy.")
+                return
             description.setText(
                 "Uses the library’s NumPy implementations for geometry, morphology, "
                 "components and matching. Processing may take longer."
@@ -70,8 +95,8 @@ class Settings(QWidget):
 
         right = QVBoxLayout()
         columns.addLayout(right, 1)
-        words = card(right, "Search words")
-        self.method = choices(words, "Select Words", "Enter Words")
+        words = card(right, "كلمات البحث" if arabic else "Search words")
+        self.method = choices(words, "ملف كلمات" if arabic else "Select Words", "كتابة الكلمات" if arabic else "Enter Words")
         self.file = Picker("Text", [".txt"])
         words.addWidget(self.file)
         self.count = label("", "tag")
@@ -79,9 +104,9 @@ class Settings(QWidget):
         self.preview = QListWidget()
         words.addWidget(self.preview, 1)
         self.editor = QPlainTextEdit()
-        self.editor.setPlaceholderText("CAMERA\nPIXEL\nKERNEL")
+        self.editor.setPlaceholderText("حصان\nغزال\nثعلب" if arabic else "CAMERA\nPIXEL\nKERNEL")
         words.addWidget(self.editor, 1)
-        words.addWidget(label("One English word per line  ·  A–Z only"))
+        words.addWidget(label("كلمة في كل سطر  ·  ٢٨ حرفاً دون تشكيل" if arabic else "One English word per line  ·  A–Z only"))
         self.delay = QTimer(self, singleShot=True, interval=180)
         self.delay.timeout.connect(self.refresh)
         self.file.path.textChanged.connect(lambda: self.delay.start())
@@ -94,9 +119,26 @@ class Settings(QWidget):
         self.error = label("", "error")
         self.error.setWordWrap(True)
         footer.addWidget(self.error, 1)
-        self.start = button("Start   →", start)
+        self.start = button("ابدأ   ←" if arabic else "Start   →", start)
         self.start.setObjectName("primary")
         footer.addWidget(self.start)
+
+        if arabic:
+            for picker, title in zip((self.image, self.video, self.file), ("صورة", "فيديو", "ملف كلمات")):
+                picker.path.setPlaceholderText("اختر " + title)
+                picker.browse_button.setText("تصفّح")
+            option = self.editor.document().defaultTextOption()
+            option.setTextDirection(Qt.RightToLeft)
+            option.setAlignment(Qt.AlignRight | Qt.AlignAbsolute)
+            self.editor.document().setDefaultTextOption(option)
+
+    def example(self, media, words):
+        self.mode.button(int(Path(media).suffix.lower() in VIDEOS)).click()
+        self.inputs.currentWidget().path.setText(media)
+        self.method.button(0).click()
+        self.file.path.setText(words)
+        self.refresh()
+        self.start.click()
 
     def resizeEvent(self, event):
         narrow = self.width() < 850
@@ -104,23 +146,42 @@ class Settings(QWidget):
         self.setMinimumHeight(940 if narrow else 510)
         super().resizeEvent(event)
 
+    def refresh_cameras(self):
+        if self.mode.checkedId() != 2:
+            return
+        previous = self.device.currentData()
+        self.device.clear()
+        for index, name in list_cameras():
+            self.device.addItem(f"{name}  ·  {index}", index)
+        available = bool(self.device.count())
+        self.device.setEnabled(available)
+        if available:
+            self.device.setCurrentIndex(max(0, self.device.findData(previous)))
+        else:
+            self.device.addItem("لا توجد كاميرات" if self.arabic else "No cameras found")
+        self.error.clear()
+        self.describe()
+
     def describe(self):
         mode = self.mode.checkedId()
         if mode == 2:
-            correction = "Horizontal correction on." if self.device.checkedId() == 0 else "Original orientation."
-            self.hint.setText(f"{correction} Camera opens on Start.")
+            if self.device.currentData() is None:
+                self.hint.setText("وصّل كاميرا واضغط تحديث" if self.arabic else "Connect a camera and click Refresh.")
+            else:
+                self.hint.setText("تفتح الكاميرا عند البدء. M لعكس العرض و U لتصحيح القراءة."
+                                  if self.arabic else "Camera opens on Start. M mirrors the view. U corrects mirrored input.")
         else:
             path = Path(self.inputs.currentWidget().path.text())
             if path.is_file():
-                self.hint.setText("Selected   ·   " + path.name)
+                self.hint.setText(("المصدر   ·   " if self.arabic else "Selected   ·   ") + path.name)
             else:
                 self.hint.setText("PNG, JPG, BMP or TIFF" if not mode else
                                   "MP4, AVI, MOV, MKV, WebM or MPEG")
 
     def words(self):
         if self.method.checkedId():
-            return read_words(text=self.editor.toPlainText())
-        return read_words(self.file.path.text())
+            return read_words(text=self.editor.toPlainText(), arabic=self.arabic)
+        return read_words(self.file.path.text(), arabic=self.arabic)
 
     def refresh(self):
         direct = bool(self.method.checkedId())
@@ -129,27 +190,30 @@ class Settings(QWidget):
         self.editor.setVisible(direct)
         self.preview.clear()
         if not direct and not self.file.path.text():
-            self.count.setText("PREVIEW")
-            self.preview.addItem("Select a UTF-8 .txt file to preview words.")
+            self.count.setText("معاينة" if self.arabic else "PREVIEW")
+            self.preview.addItem("اختر ملف كلمات بترميز UTF-8" if self.arabic else "Select a UTF-8 .txt file to preview words.")
             return
         try:
             words = self.words()
         except (ValueError, OSError) as exc:
-            self.count.setText("CHECK INPUT")
+            self.count.setText("تحقّق من الكلمات" if self.arabic else "CHECK INPUT")
             if not direct:
                 self.preview.addItem(str(exc))
             self.count.setToolTip(str(exc))
             return
         self.count.setToolTip("")
         self.count.setText("1 UNIQUE WORD" if len(words) == 1 else f"{len(words)} UNIQUE WORDS")
+        if self.arabic:
+            self.count.setText(f"عدد الكلمات المختلفة  ·  {len(words)}")
         if not direct:
             self.preview.addItems([f"  {n:02}     {word}" for n, word in enumerate(words, 1)])
 
     def session(self):
         mode = self.mode.checkedId()
         if mode == 2:
-            device = self.device.checkedId()
-            source = self.index.value() if device == 2 else device
+            source = self.device.currentData()
+            if source is None:
+                raise ValueError(self.hint.text())
         else:
             source = media_path(self.inputs.currentWidget().path.text(), VIDEOS if mode else IMAGES)
-        return Session(source, self.words(), ("opencv", "manual")[self.backend.checkedId()])
+        return Session(source, self.words(), ("opencv", "manual")[self.backend.checkedId()], self.arabic)

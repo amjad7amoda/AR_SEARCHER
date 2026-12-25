@@ -20,3 +20,19 @@ class OverlayTests(TestCase):
         self.assertFalse(out[:50, :50].any())
         self.assertTrue(out[50:].all())
         self.assertTrue(layer.all())
+
+    def test_corner_badges_respect_occlusion(self):
+        from wordsearch.ar.overlay import draw_corners
+
+        quad = np.float32([[20, 20], [80, 20], [80, 80], [20, 80]])
+        mask = np.zeros((10, 10), bool)
+        mask[0, 0] = True
+        for mirror in (False, True):
+            out = np.zeros((101, 101, 3), np.uint8)
+            draw_corners(out, quad, (4, 1, 2, 3), 101, mirror, mask)
+            if mirror:
+                out = out[:, ::-1]
+            self.assertFalse(out[:50, :50].any())
+            self.assertTrue(out[:50, 50:].any())
+            self.assertTrue(out[50:, :50].any())
+            self.assertTrue(out[50:, 50:].any())
