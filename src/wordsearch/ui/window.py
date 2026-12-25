@@ -1,10 +1,10 @@
 from datetime import datetime
 
-from PySide6.QtCore import Qt, QTimer
+from PySide6.QtCore import QSize, Qt, QTimer
 from PySide6.QtGui import QColor, QIcon, QPainter, QPixmap
 from PySide6.QtWidgets import (
     QFileDialog, QHBoxLayout, QListWidget, QListWidgetItem, QMessageBox,
-    QScrollArea, QSplitter, QStackedWidget, QTabBar, QVBoxLayout, QWidget,
+    QScrollArea, QSplitter, QStackedWidget, QStyle, QTabBar, QVBoxLayout, QWidget,
 )
 
 from wordsearch.config import AR_COLORS
@@ -125,6 +125,20 @@ class Window(QStackedWidget):
         self.split.setHandleWidth(12)
         self.split.setChildrenCollapsible(False)
         layout.addWidget(self.split, 1)
+        gallery = QWidget()
+        gallery_layout = QVBoxLayout(gallery)
+        gallery_layout.setContentsMargins(0, 0, 0, 0)
+        self.gallery_title = label("Images")
+        gallery_layout.addWidget(self.gallery_title)
+        self.gallery = QListWidget()
+        self.gallery.setIconSize(QSize(104, 76))
+        self.gallery.currentRowChanged.connect(self.select_folder_image)
+        gallery_layout.addWidget(self.gallery)
+        gallery.setMinimumWidth(140)
+        gallery.setMaximumWidth(185)
+        self.gallery_panel = gallery
+        self.split.addWidget(gallery)
+        gallery.hide()
         self.canvas = Canvas()
         self.canvas.setMinimumWidth(140)
         self.split.addWidget(self.canvas)
@@ -157,8 +171,8 @@ class Window(QStackedWidget):
         self.analysis = Analysis(panel)
         self.analysis.setMinimumWidth(350)
         self.split.addWidget(self.analysis)
-        self.split.setSizes([646, 402])
-        self.split.setStretchFactor(0, 1)
+        self.split.setSizes([150, 646, 402])
+        self.split.setStretchFactor(1, 1)
         self.tabs.currentChanged.connect(self.analysis.setCurrentIndex)
         self.tabs.tabBarClicked.connect(self.open_tab)
         self.tabs.tabBarDoubleClicked.connect(lambda: self.resize_analysis("expand"))
@@ -180,7 +194,10 @@ class Window(QStackedWidget):
         self.stop = button("Stop", lambda: self.finish("stop"))
         self.save = button("Save snapshot", self.snapshot)
         self.save.setObjectName("primary")
-        for control in (self.pause, self.reset, self.stop, self.save):
+        self.path_index = 0
+        self.next = button("Next path (N)", self.next_path)
+        self.next.setShortcut("N")
+        for control in (self.next, self.pause, self.reset, self.stop, self.save):
             controls.addWidget(control)
 
     def open_tab(self, index):
@@ -209,9 +226,13 @@ class Window(QStackedWidget):
                 else:
                     flag.clear()
 
+    def next_path(self):
+        self.path_index += 1
+        self.update_image()
+
     def update_image(self):
         if self.view is not None:
-            self.canvas.image = self.view.selected_image(self.words.currentRow(), self.mirror.isChecked())
+            self.canvas.image = self.view.selected_image(self.words.currentRow(), self.mirror.isChecked(), self.path_index)
             self.canvas.update()
 
     def inspect_word(self, index):
@@ -225,7 +246,7 @@ class Window(QStackedWidget):
         paths = []
         for hit in result.get("matches", []):
             cells = " → ".join(f"R{r+1} C{c+1}" for r, c in hit["cells"])
-            paths.append(f"{hit['direction']}   {cells}")
+            paths.append(f"{hit.get('direction', 'free')}   {cells}")
         text = "\n".join(paths) or result.get("status", "Pending").replace("_", " ").title()
         self.paths.setText(text if len(text) <= 85 else text[:80] + "…")
         self.paths.setToolTip(text)
@@ -244,6 +265,11 @@ class Window(QStackedWidget):
 
     def launch(self):
         self.view = None
+        self.folder_views = []
+        self.gallery.clear()
+        folder = self.settings.mode.checkedId() == 3
+        self.gallery_panel.setVisible(folder)
+        self.gallery_title.setText(self.text_for("Images", "الصور"))
         self.analysis.reset(self.session.backend, self.arabic)
         for i, name in enumerate(("الكلمات", "المصدر", "المراحل", "الحروف", "التتبّع", "الأداء")):
             self.tabs.setTabText(i, self.text_for(Analysis.titles[i], name))
@@ -264,9 +290,9 @@ class Window(QStackedWidget):
         self.metrics.clear()
         self.message.setText(self.text_for("Opening source…", "جارٍ فتح المصدر…"))
         mode = self.settings.mode.checkedId()
-        name = ("IMAGE", "VIDEO", f"CAMERA {self.session.source}")[mode]
+        name = ("IMAGE", "VIDEO", f"CAMERA {self.session.source}", "IMAGE FOLDER")[mode]
         if self.arabic:
-            name = ("صورة", "فيديو", f"كاميرا {self.session.source}")[mode]
+            name = ("صورة", "فيديو", f"كاميرا {self.session.source}", "مجلّد صور")[mode]
         self.source.setText(f"{name}    /    {self.session.backend.upper()}")
         self.show_words((None,) * len(self.session.words))
         self.inspect_word(-1)
@@ -278,7 +304,9 @@ class Window(QStackedWidget):
             control.setVisible(mode == 2)
             control.setEnabled(mode == 2)
             control.setShortcut(key)
-        self.pause.setVisible(mode != 0)
+        self.pause.setVisible(mode in (1, 2))
+        self.path_index = 0
+        self.next.setVisible(self.session.free)
         self.pause.setText(self.text_for("Pause", "إيقاف مؤقت"))
         self.pause.setEnabled(True)
         self.stop.setEnabled(True)
@@ -286,6 +314,7 @@ class Window(QStackedWidget):
         self.save.setEnabled(False)
         self.worker = Worker(self.session)
         self.sync_orientation()
+        self.worker.image_ready.connect(self.add_folder_image)
         self.worker.finished.connect(self.finished)
         self.worker.start()
         self.timer.start()
@@ -316,12 +345,52 @@ class Window(QStackedWidget):
             item.setToolTip(item.text())
             self.words.addItem(item)
 
+    def add_folder_image(self, view):
+        item = QListWidgetItem()
+        if view is not None:
+            image = view.image.scaled(self.gallery.iconSize(), Qt.KeepAspectRatio, Qt.SmoothTransformation)
+            item.setIcon(QIcon(QPixmap.fromImage(image)))
+            number = len(self.folder_views) + 1
+            item.setData(Qt.AccessibleTextRole, self.text_for(f"Image {number}", f"الصورة {number}"))
+        else:
+            item.setIcon(self.gallery.style().standardIcon(QStyle.SP_MessageBoxWarning))
+            item.setData(Qt.AccessibleTextRole, self.text_for("Unreadable image", "صورة غير قابلة للقراءة"))
+        self.folder_views.append(view)
+        self.gallery.addItem(item)
+        if self.gallery.currentRow() < 0:
+            self.gallery.setCurrentRow(0)
+
+    def select_folder_image(self, index):
+        if index < 0:
+            return
+        self.path_index = 0
+        self.words.setCurrentRow(-1)
+        self.view = None
+        view = self.folder_views[index]
+        if view is not None:
+            self.show_view(view)
+            self.inspect_word(-1)
+            return
+        self.analysis.reset(self.session.backend, self.arabic)
+        self.show_words((None,) * len(self.session.words))
+        self.inspect_word(-1)
+        self.state.setText(self.text_for("Unreadable", "تعذّرت القراءة"))
+        self.metrics.clear()
+        self.canvas.image = None
+        self.canvas.empty_text = self.text_for("Cannot read this image", "تعذّرت قراءة هذه الصورة")
+        self.canvas.update()
+        self.save.setEnabled(False)
+        self.message.setText(self.canvas.empty_text)
+
     def render(self):
         if self.worker.paused.is_set() and not self.worker.isFinished():
             return
         view = self.worker.latest
         if view is None or view is self.view:
             return
+        self.show_view(view)
+
+    def show_view(self, view):
         changed = not self.view or view.diagnostics.reading[0] is not self.view.diagnostics.reading[0]
         self.view = view
         self.analysis.data = view.diagnostics
@@ -341,8 +410,10 @@ class Window(QStackedWidget):
         if self.arabic:
             self.metrics.setText(f"الرقعة   {view.grid}   ·   {view.fps:.1f} إطار/ث\n"
                                  f"الصورة   {view.image.width()} × {view.image.height()}")
-        if not self.worker.paused.is_set() and not self.pending:
-            self.message.setText(view.reason or self.text_for("Processing", "جارٍ المعالجة"))
+        if not self.pending and (self.worker is None or not self.worker.paused.is_set()):
+            status = (self.text_for("Image processed", "تمت قراءة الصورة") if self.folder_views
+                      else self.text_for("Processing", "جارٍ المعالجة"))
+            self.message.setText(view.reason or status)
 
     def toggle(self):
         paused = self.worker.paused
@@ -387,6 +458,8 @@ class Window(QStackedWidget):
         if action == "close":
             self.close()
         elif action in ("back", "switch"):
+            self.gallery.clear()
+            self.folder_views.clear()
             self.analysis.stages.reset()
             self.setCurrentIndex(0)
             if action == "switch":
@@ -397,7 +470,7 @@ class Window(QStackedWidget):
             self.message.setText(self.text_for("Stopped", "توقّف"))
         elif self.view:
             self.message.setText(self.view.reason or (self.text_for("Video ended", "انتهى الفيديو")
-                              if self.settings.mode.checkedId() else self.text_for("Image processed", "تمت قراءة الصورة")))
+                              if self.settings.mode.checkedId() == 1 else self.text_for("Image processed", "تمت قراءة الصورة")))
 
     def closeEvent(self, event):
         if self.worker:

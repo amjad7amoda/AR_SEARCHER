@@ -201,6 +201,18 @@ def analyze_grid_layout(gray_full, quad, rough, cell=64, min_score=0.15):
     return layout
 
 
+def cell_neighbors(R, C):
+    # The (up to) 8 neighbours of every cell.
+    neighbors = {}
+    for r in range(R):
+        for c in range(C):
+            neighbors[(r, c)] = [
+                (r + dr, c + dc) for dr, dc in DIRECTIONS.values()
+                if 0 <= r + dr < R and 0 <= c + dc < C
+            ]
+    return neighbors
+
+
 def build_cell_map(layout):
     R, C, cell = layout["n_rows"], layout["n_cols"], layout["cell"]
 
@@ -215,13 +227,7 @@ def build_cell_map(layout):
         centers_warp.reshape(-1, 1, 2), layout["H_inv"]
     ).reshape(R, C, 2)
 
-    neighbors = {}
-    for r in range(R):
-        for c in range(C):
-            neighbors[(r, c)] = [
-                (r + dr, c + dc) for dr, dc in DIRECTIONS.values()
-                if 0 <= r + dr < R and 0 <= c + dc < C
-            ]
+    neighbors = cell_neighbors(R, C)
 
     return {"n_rows": R, "n_cols": C, "cell": cell,
             "centers_warp": centers_warp, "centers_img": centers_img,

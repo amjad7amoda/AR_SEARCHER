@@ -6,7 +6,7 @@ class VideoSource:
 
     IMAGE_EXTENSIONS = {".jpg", ".jpeg", ".png", ".bmp", ".tif", ".tiff"}
 
-    def __init__(self, source=0, width=1280, height=720):
+    def __init__(self, source=0, width=1280, height=720, *, extension=None):
         self.source = source
         self.cap = None
         self.image_paths = []
@@ -23,10 +23,16 @@ class VideoSource:
 
             if source_path.is_dir():
                 self.source_type = "image_folder"
+                extensions = self.IMAGE_EXTENSIONS
+                if extension:
+                    suffix = "." + extension.lower().lstrip("*.")
+                    if suffix not in extensions:
+                        raise ValueError(f"Unsupported image extension: {extension}")
+                    extensions = {suffix}
                 self.image_paths = sorted(
                     path for path in source_path.iterdir()
                     if path.is_file()
-                    and path.suffix.lower() in self.IMAGE_EXTENSIONS
+                    and path.suffix.lower() in extensions
                 )
 
                 if not self.image_paths:

@@ -1,6 +1,7 @@
 from pathlib import Path
 from wordsearch.search.exact import find_word
 from wordsearch.search.tolerant import find_word_tolerant
+from wordsearch.search.free import search_free_paths
 
 
 def load_words(path):
@@ -11,7 +12,10 @@ def load_words(path):
     return list(dict.fromkeys(words))
 
 
-def search_words(matrix, words, confidence=None, margins=None, candidates=None):
+def search_words(matrix, words, confidence=None, margins=None, candidates=None, free=False):
+
+    if free:  # B2 mode: turning words, exact letters only
+        return search_free_paths(matrix, words)
 
     results = {}
 

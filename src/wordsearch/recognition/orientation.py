@@ -7,7 +7,7 @@ from wordsearch.recognition.templates import get_templates
 from wordsearch.search.words import search_words
 
 
-def solve_orientation(warped, n_rows, n_cols, cell_size, words):
+def solve_orientation(warped, n_rows, n_cols, cell_size, words, free=False):
     shapes, ratios = prepare_cells(warped, n_rows, n_cols, cell_size)
     original_indices = np.arange(n_rows * n_cols).reshape(n_rows, n_cols)
     best = None
@@ -22,7 +22,7 @@ def solve_orientation(warped, n_rows, n_cols, cell_size, words):
 
         scores = match_grid(rotated_shapes, rotated_ratios, *get_templates(), ASPECT_WEIGHT)
         matrix, confidence, margins, candidates = recognize_grid(scores, rotated_shapes)
-        results = search_words(matrix, words, confidence, margins, candidates)
+        results = search_words(matrix, words, confidence, margins, candidates, free)
         found = sum(result["status"] in ("exact", "uncertain") for result in results.values())
         exact = sum(result["status"] == "exact" for result in results.values())
         counts.append((found, exact))

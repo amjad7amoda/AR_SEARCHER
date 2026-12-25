@@ -5,7 +5,7 @@ from threading import Event
 from time import perf_counter
 
 import cv2
-from PySide6.QtCore import QThread
+from PySide6.QtCore import QThread, Signal
 from PySide6.QtGui import QImage
 
 from wordsearch import (ArabicGridTracker, GridTracker, WordOverlay, load_arabic_words,
@@ -46,6 +46,8 @@ class Session:
     words: list[str]
     backend: str
     arabic: bool = False
+    free: bool = False
+    extension: str | None = None
 
 
 @dataclass
@@ -60,10 +62,11 @@ class View:
     geometry: SimpleNamespace
     mirrored: bool
 
-    def selected_image(self, index, mirror=False):
-        if mirror == self.mirrored and (index < 0 or self.geometry.results is None):
+    def selected_image(self, index, mirror=False, path_index=0):
+        if path_index == 0 and mirror == self.mirrored and (index < 0 or self.geometry.results is None):
             return self.image
         overlay = WordOverlay(selected=index if index >= 0 else None)
+        overlay.path_index = path_index
         frame = overlay.draw(self.diagnostics.frame, self.geometry,
                              self.diagnostics.timings["Tracker"][0], mirror=mirror)
         return image_copy(frame)
@@ -76,6 +79,8 @@ def image_copy(frame):
 
 class Worker(QThread):
     """Own capture in this thread. Publish only the latest complete frame."""
+
+    image_ready = Signal(object)
 
     def __init__(self, session):
         super().__init__()
@@ -90,19 +95,28 @@ class Worker(QThread):
     def run(self):
         try:
             with use_backend(self.session.backend):
-                stream = VideoSource(self.session.source)
+                stream = VideoSource(self.session.source, extension=self.session.extension)
                 try:
-                    self.process(stream)
+                    if stream.source_type == "image_folder":
+                        for path in stream.image_paths:
+                            if self.stop.is_set():
+                                break
+                            ok, frame = stream.read()
+                            view = self.process(stream, frame, path) if ok else None
+                            if not self.stop.is_set():
+                                self.image_ready.emit(view)
+                    else:
+                        self.process(stream)
                 finally:
                     stream.release()
         except Exception as exc:
             self.error = str(exc) or type(exc).__name__
 
-    def process(self, stream):
-        tracker = (ArabicGridTracker if self.session.arabic else GridTracker)(self.session.words)
+    def process(self, stream, frame=None, image_path=None):
+        tracker = (ArabicGridTracker if self.session.arabic else GridTracker)(self.session.words, free=self.session.free)
         overlay = WordOverlay()
-        recorder = Recorder(stream)
-        still = stream.source_type == "image"
+        recorder = Recorder(SimpleNamespace(source=image_path, source_type="image") if image_path else stream)
+        still = image_path is not None or stream.source_type == "image"
         video = stream.source_type == "video"
         rate = stream.cap.get(cv2.CAP_PROP_FPS) if video else 0
         interval = 1 / rate if 0 < rate <= 240 else 0
@@ -114,7 +128,7 @@ class Worker(QThread):
                 self.stop.wait(0.03)
                 continue
             start = perf_counter()
-            if not still or count == 0:
+            if not still or (count == 0 and frame is None):
                 ok, frame = stream.read()
                 if not ok or frame is None:
                     if video and count:
@@ -145,16 +159,18 @@ class Worker(QThread):
                 quad=diagnostics.quad, corner_ids=tracker.corner_ids, rows=tracker.rows, cols=tracker.cols, cell=tracker.cell,
                 rotation=tracker.rotation, measured=tracker.measured, bounds=tracker.bounds,
                 state=tracker.state, board_id=tracker.board_id, results=tracker.results,
-                occluded=tracker.occluded)
+                occluded=tracker.occluded, free=tracker.free)
             elapsed = max(perf_counter() - start, interval, 0.0001)
             average = elapsed if average is None else average * .85 + elapsed * .15
             grid = f"{tracker.rows} × {tracker.cols}" if tracker.rows else "—"
             results = tracker.results or {}
             statuses = tuple(results.get(w, {}).get("status") for w in self.session.words)
-            self.latest = View(image, tracker.state.value, grid, 1 / average,
+            view = View(image, tracker.state.value, grid, 1 / average,
                                statuses, tracker.reason, diagnostics, geometry, mirrored)
+            if image_path is None:
+                self.latest = view
             count += 1
-            if still and count == 12:
-                return
+            if still and count >= 12:
+                return view
             if interval:
                 self.stop.wait(max(0, interval - (perf_counter() - start)))
