@@ -2,3 +2,9 @@ venv/
 __pycache__/
 .ipynb_checkpoints/
 Main_Project_*
+.codex/
+
+*.egg-info/
+build/
+dist/
+.pytest_cache/
