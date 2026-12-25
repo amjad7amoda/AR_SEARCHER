@@ -46,6 +46,7 @@ class Session:
     words: list[str]
     backend: str
     arabic: bool = False
+    free: bool = False
 
 
 @dataclass
@@ -60,10 +61,11 @@ class View:
     geometry: SimpleNamespace
     mirrored: bool
 
-    def selected_image(self, index, mirror=False):
-        if mirror == self.mirrored and (index < 0 or self.geometry.results is None):
+    def selected_image(self, index, mirror=False, path_index=0):
+        if path_index == 0 and mirror == self.mirrored and (index < 0 or self.geometry.results is None):
             return self.image
         overlay = WordOverlay(selected=index if index >= 0 else None)
+        overlay.path_index = path_index
         frame = overlay.draw(self.diagnostics.frame, self.geometry,
                              self.diagnostics.timings["Tracker"][0], mirror=mirror)
         return image_copy(frame)
@@ -99,7 +101,7 @@ class Worker(QThread):
             self.error = str(exc) or type(exc).__name__
 
     def process(self, stream):
-        tracker = (ArabicGridTracker if self.session.arabic else GridTracker)(self.session.words)
+        tracker = (ArabicGridTracker if self.session.arabic else GridTracker)(self.session.words, free=self.session.free)
         overlay = WordOverlay()
         recorder = Recorder(stream)
         still = stream.source_type == "image"
@@ -145,7 +147,7 @@ class Worker(QThread):
                 quad=diagnostics.quad, corner_ids=tracker.corner_ids, rows=tracker.rows, cols=tracker.cols, cell=tracker.cell,
                 rotation=tracker.rotation, measured=tracker.measured, bounds=tracker.bounds,
                 state=tracker.state, board_id=tracker.board_id, results=tracker.results,
-                occluded=tracker.occluded)
+                occluded=tracker.occluded, free=tracker.free)
             elapsed = max(perf_counter() - start, interval, 0.0001)
             average = elapsed if average is None else average * .85 + elapsed * .15
             grid = f"{tracker.rows} × {tracker.cols}" if tracker.rows else "—"
@@ -154,7 +156,7 @@ class Worker(QThread):
             self.latest = View(image, tracker.state.value, grid, 1 / average,
                                statuses, tracker.reason, diagnostics, geometry, mirrored)
             count += 1
-            if still and count == 12:
+            if still and count >= 12:
                 return
             if interval:
                 self.stop.wait(max(0, interval - (perf_counter() - start)))

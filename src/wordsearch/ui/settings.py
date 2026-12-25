@@ -96,6 +96,7 @@ class Settings(QWidget):
         right = QVBoxLayout()
         columns.addLayout(right, 1)
         words = card(right, "كلمات البحث" if arabic else "Search words")
+        self.paths = choices(words, "خط مستقيم" if arabic else "Straight words", "مسار حر" if arabic else "Free path")
         self.method = choices(words, "ملف كلمات" if arabic else "Select Words", "كتابة الكلمات" if arabic else "Enter Words")
         self.file = Picker("Text", [".txt"])
         words.addWidget(self.file)
@@ -216,4 +217,4 @@ class Settings(QWidget):
                 raise ValueError(self.hint.text())
         else:
             source = media_path(self.inputs.currentWidget().path.text(), VIDEOS if mode else IMAGES)
-        return Session(source, self.words(), ("opencv", "manual")[self.backend.checkedId()], self.arabic)
+        return Session(source, self.words(), ("opencv", "manual")[self.backend.checkedId()], arabic=self.arabic, free=self.paths.checkedId() == 1)

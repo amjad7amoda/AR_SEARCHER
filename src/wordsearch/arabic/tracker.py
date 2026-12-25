@@ -36,7 +36,7 @@ class ArabicGridTracker(GridTracker):
             layout = dict(n_rows=self.rows, n_cols=self.cols, cell=self.cell)
             solution = solve_arabic_grid({"ocr_warped": board, "cell_map": layout}, self.words)
             self.searches += 4
-            if solution["ambiguous"]:
+            if solution["ambiguous"] and not self.free:
                 self.reason = "ambiguous orientation"
                 return
             self.rotation = solution["rotation"] // 90

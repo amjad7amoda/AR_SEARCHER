@@ -40,6 +40,12 @@ class WordOverlay:
         self.selected = selected
         self.board_id = None
         self.quad = self.canvas = self.results = None
+        self.path_index = 0
+
+    def next_path(self):
+        # "n" key: show the next alternative and force a redraw of the layer.
+        self.path_index += 1
+        self.results = None
 
     def build(self, tracker):
         rows, cols, cell = tracker.rows, tracker.cols, tracker.cell
@@ -53,7 +59,10 @@ class WordOverlay:
                 continue
             color = AR_COLORS[i % len(AR_COLORS)]
             opacity = 84 if result["status"] == "uncertain" else 120
-            for hit in result["matches"]:
+            matches = result["matches"]
+            if getattr(tracker, "free", False) and matches:  # one path at a time per word
+                matches = [matches[self.path_index % len(matches)]]
+            for hit in matches:
                 points = []
                 for pos in hit["cells"]:
                     r, c = divmod(int(indices[pos]), cols)
@@ -62,6 +71,15 @@ class WordOverlay:
                     cv2.polylines(image, [np.int32(points)], False, value, width, cv2.LINE_AA)
                     for center in (points[0], points[-1]):
                         cv2.circle(image, center, width // 2, value, -1, cv2.LINE_AA)
+                if getattr(tracker, "free", False) and len(points) > 1:
+                    # Direction marks: ring on the first letter, arrow into the last one.
+                    # They are dark and opaque, and drawn so they do not hide the letters.
+                    start, a, b = (np.array(p) for p in (points[0], points[-2], points[-1]))
+                    tail, tip = (tuple((a + t * (b - a)).round().astype(int)) for t in (0.3, 0.75))
+                    thick = max(1, cell // 20)
+                    for image, value in ((colors, (40, 40, 40)), (alpha, 255)):
+                        cv2.circle(image, tuple(start), round(cell * 0.4), value, thick, cv2.LINE_AA)
+                        cv2.arrowedLine(image, tail, tip, value, thick, cv2.LINE_AA, tipLength=0.5)
         return np.dstack((colors, alpha))
 
     def draw(self, frame, tracker, elapsed_ms, debug=False, *, mirror=False):
@@ -84,7 +102,7 @@ class WordOverlay:
 
         if mirror:
             out = cv2.flip(out, 1)
-        bottom = status_bar(out, tracker, elapsed_ms, debug)
+        bottom = status_bar(out, tracker, elapsed_ms, debug, self.path_index)
         if self.quad is not None:
             draw_corners(out, self.quad, tracker.corner_ids, bottom, mirror, tracker.occluded)
         return out

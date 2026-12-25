@@ -180,7 +180,10 @@ class Window(QStackedWidget):
         self.stop = button("Stop", lambda: self.finish("stop"))
         self.save = button("Save snapshot", self.snapshot)
         self.save.setObjectName("primary")
-        for control in (self.pause, self.reset, self.stop, self.save):
+        self.path_index = 0
+        self.next = button("Next path (N)", self.next_path)
+        self.next.setShortcut("N")
+        for control in (self.next, self.pause, self.reset, self.stop, self.save):
             controls.addWidget(control)
 
     def open_tab(self, index):
@@ -209,9 +212,13 @@ class Window(QStackedWidget):
                 else:
                     flag.clear()
 
+    def next_path(self):
+        self.path_index += 1
+        self.update_image()
+
     def update_image(self):
         if self.view is not None:
-            self.canvas.image = self.view.selected_image(self.words.currentRow(), self.mirror.isChecked())
+            self.canvas.image = self.view.selected_image(self.words.currentRow(), self.mirror.isChecked(), self.path_index)
             self.canvas.update()
 
     def inspect_word(self, index):
@@ -225,7 +232,7 @@ class Window(QStackedWidget):
         paths = []
         for hit in result.get("matches", []):
             cells = " → ".join(f"R{r+1} C{c+1}" for r, c in hit["cells"])
-            paths.append(f"{hit['direction']}   {cells}")
+            paths.append(f"{hit.get('direction', 'free')}   {cells}")
         text = "\n".join(paths) or result.get("status", "Pending").replace("_", " ").title()
         self.paths.setText(text if len(text) <= 85 else text[:80] + "…")
         self.paths.setToolTip(text)
@@ -279,6 +286,8 @@ class Window(QStackedWidget):
             control.setEnabled(mode == 2)
             control.setShortcut(key)
         self.pause.setVisible(mode != 0)
+        self.path_index = 0
+        self.next.setVisible(self.session.free)
         self.pause.setText(self.text_for("Pause", "إيقاف مؤقت"))
         self.pause.setEnabled(True)
         self.stop.setEnabled(True)
