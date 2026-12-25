@@ -1,6 +1,7 @@
 """Optional desktop integration tests. Never open a physical camera."""
 import os
 from pathlib import Path
+from shutil import copyfile
 from tempfile import TemporaryDirectory
 import time
 import unittest
@@ -74,6 +75,34 @@ class DesktopTests(unittest.TestCase):
             self.s.editor.setPlainText(" cat\nCAT\n\nDog")
             self.assertEqual(self.s.session().words, ["CAT", "DOG"])
             capture.assert_not_called()
+
+    def test_folder_filters_extensions_and_keeps_each_images_details(self):
+        with TemporaryDirectory() as folder:
+            root = Path(folder)
+            original = Path("data/images/example_1.png")
+            for name in ("a.png", "b.PNG", "excluded.jpg"):
+                copyfile(original, root / name)
+            (root / "unreadable.png").write_text("invalid")
+
+            self.s.mode.button(3).click()
+            with patch.object(QFileDialog, "getExistingDirectory", return_value=folder):
+                self.s.browse_folder()
+            self.s.extension.setCurrentIndex(self.s.extension.findData(".png"))
+            self.s.start.click()
+            self.wait(lambda: self.w.worker is None)
+
+            self.assertEqual(self.w.gallery.count(), 3)
+            self.assertTrue(all(not self.w.gallery.item(row).text() for row in range(3)))
+            self.assertEqual(self.w.view.diagnostics.media["Source"], str(root / "a.png"))
+            self.w.gallery.setCurrentRow(1)
+            self.assertEqual(self.w.view.diagnostics.media["Source"], str(root / "b.PNG"))
+            self.assertFalse(self.w.gallery.item(1).icon().isNull())
+            self.assertNotIn("b.PNG", self.w.source.text())
+            self.w.gallery.setCurrentRow(2)
+            self.assertIsNone(self.w.view)
+            self.assertFalse(self.w.save.isEnabled())
+            self.w.gallery.setCurrentRow(0)
+            self.assertTrue(self.w.view.diagnostics.results["CAMERA"]["found"])
 
     def test_linux_camera_nodes(self):
         with TemporaryDirectory() as folder:

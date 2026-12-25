@@ -2,7 +2,7 @@ from pathlib import Path
 
 from PySide6.QtCore import Qt, QTimer
 from PySide6.QtWidgets import (
-    QBoxLayout, QHBoxLayout, QListWidget, QPlainTextEdit, QComboBox, QStackedWidget,
+    QBoxLayout, QFileDialog, QHBoxLayout, QListWidget, QPlainTextEdit, QComboBox, QStackedWidget,
     QVBoxLayout, QWidget,
 )
 
@@ -43,7 +43,7 @@ class Settings(QWidget):
         left = QVBoxLayout()
         columns.addLayout(left, 1)
         source = card(left, "المصدر" if arabic else "Source")
-        modes = ("صورة", "فيديو", "كاميرا") if arabic else ("Image", "Video", "Live camera")
+        modes = ("صورة", "فيديو", "كاميرا", "مجلّد صور") if arabic else ("Image", "Video", "Live camera", "Image folder")
         self.mode = choices(source, *modes)
         self.inputs = QStackedWidget()
         source.addWidget(self.inputs)
@@ -61,6 +61,20 @@ class Settings(QWidget):
         self.scan_button = button("تحديث" if arabic else "Refresh", self.refresh_cameras)
         row.addWidget(self.scan_button)
         self.inputs.addWidget(camera)
+        folder = QWidget()
+        folder_row = QHBoxLayout(folder)
+        folder_row.setContentsMargins(0, 0, 0, 0)
+        self.folder = None
+        self.folder_label = label("")
+        self.folder_label.setWordWrap(True)
+        folder_row.addWidget(self.folder_label, 1)
+        folder_row.addWidget(button("تصفّح" if arabic else "Browse", self.browse_folder))
+        self.extension = QComboBox()
+        self.extension.addItem("كل الامتدادات" if arabic else "All extensions", None)
+        for extension in IMAGES:
+            self.extension.addItem(extension, extension)
+        folder_row.addWidget(self.extension)
+        self.inputs.addWidget(folder)
         self.inputs.setFixedHeight(48)
         self.hint = label("")
         self.hint.setWordWrap(True)
@@ -163,6 +177,14 @@ class Settings(QWidget):
         self.error.clear()
         self.describe()
 
+    def browse_folder(self):
+        path = QFileDialog.getExistingDirectory(self, "اختر مجلّد صور" if self.arabic else "Select image folder",
+                                                str(self.folder or ""))
+        if path:
+            self.folder = Path(path)
+            self.folder_label.setText(self.folder.name)
+            self.folder_label.setToolTip(path)
+
     def describe(self):
         mode = self.mode.checkedId()
         if mode == 2:
@@ -171,6 +193,9 @@ class Settings(QWidget):
             else:
                 self.hint.setText("تفتح الكاميرا عند البدء. M لعكس العرض و U لتصحيح القراءة."
                                   if self.arabic else "Camera opens on Start. M mirrors the view. U corrects mirrored input.")
+        elif mode == 3:
+            self.hint.setText("اختر مجلّداً وامتداد الصور المراد قراءتها."
+                              if self.arabic else "Choose a folder and the image extension to load.")
         else:
             path = Path(self.inputs.currentWidget().path.text())
             if path.is_file():
@@ -215,6 +240,11 @@ class Settings(QWidget):
             source = self.device.currentData()
             if source is None:
                 raise ValueError(self.hint.text())
+        elif mode == 3:
+            if self.folder is None or not self.folder.is_dir():
+                raise ValueError("اختر مجلّد صور موجوداً." if self.arabic else "Choose an existing image folder.")
+            source = self.folder
         else:
             source = media_path(self.inputs.currentWidget().path.text(), VIDEOS if mode else IMAGES)
-        return Session(source, self.words(), ("opencv", "manual")[self.backend.checkedId()], arabic=self.arabic, free=self.paths.checkedId() == 1)
+        return Session(source, self.words(), ("opencv", "manual")[self.backend.checkedId()], arabic=self.arabic, free=self.paths.checkedId() == 1,
+                       extension=self.extension.currentData() if mode == 3 else None)
