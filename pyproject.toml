@@ -11,6 +11,7 @@ dependencies = ["numpy>=1.24", "opencv-python>=4.8"]
 
 [project.optional-dependencies]
 analysis = ["matplotlib>=3.7"]
+desktop = ["PySide6-Essentials>=6.6"]
 
 [project.scripts]
 ar-wordsearch = "wordsearch.cli:main"

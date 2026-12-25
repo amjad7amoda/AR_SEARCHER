@@ -1,0 +1,270 @@
+"""Resizable analysis pages for the current AR session."""
+from html import escape
+
+import cv2
+import numpy as np
+
+from PySide6.QtCore import QObject, QPointF, QRunnable, Qt, QThreadPool, Signal
+from PySide6.QtGui import QColor, QImage, QPainter, QPen
+from PySide6.QtWidgets import (
+    QAbstractItemView, QHeaderView, QStackedWidget, QTableWidget,
+    QTableWidgetItem, QTextBrowser, QVBoxLayout, QWidget,
+)
+
+from wordsearch import use_backend
+from wordsearch.detection.layout import sampling_grid
+from wordsearch.detection.perspective import warp_grid
+from wordsearch.recognition.segmentation import prepare_cells
+from wordsearch.preprocessing.thresholding import grid_binary_mask, threshold_cell
+from .diagnostics import number
+from .widgets import Canvas, choices, label
+
+
+def table(rows):
+    cells = "".join(
+        f"<tr><td>{escape(str(key))}</td><td><b>{escape(str(value))}</b></td></tr>"
+        for key, value in rows.items())
+    return f'<table width="100%" cellpadding="6">{cells}</table>'
+
+
+def report(browser, html):
+    scroll = browser.verticalScrollBar()
+    offset = scroll.value()
+    browser.setHtml(html)
+    scroll.setValue(offset)
+
+
+class Timeline(QWidget):
+    values = ()
+    unit = ""
+
+    def paintEvent(self, event):
+        if not self.values:
+            return
+        with QPainter(self) as p:
+            p.setRenderHint(QPainter.Antialiasing)
+            peak = max((v for v in self.values if v is not None), default=None)
+            if peak is None:
+                p.drawText(self.rect(), Qt.AlignCenter, "No measurements yet")
+                return
+            high = peak or 1
+            w, h = self.width() - 12, self.height() - 40
+            p.setPen(self.palette().windowText().color())
+            p.drawText(6, 16, f"Peak {peak:.2f} {self.unit}")
+            p.drawText(6, self.height() - 3, f"Last {len(self.values)} samples")
+            p.setPen(QPen(QColor("#489d94"), 2))
+            previous = None
+            for i, v in enumerate(self.values):
+                if v is None:
+                    previous = None
+                    continue
+                point = QPointF(6 + w * i / max(1, len(self.values) - 1), 21 + h * (1 - v / high))
+                if previous is not None:
+                    p.drawLine(previous, point)
+                p.drawPoint(point)
+                previous = point
+
+
+class Grid(QWidget):
+    def __init__(self):
+        super().__init__()
+        layout = QVBoxLayout(self)
+        self.summary = label("")
+        self.summary.setWordWrap(True)
+        layout.addWidget(self.summary)
+        self.cells = QTableWidget()
+        self.cells.setEditTriggers(QAbstractItemView.NoEditTriggers)
+        self.cells.setSelectionMode(QAbstractItemView.SingleSelection)
+        self.cells.currentCellChanged.connect(self.inspect)
+        self.cells.horizontalHeader().setSectionResizeMode(QHeaderView.Stretch)
+        self.cells.horizontalHeader().setMinimumSectionSize(26)
+        layout.addWidget(self.cells)
+        self.details = label("")
+        self.details.setWordWrap(True)
+        layout.addWidget(self.details)
+        self.matrix = None
+
+    def display(self, reading):
+        matrix, confidence, margins, candidates = reading
+        if matrix is None:
+            self.matrix = None
+            self.cells.setRowCount(0)
+            self.cells.setColumnCount(0)
+            self.summary.setText("Waiting for an accepted grid.")
+            self.details.clear()
+            return
+        if matrix is self.matrix:
+            return
+        self.matrix, self.confidence, self.margins, self.candidates = reading
+        self.summary.setText(f"Mean confidence {confidence.mean():.1%}   ·   "
+                             f"Unknown {int((matrix == '?').sum())}   ·   Select a cell")
+        rows, cols = matrix.shape
+        self.cells.setRowCount(rows)
+        self.cells.setColumnCount(cols)
+        for r in range(rows):
+            for c in range(cols):
+                item = QTableWidgetItem(str(matrix[r, c]))
+                item.setTextAlignment(Qt.AlignCenter)
+                score = confidence[r, c]
+                item.setBackground(QColor.fromHsvF(float(score) * .43, .76, .72, .36))
+                item.setToolTip(f"{score:.1%}")
+                self.cells.setItem(r, c, item)
+        self.cells.setCurrentCell(0, 0)
+        self.inspect(0, 0)
+
+    def inspect(self, row, col):
+        if self.matrix is None or min(row, col) < 0:
+            return
+        pos = row, col
+        options = "    ".join(f"{v['letter']} {v['score']:.3f}" for v in self.candidates[pos])
+        self.details.setText(f"R{row+1} C{col+1}   ·   Confidence {self.confidence[pos]:.1%}"
+                             f"   ·   Margin {self.margins[pos]:.3f}\nCandidates   {options or '—'}")
+
+
+class Signals(QObject):
+    ready = Signal(object, object, str)
+
+
+class Preview(QRunnable):
+    def __init__(self, signals, key, backend, data):
+        super().__init__()
+        self.signals, self.key, self.backend, self.data = signals, key, backend, data
+
+    def run(self):
+        data = self.data
+        mode = self.key[1]
+        try:
+            frame = data.frame
+            if mode >= 4:
+                if data.quad is None:
+                    self.signals.ready.emit(self.key, None, "No grid in this frame")
+                    return
+                with use_backend(self.backend):
+                    rows, cols, cell, measured, rotation = data.layout
+                    gray = cv2.cvtColor(frame, cv2.COLOR_BGR2GRAY)
+                    frame = warp_grid(gray, data.quad, cols * cell, rows * cell)[0]
+                    if mode >= 5:
+                        frame = sampling_grid(dict(warped=frame, measured=measured, cell=cell))
+                        if mode == 6:
+                            shapes, _ = prepare_cells(frame, rows, cols, cell)
+                            tiles = np.block([list(row) for row in shapes])
+                            frame = cv2.normalize(tiles, None, 0, 255, cv2.NORM_MINMAX, cv2.CV_8U)
+                        frame = np.ascontiguousarray(np.rot90(frame, rotation or 0))
+            elif mode:
+                gray, mask = grid_binary_mask(frame)
+                frame = gray if mode == 1 else mask if mode == 2 else threshold_cell(gray)
+            fmt = QImage.Format_Grayscale8 if frame.ndim == 2 else QImage.Format_BGR888
+            image = QImage(frame.data, frame.shape[1], frame.shape[0], frame.strides[0], fmt)
+            self.signals.ready.emit(self.key, image.copy(), "")
+        except Exception as exc:
+            self.signals.ready.emit(self.key, None, str(exc))
+
+
+class Stages(QWidget):
+    """One running preview and one replaceable request, including while paused."""
+
+    def __init__(self):
+        super().__init__()
+        layout = QVBoxLayout(self)
+        self.mode = choices(layout, "Input", "Gray", "Mask", "Otsu", "Warp", "OCR", "Cells")
+        self.mode.idClicked.connect(self.request)
+        self.canvas = Canvas()
+        layout.addWidget(self.canvas, 1)
+        self.caption = label("")
+        layout.addWidget(self.caption)
+        self.signals = Signals()
+        self.signals.ready.connect(self.done)
+        self.pool = QThreadPool(self)
+        self.pool.setMaxThreadCount(1)
+        self.busy = False
+        self.reset()
+
+    def reset(self):
+        self.data = None
+        self.token = object()
+        self.canvas.image = None
+        self.canvas.update()
+        self.caption.clear()
+
+    def request(self):
+        if self.busy or self.data is None:
+            return
+        self.busy = True
+        key = self.token, self.mode.checkedId(), self.data.index
+        self.pool.start(Preview(self.signals, key, self.backend, self.data))
+
+    def done(self, key, image, message):
+        self.busy = False
+        if self.data is None:
+            return
+        token, mode, index = key
+        if token is self.token and mode == self.mode.checkedId():
+            self.canvas.image = image
+            self.canvas.empty_text = message
+            self.canvas.update()
+            self.caption.setText(f"{self.mode.button(mode).text()}   ·   Sample {index}")
+            if index == self.data.index:
+                return
+        self.request()
+
+
+class Analysis(QStackedWidget):
+    titles = ("Words", "Media", "Stages", "OCR", "Tracking", "Performance")
+
+    def __init__(self, overview):
+        super().__init__()
+        self.addWidget(overview)
+        self.media = QTextBrowser()
+        self.stages = Stages()
+        self.grid = Grid()
+        self.tracking = QTextBrowser()
+        performance = QWidget()
+        layout = QVBoxLayout(performance)
+        self.series = choices(layout, "Time", "Inliers", "Visible", "Error", "Sharpness")
+        self.series.idClicked.connect(self.refresh)
+        self.chart = Timeline()
+        self.chart.setFixedHeight(132)
+        layout.addWidget(self.chart)
+        self.times = QTextBrowser()
+        layout.addWidget(self.times)
+        for page in (self.media, self.stages, self.grid, self.tracking, performance):
+            self.addWidget(page)
+        self.currentChanged.connect(self.refresh)
+        self.data = None
+
+    def reset(self, backend):
+        self.data = None
+        self.stages.reset()
+        self.stages.backend = backend
+        self.grid.display((None,) * 4)
+        self.chart.values = ()
+        self.chart.update()
+        for browser in (self.media, self.times, self.tracking):
+            browser.clear()
+
+    def refresh(self):
+        data = self.data
+        if data is None:
+            return
+        page = self.currentWidget()
+        if page is self.media:
+            report(page, "<h3>Source details</h3>" + table(data.media))
+        elif page is self.grid:
+            page.display(data.reading)
+        elif page is self.stages:
+            page.data = data
+            page.request()
+        elif page is self.tracking:
+            report(page, "<h3>Grid tracking</h3>" + table(data.tracking))
+        elif self.currentIndex() == 5:
+            series = self.series.checkedId()
+            self.chart.values = [row[series] for row in data.history]
+            self.chart.unit = ("ms", "", "%", "px", "")[series]
+            self.chart.update()
+            rows = "".join(f"<tr><td>{key}</td><td>{number(now)}</td>"
+                           f"<td>{avg:.2f}</td><td>{n}</td></tr>"
+                           for key, (now, avg, n) in data.timings.items())
+            report(self.times, '<h3>Pipeline time · ms</h3><table width="100%" cellpadding="4">'
+                   '<tr><th>Stage</th><th>Now</th><th>Mean</th><th>Runs</th></tr>' + rows +
+                   '</table><p>Total includes read, tracker and overlay. Tracker includes its '
+                   'substeps. Means use only frames where the stage ran.</p>')
