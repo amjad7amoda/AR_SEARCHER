@@ -48,7 +48,6 @@ class Session:
     arabic: bool = False
     free: bool = False
     extension: str | None = None
-    max_frames: int | None = None
 
 
 @dataclass
@@ -92,11 +91,6 @@ class Worker(QThread):
         self.mirror = Event()
         self.latest = None
         self.error = ""
-        self.frames_processed = 0
-
-    def reached_frame_limit(self):
-        limit = self.session.max_frames
-        return limit is not None and self.frames_processed >= limit
 
     def run(self):
         try:
@@ -105,7 +99,7 @@ class Worker(QThread):
                 try:
                     if stream.source_type == "image_folder":
                         for path in stream.image_paths:
-                            if self.stop.is_set() or self.reached_frame_limit():
+                            if self.stop.is_set():
                                 break
                             ok, frame = stream.read()
                             view = self.process(stream, frame, path) if ok else None
@@ -176,9 +170,6 @@ class Worker(QThread):
             if image_path is None:
                 self.latest = view
             count += 1
-            self.frames_processed += 1
-            if self.reached_frame_limit():
-                return view
             if still and count >= 12:
                 return view
             if interval:

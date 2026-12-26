@@ -2,7 +2,7 @@ from pathlib import Path
 
 from PySide6.QtCore import Qt, QTimer
 from PySide6.QtWidgets import (
-    QBoxLayout, QFileDialog, QHBoxLayout, QListWidget, QPlainTextEdit, QComboBox, QSpinBox, QStackedWidget,
+    QBoxLayout, QFileDialog, QHBoxLayout, QListWidget, QPlainTextEdit, QComboBox, QStackedWidget,
     QVBoxLayout, QWidget,
 )
 
@@ -79,16 +79,6 @@ class Settings(QWidget):
         self.hint = label("")
         self.hint.setWordWrap(True)
         source.addWidget(self.hint)
-        frame_limit = QHBoxLayout()
-        limit_label = label("الحد الأقصى للإطارات" if arabic else "Max Frames")
-        self.max_frames = QSpinBox()
-        self.max_frames.setRange(0, 2_147_483_647)
-        self.max_frames.setSpecialValueText("بلا حد" if arabic else "Unlimited")
-        limit_label.setBuddy(self.max_frames)
-        self.max_frames.setAccessibleName(limit_label.text())
-        frame_limit.addWidget(limit_label)
-        frame_limit.addWidget(self.max_frames, 1)
-        source.addLayout(frame_limit)
         source.addStretch()
         self.mode.idClicked.connect(self.inputs.setCurrentIndex)
         self.mode.idClicked.connect(self.describe)
@@ -257,5 +247,4 @@ class Settings(QWidget):
         else:
             source = media_path(self.inputs.currentWidget().path.text(), VIDEOS if mode else IMAGES)
         return Session(source, self.words(), ("opencv", "manual")[self.backend.checkedId()], arabic=self.arabic, free=self.paths.checkedId() == 1,
-                       extension=self.extension.currentData() if mode == 3 else None,
-                       max_frames=self.max_frames.value() or None)
+                       extension=self.extension.currentData() if mode == 3 else None)
