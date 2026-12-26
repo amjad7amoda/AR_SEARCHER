@@ -1,0 +1,1196 @@
+{
+  "images": [
+    {
+      "image": "photo_2_2026-12-24_22-59-46.jpg",
+      "cells": 64,
+      "correct": 62,
+      "plain": 63,
+      "top3": 64,
+      "words": {
+        "present": 8,
+        "exact": 8,
+        "wrong_paths": 0
+      },
+      "details": {
+        "CAT": {
+          "present": true,
+          "status": "exact",
+          "valid_paths": 1,
+          "wrong_paths": 0
+        },
+        "BOOK": {
+          "present": true,
+          "status": "exact",
+          "valid_paths": 1,
+          "wrong_paths": 0
+        },
+        "HAPPY": {
+          "present": true,
+          "status": "exact",
+          "valid_paths": 1,
+          "wrong_paths": 0
+        },
+        "DOG": {
+          "present": true,
+          "status": "exact",
+          "valid_paths": 1,
+          "wrong_paths": 0
+        },
+        "SUN": {
+          "present": true,
+          "status": "exact",
+          "valid_paths": 1,
+          "wrong_paths": 0
+        },
+        "TREE": {
+          "present": true,
+          "status": "exact",
+          "valid_paths": 1,
+          "wrong_paths": 0
+        },
+        "LIGHT": {
+          "present": true,
+          "status": "exact",
+          "valid_paths": 1,
+          "wrong_paths": 0
+        },
+        "PEN": {
+          "present": true,
+          "status": "exact",
+          "valid_paths": 1,
+          "wrong_paths": 0
+        }
+      }
+    },
+    {
+      "image": "photo_3_2026-12-24_22-59-46.jpg",
+      "cells": 64,
+      "correct": 57,
+      "plain": 59,
+      "top3": 61,
+      "words": {
+        "present": 8,
+        "exact": 6,
+        "wrong_paths": 0,
+        "missed": 2
+      },
+      "details": {
+        "CAT": {
+          "present": true,
+          "status": "exact",
+          "valid_paths": 1,
+          "wrong_paths": 0
+        },
+        "BOOK": {
+          "present": true,
+          "status": "exact",
+          "valid_paths": 1,
+          "wrong_paths": 0
+        },
+        "HAPPY": {
+          "present": true,
+          "status": "not_found",
+          "valid_paths": 0,
+          "wrong_paths": 0
+        },
+        "DOG": {
+          "present": true,
+          "status": "exact",
+          "valid_paths": 1,
+          "wrong_paths": 0
+        },
+        "SUN": {
+          "present": true,
+          "status": "exact",
+          "valid_paths": 1,
+          "wrong_paths": 0
+        },
+        "TREE": {
+          "present": true,
+          "status": "not_found",
+          "valid_paths": 0,
+          "wrong_paths": 0
+        },
+        "LIGHT": {
+          "present": true,
+          "status": "exact",
+          "valid_paths": 1,
+          "wrong_paths": 0
+        },
+        "PEN": {
+          "present": true,
+          "status": "exact",
+          "valid_paths": 1,
+          "wrong_paths": 0
+        }
+      }
+    },
+    {
+      "image": "photo_4_2026-12-24_22-59-46.jpg",
+      "cells": 121,
+      "correct": 121,
+      "plain": 121,
+      "top3": 121,
+      "words": {
+        "present": 12,
+        "exact": 12,
+        "wrong_paths": 0
+      },
+      "details": {
+        "READ": {
+          "present": true,
+          "status": "exact",
+          "valid_paths": 1,
+          "wrong_paths": 0
+        },
+        "CHAPTER": {
+          "present": true,
+          "status": "exact",
+          "valid_paths": 1,
+          "wrong_paths": 0
+        },
+        "JOURNAL": {
+          "present": true,
+          "status": "exact",
+          "valid_paths": 1,
+          "wrong_paths": 0
+        },
+        "BOOKMARK": {
+          "present": true,
+          "status": "exact",
+          "valid_paths": 1,
+          "wrong_paths": 0
+        },
+        "NOVEL": {
+          "present": true,
+          "status": "exact",
+          "valid_paths": 1,
+          "wrong_paths": 0
+        },
+        "POETRY": {
+          "present": true,
+          "status": "exact",
+          "valid_paths": 1,
+          "wrong_paths": 0
+        },
+        "AUTHOR": {
+          "present": true,
+          "status": "exact",
+          "valid_paths": 1,
+          "wrong_paths": 0
+        },
+        "BOOKS": {
+          "present": true,
+          "status": "exact",
+          "valid_paths": 1,
+          "wrong_paths": 0
+        },
+        "FICTION": {
+          "present": true,
+          "status": "exact",
+          "valid_paths": 1,
+          "wrong_paths": 0
+        },
+        "LIBRARY": {
+          "present": true,
+          "status": "exact",
+          "valid_paths": 1,
+          "wrong_paths": 0
+        },
+        "PAGE": {
+          "present": true,
+          "status": "exact",
+          "valid_paths": 1,
+          "wrong_paths": 0
+        },
+        "STORY": {
+          "present": true,
+          "status": "exact",
+          "valid_paths": 1,
+          "wrong_paths": 0
+        }
+      }
+    },
+    {
+      "image": "photo_5_2026-12-24_22-59-46.jpg",
+      "cells": 121,
+      "correct": 121,
+      "plain": 121,
+      "top3": 121,
+      "words": {
+        "present": 12,
+        "exact": 12,
+        "wrong_paths": 0
+      },
+      "details": {
+        "READ": {
+          "present": true,
+          "status": "exact",
+          "valid_paths": 1,
+          "wrong_paths": 0
+        },
+        "CHAPTER": {
+          "present": true,
+          "status": "exact",
+          "valid_paths": 1,
+          "wrong_paths": 0
+        },
+        "JOURNAL": {
+          "present": true,
+          "status": "exact",
+          "valid_paths": 1,
+          "wrong_paths": 0
+        },
+        "BOOKMARK": {
+          "present": true,
+          "status": "exact",
+          "valid_paths": 1,
+          "wrong_paths": 0
+        },
+        "NOVEL": {
+          "present": true,
+          "status": "exact",
+          "valid_paths": 1,
+          "wrong_paths": 0
+        },
+        "POETRY": {
+          "present": true,
+          "status": "exact",
+          "valid_paths": 1,
+          "wrong_paths": 0
+        },
+        "AUTHOR": {
+          "present": true,
+          "status": "exact",
+          "valid_paths": 1,
+          "wrong_paths": 0
+        },
+        "BOOKS": {
+          "present": true,
+          "status": "exact",
+          "valid_paths": 1,
+          "wrong_paths": 0
+        },
+        "FICTION": {
+          "present": true,
+          "status": "exact",
+          "valid_paths": 1,
+          "wrong_paths": 0
+        },
+        "LIBRARY": {
+          "present": true,
+          "status": "exact",
+          "valid_paths": 1,
+          "wrong_paths": 0
+        },
+        "PAGE": {
+          "present": true,
+          "status": "exact",
+          "valid_paths": 1,
+          "wrong_paths": 0
+        },
+        "STORY": {
+          "present": true,
+          "status": "exact",
+          "valid_paths": 1,
+          "wrong_paths": 0
+        }
+      }
+    },
+    {
+      "image": "photo_6_2026-12-24_22-59-46.jpg",
+      "cells": 100,
+      "correct": 94,
+      "plain": 93,
+      "top3": 99,
+      "words": {
+        "present": 8,
+        "exact": 8,
+        "wrong_paths": 0,
+        "absent": 1
+      },
+      "details": {
+        "CAMERA": {
+          "present": true,
+          "status": "exact",
+          "valid_paths": 1,
+          "wrong_paths": 0
+        },
+        "PIXEL": {
+          "present": true,
+          "status": "exact",
+          "valid_paths": 1,
+          "wrong_paths": 0
+        },
+        "KERNEL": {
+          "present": true,
+          "status": "exact",
+          "valid_paths": 1,
+          "wrong_paths": 0
+        },
+        "FILTER": {
+          "present": true,
+          "status": "exact",
+          "valid_paths": 1,
+          "wrong_paths": 0
+        },
+        "CORNER": {
+          "present": true,
+          "status": "exact",
+          "valid_paths": 1,
+          "wrong_paths": 0
+        },
+        "VISION": {
+          "present": true,
+          "status": "exact",
+          "valid_paths": 1,
+          "wrong_paths": 0
+        },
+        "MATRIX": {
+          "present": true,
+          "status": "exact",
+          "valid_paths": 1,
+          "wrong_paths": 0
+        },
+        "EDGE": {
+          "present": true,
+          "status": "exact",
+          "valid_paths": 1,
+          "wrong_paths": 0
+        },
+        "ROBOT": {
+          "present": false,
+          "status": "not_found",
+          "valid_paths": 0,
+          "wrong_paths": 0
+        }
+      }
+    },
+    {
+      "image": "photo_7_2026-12-24_22-59-46.jpg",
+      "cells": 121,
+      "correct": 118,
+      "plain": 119,
+      "top3": 121,
+      "words": {
+        "present": 12,
+        "exact": 11,
+        "wrong_paths": 0,
+        "uncertain": 1
+      },
+      "details": {
+        "FLOWER": {
+          "present": true,
+          "status": "exact",
+          "valid_paths": 1,
+          "wrong_paths": 0
+        },
+        "FOREST": {
+          "present": true,
+          "status": "exact",
+          "valid_paths": 1,
+          "wrong_paths": 0
+        },
+        "RIVER": {
+          "present": true,
+          "status": "exact",
+          "valid_paths": 1,
+          "wrong_paths": 0
+        },
+        "BUTTERFLY": {
+          "present": true,
+          "status": "exact",
+          "valid_paths": 1,
+          "wrong_paths": 0
+        },
+        "STREAM": {
+          "present": true,
+          "status": "uncertain",
+          "valid_paths": 1,
+          "wrong_paths": 0
+        },
+        "BIRD": {
+          "present": true,
+          "status": "exact",
+          "valid_paths": 1,
+          "wrong_paths": 0
+        },
+        "DAISY": {
+          "present": true,
+          "status": "exact",
+          "valid_paths": 1,
+          "wrong_paths": 0
+        },
+        "GARDEN": {
+          "present": true,
+          "status": "exact",
+          "valid_paths": 1,
+          "wrong_paths": 0
+        },
+        "RAIN": {
+          "present": true,
+          "status": "exact",
+          "valid_paths": 1,
+          "wrong_paths": 0
+        },
+        "ROSE": {
+          "present": true,
+          "status": "exact",
+          "valid_paths": 1,
+          "wrong_paths": 0
+        },
+        "TREE": {
+          "present": true,
+          "status": "exact",
+          "valid_paths": 1,
+          "wrong_paths": 0
+        },
+        "LAVENDER": {
+          "present": true,
+          "status": "exact",
+          "valid_paths": 1,
+          "wrong_paths": 0
+        }
+      }
+    },
+    {
+      "image": "photo_8_2026-12-24_22-59-46.jpg",
+      "cells": 121,
+      "correct": 120,
+      "plain": 121,
+      "top3": 121,
+      "words": {
+        "present": 12,
+        "exact": 11,
+        "wrong_paths": 0,
+        "uncertain": 1
+      },
+      "details": {
+        "FLOWER": {
+          "present": true,
+          "status": "exact",
+          "valid_paths": 1,
+          "wrong_paths": 0
+        },
+        "FOREST": {
+          "present": true,
+          "status": "uncertain",
+          "valid_paths": 1,
+          "wrong_paths": 0
+        },
+        "RIVER": {
+          "present": true,
+          "status": "exact",
+          "valid_paths": 1,
+          "wrong_paths": 0
+        },
+        "BUTTERFLY": {
+          "present": true,
+          "status": "exact",
+          "valid_paths": 1,
+          "wrong_paths": 0
+        },
+        "STREAM": {
+          "present": true,
+          "status": "exact",
+          "valid_paths": 1,
+          "wrong_paths": 0
+        },
+        "BIRD": {
+          "present": true,
+          "status": "exact",
+          "valid_paths": 1,
+          "wrong_paths": 0
+        },
+        "DAISY": {
+          "present": true,
+          "status": "exact",
+          "valid_paths": 1,
+          "wrong_paths": 0
+        },
+        "GARDEN": {
+          "present": true,
+          "status": "exact",
+          "valid_paths": 1,
+          "wrong_paths": 0
+        },
+        "RAIN": {
+          "present": true,
+          "status": "exact",
+          "valid_paths": 1,
+          "wrong_paths": 0
+        },
+        "ROSE": {
+          "present": true,
+          "status": "exact",
+          "valid_paths": 1,
+          "wrong_paths": 0
+        },
+        "TREE": {
+          "present": true,
+          "status": "exact",
+          "valid_paths": 1,
+          "wrong_paths": 0
+        },
+        "LAVENDER": {
+          "present": true,
+          "status": "exact",
+          "valid_paths": 1,
+          "wrong_paths": 0
+        }
+      }
+    },
+    {
+      "image": "photo_9_2026-12-24_22-59-46.jpg",
+      "cells": 121,
+      "correct": 121,
+      "plain": 121,
+      "top3": 121,
+      "words": {
+        "present": 12,
+        "exact": 12,
+        "wrong_paths": 0
+      },
+      "details": {
+        "FLOWER": {
+          "present": true,
+          "status": "exact",
+          "valid_paths": 1,
+          "wrong_paths": 0
+        },
+        "FOREST": {
+          "present": true,
+          "status": "exact",
+          "valid_paths": 1,
+          "wrong_paths": 0
+        },
+        "RIVER": {
+          "present": true,
+          "status": "exact",
+          "valid_paths": 1,
+          "wrong_paths": 0
+        },
+        "BUTTERFLY": {
+          "present": true,
+          "status": "exact",
+          "valid_paths": 1,
+          "wrong_paths": 0
+        },
+        "STREAM": {
+          "present": true,
+          "status": "exact",
+          "valid_paths": 1,
+          "wrong_paths": 0
+        },
+        "BIRD": {
+          "present": true,
+          "status": "exact",
+          "valid_paths": 1,
+          "wrong_paths": 0
+        },
+        "DAISY": {
+          "present": true,
+          "status": "exact",
+          "valid_paths": 1,
+          "wrong_paths": 0
+        },
+        "GARDEN": {
+          "present": true,
+          "status": "exact",
+          "valid_paths": 1,
+          "wrong_paths": 0
+        },
+        "RAIN": {
+          "present": true,
+          "status": "exact",
+          "valid_paths": 1,
+          "wrong_paths": 0
+        },
+        "ROSE": {
+          "present": true,
+          "status": "exact",
+          "valid_paths": 1,
+          "wrong_paths": 0
+        },
+        "TREE": {
+          "present": true,
+          "status": "exact",
+          "valid_paths": 1,
+          "wrong_paths": 0
+        },
+        "LAVENDER": {
+          "present": true,
+          "status": "exact",
+          "valid_paths": 1,
+          "wrong_paths": 0
+        }
+      }
+    },
+    {
+      "image": "Screenshot (299).png",
+      "cells": 100,
+      "correct": 99,
+      "plain": 100,
+      "top3": 100,
+      "words": {
+        "present": 8,
+        "exact": 8,
+        "wrong_paths": 0,
+        "absent": 1
+      },
+      "details": {
+        "CAMERA": {
+          "present": true,
+          "status": "exact",
+          "valid_paths": 1,
+          "wrong_paths": 0
+        },
+        "PIXEL": {
+          "present": true,
+          "status": "exact",
+          "valid_paths": 1,
+          "wrong_paths": 0
+        },
+        "KERNEL": {
+          "present": true,
+          "status": "exact",
+          "valid_paths": 1,
+          "wrong_paths": 0
+        },
+        "FILTER": {
+          "present": true,
+          "status": "exact",
+          "valid_paths": 1,
+          "wrong_paths": 0
+        },
+        "CORNER": {
+          "present": true,
+          "status": "exact",
+          "valid_paths": 1,
+          "wrong_paths": 0
+        },
+        "VISION": {
+          "present": true,
+          "status": "exact",
+          "valid_paths": 1,
+          "wrong_paths": 0
+        },
+        "MATRIX": {
+          "present": true,
+          "status": "exact",
+          "valid_paths": 1,
+          "wrong_paths": 0
+        },
+        "EDGE": {
+          "present": true,
+          "status": "exact",
+          "valid_paths": 1,
+          "wrong_paths": 0
+        },
+        "ROBOT": {
+          "present": false,
+          "status": "not_found",
+          "valid_paths": 0,
+          "wrong_paths": 0
+        }
+      }
+    }
+  ],
+  "errors": [
+    {
+      "image": "photo_2_2026-12-24_22-59-46.jpg",
+      "row": 5,
+      "col": 6,
+      "expected": "M",
+      "actual": "U",
+      "candidates": [
+        "U",
+        "H",
+        "M"
+      ],
+      "confidence": 0.618,
+      "plain": "U"
+    },
+    {
+      "image": "photo_2_2026-12-24_22-59-46.jpg",
+      "row": 7,
+      "col": 8,
+      "expected": "M",
+      "actual": "U",
+      "candidates": [
+        "U",
+        "M",
+        "H"
+      ],
+      "confidence": 0.549,
+      "plain": "M"
+    },
+    {
+      "image": "photo_3_2026-12-24_22-59-46.jpg",
+      "row": 2,
+      "col": 5,
+      "expected": "Y",
+      "actual": "P",
+      "candidates": [
+        "P",
+        "R",
+        "F"
+      ],
+      "confidence": 0.509,
+      "plain": "P"
+    },
+    {
+      "image": "photo_3_2026-12-24_22-59-46.jpg",
+      "row": 3,
+      "col": 4,
+      "expected": "T",
+      "actual": "I",
+      "candidates": [
+        "I",
+        "J",
+        "B"
+      ],
+      "confidence": 1.0,
+      "plain": "I"
+    },
+    {
+      "image": "photo_3_2026-12-24_22-59-46.jpg",
+      "row": 4,
+      "col": 3,
+      "expected": "M",
+      "actual": "U",
+      "candidates": [
+        "U",
+        "M",
+        "H"
+      ],
+      "confidence": 0.528,
+      "plain": "M"
+    },
+    {
+      "image": "photo_3_2026-12-24_22-59-46.jpg",
+      "row": 5,
+      "col": 4,
+      "expected": "L",
+      "actual": "U",
+      "candidates": [
+        "U",
+        "Q",
+        "B"
+      ],
+      "confidence": 0.469,
+      "plain": "U"
+    },
+    {
+      "image": "photo_3_2026-12-24_22-59-46.jpg",
+      "row": 5,
+      "col": 6,
+      "expected": "M",
+      "actual": "U",
+      "candidates": [
+        "U",
+        "M",
+        "H"
+      ],
+      "confidence": 0.49,
+      "plain": "M"
+    },
+    {
+      "image": "photo_3_2026-12-24_22-59-46.jpg",
+      "row": 6,
+      "col": 3,
+      "expected": "M",
+      "actual": "U",
+      "candidates": [
+        "U",
+        "H",
+        "M"
+      ],
+      "confidence": 0.602,
+      "plain": "U"
+    },
+    {
+      "image": "photo_3_2026-12-24_22-59-46.jpg",
+      "row": 7,
+      "col": 8,
+      "expected": "M",
+      "actual": "U",
+      "candidates": [
+        "U",
+        "H",
+        "M"
+      ],
+      "confidence": 0.602,
+      "plain": "U"
+    },
+    {
+      "image": "photo_6_2026-12-24_22-59-46.jpg",
+      "row": 2,
+      "col": 4,
+      "expected": "H",
+      "actual": "M",
+      "candidates": [
+        "M",
+        "H",
+        "W"
+      ],
+      "confidence": 0.669,
+      "plain": "H"
+    },
+    {
+      "image": "photo_6_2026-12-24_22-59-46.jpg",
+      "row": 4,
+      "col": 3,
+      "expected": "H",
+      "actual": "M",
+      "candidates": [
+        "M",
+        "H",
+        "W"
+      ],
+      "confidence": 0.684,
+      "plain": "H"
+    },
+    {
+      "image": "photo_6_2026-12-24_22-59-46.jpg",
+      "row": 4,
+      "col": 6,
+      "expected": "R",
+      "actual": "N",
+      "candidates": [
+        "N",
+        "R",
+        "B"
+      ],
+      "confidence": 0.632,
+      "plain": "R"
+    },
+    {
+      "image": "photo_6_2026-12-24_22-59-46.jpg",
+      "row": 4,
+      "col": 10,
+      "expected": "J",
+      "actual": "A",
+      "candidates": [
+        "A",
+        "W",
+        "V"
+      ],
+      "confidence": 0.606,
+      "plain": "I"
+    },
+    {
+      "image": "photo_6_2026-12-24_22-59-46.jpg",
+      "row": 6,
+      "col": 3,
+      "expected": "R",
+      "actual": "H",
+      "candidates": [
+        "H",
+        "N",
+        "R"
+      ],
+      "confidence": 0.665,
+      "plain": "R"
+    },
+    {
+      "image": "photo_6_2026-12-24_22-59-46.jpg",
+      "row": 6,
+      "col": 9,
+      "expected": "J",
+      "actual": "Z",
+      "candidates": [
+        "Z",
+        "J",
+        "A"
+      ],
+      "confidence": 0.574,
+      "plain": "I"
+    },
+    {
+      "image": "photo_7_2026-12-24_22-59-46.jpg",
+      "row": 1,
+      "col": 11,
+      "expected": "G",
+      "actual": "Q",
+      "candidates": [
+        "Q",
+        "G",
+        "O"
+      ],
+      "confidence": 0.653,
+      "plain": "G"
+    },
+    {
+      "image": "photo_7_2026-12-24_22-59-46.jpg",
+      "row": 2,
+      "col": 7,
+      "expected": "M",
+      "actual": "N",
+      "candidates": [
+        "N",
+        "U",
+        "M"
+      ],
+      "confidence": 0.592,
+      "plain": "M"
+    },
+    {
+      "image": "photo_7_2026-12-24_22-59-46.jpg",
+      "row": 11,
+      "col": 1,
+      "expected": "D",
+      "actual": "O",
+      "candidates": [
+        "O",
+        "D",
+        "Q"
+      ],
+      "confidence": 0.624,
+      "plain": "O"
+    },
+    {
+      "image": "photo_8_2026-12-24_22-59-46.jpg",
+      "row": 9,
+      "col": 4,
+      "expected": "O",
+      "actual": "Q",
+      "candidates": [
+        "Q",
+        "O",
+        "G"
+      ],
+      "confidence": 0.665,
+      "plain": "O"
+    },
+    {
+      "image": "Screenshot (299).png",
+      "row": 1,
+      "col": 6,
+      "expected": "Q",
+      "actual": "O",
+      "candidates": [
+        "O",
+        "Q",
+        "D"
+      ],
+      "confidence": 0.624,
+      "plain": "Q"
+    }
+  ],
+  "rotations": [
+    {
+      "input_ccw": 0,
+      "chosen_rotation": 0,
+      "upright": true,
+      "correct_letters": 99,
+      "orientations": [
+        {
+          "rotation": 0,
+          "found": 8,
+          "exact": 8,
+          "uncertain": 0,
+          "mean_similarity": 0.9702984690666199,
+          "found_words": [
+            "CAMERA",
+            "PIXEL",
+            "KERNEL",
+            "FILTER",
+            "CORNER",
+            "VISION",
+            "MATRIX",
+            "EDGE"
+          ]
+        },
+        {
+          "rotation": 90,
+          "found": 0,
+          "exact": 0,
+          "uncertain": 0,
+          "mean_similarity": 0.8630099296569824,
+          "found_words": []
+        },
+        {
+          "rotation": 180,
+          "found": 0,
+          "exact": 0,
+          "uncertain": 0,
+          "mean_similarity": 0.9317818284034729,
+          "found_words": []
+        },
+        {
+          "rotation": 270,
+          "found": 0,
+          "exact": 0,
+          "uncertain": 0,
+          "mean_similarity": 0.862060546875,
+          "found_words": []
+        }
+      ]
+    },
+    {
+      "input_ccw": 90,
+      "chosen_rotation": 270,
+      "upright": true,
+      "correct_letters": 99,
+      "orientations": [
+        {
+          "rotation": 0,
+          "found": 0,
+          "exact": 0,
+          "uncertain": 0,
+          "mean_similarity": 0.8630070686340332,
+          "found_words": []
+        },
+        {
+          "rotation": 90,
+          "found": 0,
+          "exact": 0,
+          "uncertain": 0,
+          "mean_similarity": 0.9317904710769653,
+          "found_words": []
+        },
+        {
+          "rotation": 180,
+          "found": 0,
+          "exact": 0,
+          "uncertain": 0,
+          "mean_similarity": 0.8620660305023193,
+          "found_words": []
+        },
+        {
+          "rotation": 270,
+          "found": 8,
+          "exact": 8,
+          "uncertain": 0,
+          "mean_similarity": 0.9703071117401123,
+          "found_words": [
+            "CAMERA",
+            "PIXEL",
+            "KERNEL",
+            "FILTER",
+            "CORNER",
+            "VISION",
+            "MATRIX",
+            "EDGE"
+          ]
+        }
+      ]
+    },
+    {
+      "input_ccw": 180,
+      "chosen_rotation": 180,
+      "upright": true,
+      "correct_letters": 99,
+      "orientations": [
+        {
+          "rotation": 0,
+          "found": 0,
+          "exact": 0,
+          "uncertain": 0,
+          "mean_similarity": 0.9317818284034729,
+          "found_words": []
+        },
+        {
+          "rotation": 90,
+          "found": 0,
+          "exact": 0,
+          "uncertain": 0,
+          "mean_similarity": 0.862060546875,
+          "found_words": []
+        },
+        {
+          "rotation": 180,
+          "found": 8,
+          "exact": 8,
+          "uncertain": 0,
+          "mean_similarity": 0.9702984690666199,
+          "found_words": [
+            "CAMERA",
+            "PIXEL",
+            "KERNEL",
+            "FILTER",
+            "CORNER",
+            "VISION",
+            "MATRIX",
+            "EDGE"
+          ]
+        },
+        {
+          "rotation": 270,
+          "found": 0,
+          "exact": 0,
+          "uncertain": 0,
+          "mean_similarity": 0.8630099296569824,
+          "found_words": []
+        }
+      ]
+    },
+    {
+      "input_ccw": 270,
+      "chosen_rotation": 90,
+      "upright": true,
+      "correct_letters": 99,
+      "orientations": [
+        {
+          "rotation": 0,
+          "found": 0,
+          "exact": 0,
+          "uncertain": 0,
+          "mean_similarity": 0.8620660305023193,
+          "found_words": []
+        },
+        {
+          "rotation": 90,
+          "found": 8,
+          "exact": 8,
+          "uncertain": 0,
+          "mean_similarity": 0.9703071117401123,
+          "found_words": [
+            "CAMERA",
+            "PIXEL",
+            "KERNEL",
+            "FILTER",
+            "CORNER",
+            "VISION",
+            "MATRIX",
+            "EDGE"
+          ]
+        },
+        {
+          "rotation": 180,
+          "found": 0,
+          "exact": 0,
+          "uncertain": 0,
+          "mean_similarity": 0.8630070686340332,
+          "found_words": []
+        },
+        {
+          "rotation": 270,
+          "found": 0,
+          "exact": 0,
+          "uncertain": 0,
+          "mean_similarity": 0.9317904710769653,
+          "found_words": []
+        }
+      ]
+    }
+  ],
+  "search": {
+    "ul": true,
+    "u": true,
+    "ur": true,
+    "l": true,
+    "r": true,
+    "dl": true,
+    "d": true,
+    "dr": true,
+    "repeated_palindrome": true,
+    "crossing": true,
+    "absent": true,
+    "tolerant_1": true,
+    "absent_1": true,
+    "tolerant_2": true,
+    "absent_2": true
+  }
+}

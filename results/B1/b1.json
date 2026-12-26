@@ -1,0 +1,882 @@
+{
+  "arabic": {
+    "total": 632,
+    "correct": 632,
+    "represented": 28,
+    "pairs": []
+  },
+  "english": {
+    "total": 933,
+    "correct": 913,
+    "represented": 26,
+    "pairs": [
+      {
+        "actual": "M",
+        "predicted": "U",
+        "count": 6
+      },
+      {
+        "actual": "H",
+        "predicted": "M",
+        "count": 2
+      },
+      {
+        "actual": "D",
+        "predicted": "O",
+        "count": 1
+      },
+      {
+        "actual": "G",
+        "predicted": "Q",
+        "count": 1
+      },
+      {
+        "actual": "J",
+        "predicted": "A",
+        "count": 1
+      }
+    ]
+  },
+  "boards": [
+    {
+      "image": "arabic_grid.png",
+      "total": 100,
+      "correct": 100,
+      "represented": 28,
+      "pairs": []
+    },
+    {
+      "image": "1.png",
+      "total": 132,
+      "correct": 132,
+      "represented": 28,
+      "pairs": []
+    },
+    {
+      "image": "arabic-word-search.png",
+      "total": 144,
+      "correct": 144,
+      "represented": 28,
+      "pairs": []
+    },
+    {
+      "image": "2.png",
+      "total": 256,
+      "correct": 256,
+      "represented": 28,
+      "pairs": []
+    }
+  ],
+  "dotted": 326,
+  "dotted_by_image": {
+    "arabic_grid.png": 51,
+    "1.png": 68,
+    "arabic-word-search.png": 73,
+    "2.png": 134
+  },
+  "sweep": [
+    {
+      "px": 64,
+      "blur_sigma": 0,
+      "correct": 326,
+      "lost": 0,
+      "by_image": {
+        "arabic_grid.png": 51,
+        "1.png": 68,
+        "arabic-word-search.png": 73,
+        "2.png": 134
+      }
+    },
+    {
+      "px": 63,
+      "blur_sigma": 0,
+      "correct": 326,
+      "lost": 0,
+      "by_image": {
+        "arabic_grid.png": 51,
+        "1.png": 68,
+        "arabic-word-search.png": 73,
+        "2.png": 134
+      }
+    },
+    {
+      "px": 62,
+      "blur_sigma": 0,
+      "correct": 326,
+      "lost": 0,
+      "by_image": {
+        "arabic_grid.png": 51,
+        "1.png": 68,
+        "arabic-word-search.png": 73,
+        "2.png": 134
+      }
+    },
+    {
+      "px": 61,
+      "blur_sigma": 0,
+      "correct": 325,
+      "lost": 0,
+      "by_image": {
+        "arabic_grid.png": 51,
+        "1.png": 67,
+        "arabic-word-search.png": 73,
+        "2.png": 134
+      }
+    },
+    {
+      "px": 60,
+      "blur_sigma": 0,
+      "correct": 324,
+      "lost": 0,
+      "by_image": {
+        "arabic_grid.png": 51,
+        "1.png": 67,
+        "arabic-word-search.png": 73,
+        "2.png": 133
+      }
+    },
+    {
+      "px": 59,
+      "blur_sigma": 0,
+      "correct": 326,
+      "lost": 0,
+      "by_image": {
+        "arabic_grid.png": 51,
+        "1.png": 68,
+        "arabic-word-search.png": 73,
+        "2.png": 134
+      }
+    },
+    {
+      "px": 58,
+      "blur_sigma": 0,
+      "correct": 326,
+      "lost": 0,
+      "by_image": {
+        "arabic_grid.png": 51,
+        "1.png": 68,
+        "arabic-word-search.png": 73,
+        "2.png": 134
+      }
+    },
+    {
+      "px": 57,
+      "blur_sigma": 0,
+      "correct": 324,
+      "lost": 0,
+      "by_image": {
+        "arabic_grid.png": 51,
+        "1.png": 67,
+        "arabic-word-search.png": 73,
+        "2.png": 133
+      }
+    },
+    {
+      "px": 56,
+      "blur_sigma": 0,
+      "correct": 326,
+      "lost": 0,
+      "by_image": {
+        "arabic_grid.png": 51,
+        "1.png": 68,
+        "arabic-word-search.png": 73,
+        "2.png": 134
+      }
+    },
+    {
+      "px": 55,
+      "blur_sigma": 0,
+      "correct": 326,
+      "lost": 0,
+      "by_image": {
+        "arabic_grid.png": 51,
+        "1.png": 68,
+        "arabic-word-search.png": 73,
+        "2.png": 134
+      }
+    },
+    {
+      "px": 54,
+      "blur_sigma": 0,
+      "correct": 326,
+      "lost": 0,
+      "by_image": {
+        "arabic_grid.png": 51,
+        "1.png": 68,
+        "arabic-word-search.png": 73,
+        "2.png": 134
+      }
+    },
+    {
+      "px": 53,
+      "blur_sigma": 0,
+      "correct": 326,
+      "lost": 0,
+      "by_image": {
+        "arabic_grid.png": 51,
+        "1.png": 68,
+        "arabic-word-search.png": 73,
+        "2.png": 134
+      }
+    },
+    {
+      "px": 52,
+      "blur_sigma": 0,
+      "correct": 325,
+      "lost": 0,
+      "by_image": {
+        "arabic_grid.png": 51,
+        "1.png": 67,
+        "arabic-word-search.png": 73,
+        "2.png": 134
+      }
+    },
+    {
+      "px": 51,
+      "blur_sigma": 0,
+      "correct": 325,
+      "lost": 0,
+      "by_image": {
+        "arabic_grid.png": 51,
+        "1.png": 67,
+        "arabic-word-search.png": 73,
+        "2.png": 134
+      }
+    },
+    {
+      "px": 50,
+      "blur_sigma": 0,
+      "correct": 326,
+      "lost": 0,
+      "by_image": {
+        "arabic_grid.png": 51,
+        "1.png": 68,
+        "arabic-word-search.png": 73,
+        "2.png": 134
+      }
+    },
+    {
+      "px": 49,
+      "blur_sigma": 0,
+      "correct": 326,
+      "lost": 0,
+      "by_image": {
+        "arabic_grid.png": 51,
+        "1.png": 68,
+        "arabic-word-search.png": 73,
+        "2.png": 134
+      }
+    },
+    {
+      "px": 48,
+      "blur_sigma": 0,
+      "correct": 326,
+      "lost": 0,
+      "by_image": {
+        "arabic_grid.png": 51,
+        "1.png": 68,
+        "arabic-word-search.png": 73,
+        "2.png": 134
+      }
+    },
+    {
+      "px": 47,
+      "blur_sigma": 0,
+      "correct": 326,
+      "lost": 0,
+      "by_image": {
+        "arabic_grid.png": 51,
+        "1.png": 68,
+        "arabic-word-search.png": 73,
+        "2.png": 134
+      }
+    },
+    {
+      "px": 46,
+      "blur_sigma": 0,
+      "correct": 325,
+      "lost": 0,
+      "by_image": {
+        "arabic_grid.png": 51,
+        "1.png": 68,
+        "arabic-word-search.png": 73,
+        "2.png": 133
+      }
+    },
+    {
+      "px": 45,
+      "blur_sigma": 0,
+      "correct": 326,
+      "lost": 0,
+      "by_image": {
+        "arabic_grid.png": 51,
+        "1.png": 68,
+        "arabic-word-search.png": 73,
+        "2.png": 134
+      }
+    },
+    {
+      "px": 44,
+      "blur_sigma": 0,
+      "correct": 326,
+      "lost": 0,
+      "by_image": {
+        "arabic_grid.png": 51,
+        "1.png": 68,
+        "arabic-word-search.png": 73,
+        "2.png": 134
+      }
+    },
+    {
+      "px": 43,
+      "blur_sigma": 0,
+      "correct": 326,
+      "lost": 0,
+      "by_image": {
+        "arabic_grid.png": 51,
+        "1.png": 68,
+        "arabic-word-search.png": 73,
+        "2.png": 134
+      }
+    },
+    {
+      "px": 42,
+      "blur_sigma": 0,
+      "correct": 326,
+      "lost": 0,
+      "by_image": {
+        "arabic_grid.png": 51,
+        "1.png": 68,
+        "arabic-word-search.png": 73,
+        "2.png": 134
+      }
+    },
+    {
+      "px": 41,
+      "blur_sigma": 0,
+      "correct": 325,
+      "lost": 0,
+      "by_image": {
+        "arabic_grid.png": 51,
+        "1.png": 68,
+        "arabic-word-search.png": 73,
+        "2.png": 133
+      }
+    },
+    {
+      "px": 40,
+      "blur_sigma": 0,
+      "correct": 323,
+      "lost": 0,
+      "by_image": {
+        "arabic_grid.png": 50,
+        "1.png": 68,
+        "arabic-word-search.png": 73,
+        "2.png": 132
+      }
+    },
+    {
+      "px": 39,
+      "blur_sigma": 0,
+      "correct": 326,
+      "lost": 0,
+      "by_image": {
+        "arabic_grid.png": 51,
+        "1.png": 68,
+        "arabic-word-search.png": 73,
+        "2.png": 134
+      }
+    },
+    {
+      "px": 38,
+      "blur_sigma": 0,
+      "correct": 325,
+      "lost": 0,
+      "by_image": {
+        "arabic_grid.png": 51,
+        "1.png": 67,
+        "arabic-word-search.png": 73,
+        "2.png": 134
+      }
+    },
+    {
+      "px": 37,
+      "blur_sigma": 0,
+      "correct": 323,
+      "lost": 0,
+      "by_image": {
+        "arabic_grid.png": 50,
+        "1.png": 68,
+        "arabic-word-search.png": 72,
+        "2.png": 133
+      }
+    },
+    {
+      "px": 36,
+      "blur_sigma": 0,
+      "correct": 322,
+      "lost": 0,
+      "by_image": {
+        "arabic_grid.png": 50,
+        "1.png": 68,
+        "arabic-word-search.png": 72,
+        "2.png": 132
+      }
+    },
+    {
+      "px": 35,
+      "blur_sigma": 0,
+      "correct": 322,
+      "lost": 0,
+      "by_image": {
+        "arabic_grid.png": 51,
+        "1.png": 67,
+        "arabic-word-search.png": 73,
+        "2.png": 131
+      }
+    },
+    {
+      "px": 34,
+      "blur_sigma": 0,
+      "correct": 322,
+      "lost": 0,
+      "by_image": {
+        "arabic_grid.png": 51,
+        "1.png": 66,
+        "arabic-word-search.png": 73,
+        "2.png": 132
+      }
+    },
+    {
+      "px": 33,
+      "blur_sigma": 0,
+      "correct": 322,
+      "lost": 0,
+      "by_image": {
+        "arabic_grid.png": 50,
+        "1.png": 68,
+        "arabic-word-search.png": 72,
+        "2.png": 132
+      }
+    },
+    {
+      "px": 32,
+      "blur_sigma": 0,
+      "correct": 315,
+      "lost": 0,
+      "by_image": {
+        "arabic_grid.png": 50,
+        "1.png": 64,
+        "arabic-word-search.png": 71,
+        "2.png": 130
+      }
+    },
+    {
+      "px": 31,
+      "blur_sigma": 0,
+      "correct": 315,
+      "lost": 2,
+      "by_image": {
+        "arabic_grid.png": 50,
+        "1.png": 66,
+        "arabic-word-search.png": 71,
+        "2.png": 128
+      }
+    },
+    {
+      "px": 30,
+      "blur_sigma": 0,
+      "correct": 309,
+      "lost": 11,
+      "by_image": {
+        "arabic_grid.png": 51,
+        "1.png": 65,
+        "arabic-word-search.png": 72,
+        "2.png": 121
+      }
+    },
+    {
+      "px": 29,
+      "blur_sigma": 0,
+      "correct": 298,
+      "lost": 12,
+      "by_image": {
+        "arabic_grid.png": 48,
+        "1.png": 61,
+        "arabic-word-search.png": 66,
+        "2.png": 123
+      }
+    },
+    {
+      "px": 28,
+      "blur_sigma": 0,
+      "correct": 282,
+      "lost": 31,
+      "by_image": {
+        "arabic_grid.png": 48,
+        "1.png": 60,
+        "arabic-word-search.png": 61,
+        "2.png": 113
+      }
+    },
+    {
+      "px": 27,
+      "blur_sigma": 0,
+      "correct": 267,
+      "lost": 45,
+      "by_image": {
+        "arabic_grid.png": 50,
+        "1.png": 58,
+        "arabic-word-search.png": 62,
+        "2.png": 97
+      }
+    },
+    {
+      "px": 26,
+      "blur_sigma": 0,
+      "correct": 261,
+      "lost": 35,
+      "by_image": {
+        "arabic_grid.png": 48,
+        "1.png": 50,
+        "arabic-word-search.png": 47,
+        "2.png": 116
+      }
+    },
+    {
+      "px": 25,
+      "blur_sigma": 0,
+      "correct": 247,
+      "lost": 63,
+      "by_image": {
+        "arabic_grid.png": 46,
+        "1.png": 51,
+        "arabic-word-search.png": 49,
+        "2.png": 101
+      }
+    },
+    {
+      "px": 24,
+      "blur_sigma": 0,
+      "correct": 213,
+      "lost": 81,
+      "by_image": {
+        "arabic_grid.png": 48,
+        "1.png": 49,
+        "arabic-word-search.png": 57,
+        "2.png": 59
+      }
+    },
+    {
+      "px": 23,
+      "blur_sigma": 0,
+      "correct": 209,
+      "lost": 75,
+      "by_image": {
+        "arabic_grid.png": 40,
+        "1.png": 35,
+        "arabic-word-search.png": 35,
+        "2.png": 99
+      }
+    },
+    {
+      "px": 22,
+      "blur_sigma": 0,
+      "correct": 191,
+      "lost": 102,
+      "by_image": {
+        "arabic_grid.png": 46,
+        "1.png": 28,
+        "arabic-word-search.png": 41,
+        "2.png": 76
+      }
+    },
+    {
+      "px": 21,
+      "blur_sigma": 0,
+      "correct": 156,
+      "lost": 122,
+      "by_image": {
+        "arabic_grid.png": 39,
+        "1.png": 39,
+        "arabic-word-search.png": 31,
+        "2.png": 47
+      }
+    },
+    {
+      "px": 20,
+      "blur_sigma": 0,
+      "correct": 146,
+      "lost": 118,
+      "by_image": {
+        "arabic_grid.png": 37,
+        "1.png": 20,
+        "arabic-word-search.png": 26,
+        "2.png": 63
+      }
+    },
+    {
+      "px": 19,
+      "blur_sigma": 0,
+      "correct": 157,
+      "lost": 132,
+      "by_image": {
+        "arabic_grid.png": 35,
+        "1.png": 39,
+        "arabic-word-search.png": 40,
+        "2.png": 43
+      }
+    },
+    {
+      "px": 18,
+      "blur_sigma": 0,
+      "correct": 79,
+      "lost": 186,
+      "by_image": {
+        "arabic_grid.png": 32,
+        "1.png": 17,
+        "arabic-word-search.png": 14,
+        "2.png": 16
+      }
+    },
+    {
+      "px": 17,
+      "blur_sigma": 0,
+      "correct": 111,
+      "lost": 192,
+      "by_image": {
+        "arabic_grid.png": 25,
+        "1.png": 13,
+        "arabic-word-search.png": 18,
+        "2.png": 55
+      }
+    },
+    {
+      "px": 16,
+      "blur_sigma": 0,
+      "correct": 83,
+      "lost": 209,
+      "by_image": {
+        "arabic_grid.png": 27,
+        "1.png": 13,
+        "arabic-word-search.png": 12,
+        "2.png": 31
+      }
+    },
+    {
+      "px": 15,
+      "blur_sigma": 0,
+      "correct": 59,
+      "lost": 238,
+      "by_image": {
+        "arabic_grid.png": 23,
+        "1.png": 12,
+        "arabic-word-search.png": 11,
+        "2.png": 13
+      }
+    },
+    {
+      "px": 14,
+      "blur_sigma": 0,
+      "correct": 35,
+      "lost": 272,
+      "by_image": {
+        "arabic_grid.png": 29,
+        "1.png": 2,
+        "arabic-word-search.png": 3,
+        "2.png": 1
+      }
+    },
+    {
+      "px": 13,
+      "blur_sigma": 0,
+      "correct": 34,
+      "lost": 260,
+      "by_image": {
+        "arabic_grid.png": 9,
+        "1.png": 5,
+        "arabic-word-search.png": 2,
+        "2.png": 18
+      }
+    },
+    {
+      "px": 12,
+      "blur_sigma": 0,
+      "correct": 31,
+      "lost": 281,
+      "by_image": {
+        "arabic_grid.png": 18,
+        "1.png": 0,
+        "arabic-word-search.png": 6,
+        "2.png": 7
+      }
+    },
+    {
+      "px": 11,
+      "blur_sigma": 0,
+      "correct": 20,
+      "lost": 281,
+      "by_image": {
+        "arabic_grid.png": 9,
+        "1.png": 3,
+        "arabic-word-search.png": 6,
+        "2.png": 2
+      }
+    },
+    {
+      "px": 10,
+      "blur_sigma": 0,
+      "correct": 12,
+      "lost": 303,
+      "by_image": {
+        "arabic_grid.png": 10,
+        "1.png": 0,
+        "arabic-word-search.png": 1,
+        "2.png": 1
+      }
+    },
+    {
+      "px": 9,
+      "blur_sigma": 0,
+      "correct": 10,
+      "lost": 311,
+      "by_image": {
+        "arabic_grid.png": 5,
+        "1.png": 3,
+        "arabic-word-search.png": 2,
+        "2.png": 0
+      }
+    },
+    {
+      "px": 8,
+      "blur_sigma": 0,
+      "correct": 19,
+      "lost": 297,
+      "by_image": {
+        "arabic_grid.png": 6,
+        "1.png": 2,
+        "arabic-word-search.png": 1,
+        "2.png": 10
+      }
+    },
+    {
+      "px": 64,
+      "blur_sigma": 1,
+      "correct": 325,
+      "lost": 0,
+      "by_image": {
+        "arabic_grid.png": 51,
+        "1.png": 68,
+        "arabic-word-search.png": 73,
+        "2.png": 133
+      }
+    },
+    {
+      "px": 32,
+      "blur_sigma": 1,
+      "correct": 67,
+      "lost": 226,
+      "by_image": {
+        "arabic_grid.png": 29,
+        "1.png": 9,
+        "arabic-word-search.png": 11,
+        "2.png": 18
+      }
+    },
+    {
+      "px": 24,
+      "blur_sigma": 1,
+      "correct": 9,
+      "lost": 308,
+      "by_image": {
+        "arabic_grid.png": 6,
+        "1.png": 1,
+        "arabic-word-search.png": 2,
+        "2.png": 0
+      }
+    },
+    {
+      "px": 16,
+      "blur_sigma": 1,
+      "correct": 0,
+      "lost": 322,
+      "by_image": {
+        "arabic_grid.png": 0,
+        "1.png": 0,
+        "arabic-word-search.png": 0,
+        "2.png": 0
+      }
+    },
+    {
+      "px": 8,
+      "blur_sigma": 1,
+      "correct": 0,
+      "lost": 326,
+      "by_image": {
+        "arabic_grid.png": 0,
+        "1.png": 0,
+        "arabic-word-search.png": 0,
+        "2.png": 0
+      }
+    }
+  ],
+  "limits": {
+    "smallest": 39,
+    "stable_from": 62
+  },
+  "per_image": {
+    "arabic_grid.png": {
+      "smallest": 30,
+      "stable_from": 41
+    },
+    "1.png": {
+      "smallest": 33,
+      "stable_from": 62
+    },
+    "arabic-word-search.png": {
+      "smallest": 34,
+      "stable_from": 38
+    },
+    "2.png": {
+      "smallest": 38,
+      "stable_from": 61
+    }
+  },
+  "examples": [
+    {
+      "image": "arabic_grid.png",
+      "row": 1,
+      "col": 1,
+      "printed": "ي",
+      "read": "د"
+    },
+    {
+      "image": "arabic_grid.png",
+      "row": 2,
+      "col": 1,
+      "printed": "ش",
+      "read": "س"
+    },
+    {
+      "image": "arabic_grid.png",
+      "row": 2,
+      "col": 2,
+      "printed": "ظ",
+      "read": "ط"
+    },
+    {
+      "image": "arabic_grid.png",
+      "row": 2,
+      "col": 4,
+      "printed": "غ",
+      "read": "ع"
+    },
+    {
+      "image": "arabic_grid.png",
+      "row": 2,
+      "col": 5,
+      "printed": "ش",
+      "read": "س"
+    }
+  ]
+}

@@ -1,0 +1,2548 @@
+{
+  "limits": {
+    "dlt_px": 0.01,
+    "ransac_px": 0.1,
+    "motion_truth_px": 0.5,
+    "warp_mae": 1.0,
+    "warp_max": 8,
+    "ncc_abs": 1e-05
+  },
+  "images": [
+    {
+      "file": "data/en_grids/example_1.png",
+      "geometry": {
+        "dlt_px": 2.3855365245792727e-11,
+        "ransac_px": 0.003752213868481509,
+        "points": 100,
+        "injected": 20,
+        "manual_mask_errors": 0,
+        "cv_mask_errors": 0,
+        "manual_truth_px": 0.08411028011945654,
+        "cv_truth_px": 0.08684243126052635
+      },
+      "warp_mae": 3.472222222222222e-05,
+      "warp_max": 1,
+      "ncc": {
+        "max_abs": 2.4130258202692545e-07,
+        "manual_peak": [
+          24,
+          24
+        ],
+        "opencv_peak": [
+          24,
+          24
+        ]
+      },
+      "morphology": {
+        "erosion": 0,
+        "dilation": 0,
+        "opening": 0,
+        "closing": 0
+      },
+      "components": {
+        "4": {
+          "manual": 101,
+          "opencv": 101,
+          "different_pixels": 0
+        },
+        "8": {
+          "manual": 101,
+          "opencv": 101,
+          "different_pixels": 0
+        }
+      },
+      "checks": {
+        "dlt": true,
+        "ransac": true,
+        "warp": true,
+        "ncc": true,
+        "morphology": true,
+        "components": true,
+        "solution": true
+      },
+      "manual_solution": {
+        "rows": [
+          "ELSBKQGBCN",
+          "NGCHCERNBS",
+          "DHDUUSRBSS",
+          "MBHEBRMNEJ",
+          "CAMERAROEN",
+          "PERDTESIJL",
+          "IRVRTFDSSS",
+          "XUILGLDIRW",
+          "EXICSBTVGP",
+          "LFVRRENROC"
+        ],
+        "rotation": 0,
+        "words": {
+          "CAMERA": {
+            "status": "exact",
+            "paths": [
+              [
+                [
+                  4,
+                  0
+                ],
+                [
+                  4,
+                  1
+                ],
+                [
+                  4,
+                  2
+                ],
+                [
+                  4,
+                  3
+                ],
+                [
+                  4,
+                  4
+                ],
+                [
+                  4,
+                  5
+                ]
+              ]
+            ]
+          },
+          "PIXEL": {
+            "status": "exact",
+            "paths": [
+              [
+                [
+                  5,
+                  0
+                ],
+                [
+                  6,
+                  0
+                ],
+                [
+                  7,
+                  0
+                ],
+                [
+                  8,
+                  0
+                ],
+                [
+                  9,
+                  0
+                ]
+              ]
+            ]
+          },
+          "KERNEL": {
+            "status": "exact",
+            "paths": [
+              [
+                [
+                  0,
+                  4
+                ],
+                [
+                  1,
+                  5
+                ],
+                [
+                  2,
+                  6
+                ],
+                [
+                  3,
+                  7
+                ],
+                [
+                  4,
+                  8
+                ],
+                [
+                  5,
+                  9
+                ]
+              ]
+            ]
+          },
+          "FILTER": {
+            "status": "exact",
+            "paths": [
+              [
+                [
+                  9,
+                  1
+                ],
+                [
+                  8,
+                  2
+                ],
+                [
+                  7,
+                  3
+                ],
+                [
+                  6,
+                  4
+                ],
+                [
+                  5,
+                  5
+                ],
+                [
+                  4,
+                  6
+                ]
+              ]
+            ]
+          },
+          "CORNER": {
+            "status": "exact",
+            "paths": [
+              [
+                [
+                  9,
+                  9
+                ],
+                [
+                  9,
+                  8
+                ],
+                [
+                  9,
+                  7
+                ],
+                [
+                  9,
+                  6
+                ],
+                [
+                  9,
+                  5
+                ],
+                [
+                  9,
+                  4
+                ]
+              ]
+            ]
+          },
+          "VISION": {
+            "status": "exact",
+            "paths": [
+              [
+                [
+                  8,
+                  7
+                ],
+                [
+                  7,
+                  7
+                ],
+                [
+                  6,
+                  7
+                ],
+                [
+                  5,
+                  7
+                ],
+                [
+                  4,
+                  7
+                ],
+                [
+                  3,
+                  7
+                ]
+              ]
+            ]
+          },
+          "MATRIX": {
+            "status": "exact",
+            "paths": [
+              [
+                [
+                  3,
+                  6
+                ],
+                [
+                  4,
+                  5
+                ],
+                [
+                  5,
+                  4
+                ],
+                [
+                  6,
+                  3
+                ],
+                [
+                  7,
+                  2
+                ],
+                [
+                  8,
+                  1
+                ]
+              ]
+            ]
+          },
+          "EDGE": {
+            "status": "exact",
+            "paths": [
+              [
+                [
+                  3,
+                  3
+                ],
+                [
+                  2,
+                  2
+                ],
+                [
+                  1,
+                  1
+                ],
+                [
+                  0,
+                  0
+                ]
+              ]
+            ]
+          },
+          "ROBOT": {
+            "status": "not_found",
+            "paths": []
+          }
+        }
+      },
+      "opencv_solution": {
+        "rows": [
+          "ELSBKQGBCN",
+          "NGCHCERNBS",
+          "DHDUUSRBSS",
+          "MBHEBRMNEJ",
+          "CAMERAROEN",
+          "PERDTESIJL",
+          "IRVRTFDSSS",
+          "XUILGLDIRW",
+          "EXICSBTVGP",
+          "LFVRRENROC"
+        ],
+        "rotation": 0,
+        "words": {
+          "CAMERA": {
+            "status": "exact",
+            "paths": [
+              [
+                [
+                  4,
+                  0
+                ],
+                [
+                  4,
+                  1
+                ],
+                [
+                  4,
+                  2
+                ],
+                [
+                  4,
+                  3
+                ],
+                [
+                  4,
+                  4
+                ],
+                [
+                  4,
+                  5
+                ]
+              ]
+            ]
+          },
+          "PIXEL": {
+            "status": "exact",
+            "paths": [
+              [
+                [
+                  5,
+                  0
+                ],
+                [
+                  6,
+                  0
+                ],
+                [
+                  7,
+                  0
+                ],
+                [
+                  8,
+                  0
+                ],
+                [
+                  9,
+                  0
+                ]
+              ]
+            ]
+          },
+          "KERNEL": {
+            "status": "exact",
+            "paths": [
+              [
+                [
+                  0,
+                  4
+                ],
+                [
+                  1,
+                  5
+                ],
+                [
+                  2,
+                  6
+                ],
+                [
+                  3,
+                  7
+                ],
+                [
+                  4,
+                  8
+                ],
+                [
+                  5,
+                  9
+                ]
+              ]
+            ]
+          },
+          "FILTER": {
+            "status": "exact",
+            "paths": [
+              [
+                [
+                  9,
+                  1
+                ],
+                [
+                  8,
+                  2
+                ],
+                [
+                  7,
+                  3
+                ],
+                [
+                  6,
+                  4
+                ],
+                [
+                  5,
+                  5
+                ],
+                [
+                  4,
+                  6
+                ]
+              ]
+            ]
+          },
+          "CORNER": {
+            "status": "exact",
+            "paths": [
+              [
+                [
+                  9,
+                  9
+                ],
+                [
+                  9,
+                  8
+                ],
+                [
+                  9,
+                  7
+                ],
+                [
+                  9,
+                  6
+                ],
+                [
+                  9,
+                  5
+                ],
+                [
+                  9,
+                  4
+                ]
+              ]
+            ]
+          },
+          "VISION": {
+            "status": "exact",
+            "paths": [
+              [
+                [
+                  8,
+                  7
+                ],
+                [
+                  7,
+                  7
+                ],
+                [
+                  6,
+                  7
+                ],
+                [
+                  5,
+                  7
+                ],
+                [
+                  4,
+                  7
+                ],
+                [
+                  3,
+                  7
+                ]
+              ]
+            ]
+          },
+          "MATRIX": {
+            "status": "exact",
+            "paths": [
+              [
+                [
+                  3,
+                  6
+                ],
+                [
+                  4,
+                  5
+                ],
+                [
+                  5,
+                  4
+                ],
+                [
+                  6,
+                  3
+                ],
+                [
+                  7,
+                  2
+                ],
+                [
+                  8,
+                  1
+                ]
+              ]
+            ]
+          },
+          "EDGE": {
+            "status": "exact",
+            "paths": [
+              [
+                [
+                  3,
+                  3
+                ],
+                [
+                  2,
+                  2
+                ],
+                [
+                  1,
+                  1
+                ],
+                [
+                  0,
+                  0
+                ]
+              ]
+            ]
+          },
+          "ROBOT": {
+            "status": "not_found",
+            "paths": []
+          }
+        }
+      }
+    },
+    {
+      "file": "data/test_detection/positive/photo_3_2026-12-24_22-59-46.jpg",
+      "geometry": {
+        "dlt_px": 3.4416754560772863e-09,
+        "ransac_px": 0.003146546982914909,
+        "points": 64,
+        "injected": 12,
+        "manual_mask_errors": 0,
+        "cv_mask_errors": 0,
+        "manual_truth_px": 0.09426480381111006,
+        "cv_truth_px": 0.0938264861027988
+      },
+      "warp_mae": 8.680555555555556e-05,
+      "warp_max": 1,
+      "ncc": {
+        "max_abs": 3.335404454851698e-07,
+        "manual_peak": [
+          30,
+          30
+        ],
+        "opencv_peak": [
+          30,
+          30
+        ]
+      },
+      "morphology": {
+        "erosion": 0,
+        "dilation": 0,
+        "opening": 0,
+        "closing": 0
+      },
+      "components": {
+        "4": {
+          "manual": 77,
+          "opencv": 77,
+          "different_pixels": 0
+        },
+        "8": {
+          "manual": 75,
+          "opencv": 75,
+          "different_pixels": 0
+        }
+      },
+      "checks": {
+        "dlt": true,
+        "ransac": true,
+        "warp": true,
+        "ncc": true,
+        "morphology": true,
+        "components": true,
+        "solution": true
+      },
+      "manual_solution": {
+        "rows": [
+          "CATBOOKT",
+          "HAPPPDOG",
+          "SUNIREEN",
+          "FAUILYOW",
+          "TABUEUOO",
+          "COUBRAIN",
+          "LIGHTHOU",
+          "PENHOUSE"
+        ],
+        "rotation": 0,
+        "words": {
+          "CAT": {
+            "status": "exact",
+            "paths": [
+              [
+                [
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  1
+                ],
+                [
+                  0,
+                  2
+                ]
+              ]
+            ]
+          },
+          "BOOK": {
+            "status": "exact",
+            "paths": [
+              [
+                [
+                  0,
+                  3
+                ],
+                [
+                  0,
+                  4
+                ],
+                [
+                  0,
+                  5
+                ],
+                [
+                  0,
+                  6
+                ]
+              ]
+            ]
+          },
+          "HAPPY": {
+            "status": "not_found",
+            "paths": []
+          },
+          "DOG": {
+            "status": "exact",
+            "paths": [
+              [
+                [
+                  1,
+                  5
+                ],
+                [
+                  1,
+                  6
+                ],
+                [
+                  1,
+                  7
+                ]
+              ]
+            ]
+          },
+          "SUN": {
+            "status": "exact",
+            "paths": [
+              [
+                [
+                  2,
+                  0
+                ],
+                [
+                  2,
+                  1
+                ],
+                [
+                  2,
+                  2
+                ]
+              ]
+            ]
+          },
+          "TREE": {
+            "status": "not_found",
+            "paths": []
+          },
+          "LIGHT": {
+            "status": "exact",
+            "paths": [
+              [
+                [
+                  6,
+                  0
+                ],
+                [
+                  6,
+                  1
+                ],
+                [
+                  6,
+                  2
+                ],
+                [
+                  6,
+                  3
+                ],
+                [
+                  6,
+                  4
+                ]
+              ]
+            ]
+          },
+          "PEN": {
+            "status": "exact",
+            "paths": [
+              [
+                [
+                  7,
+                  0
+                ],
+                [
+                  7,
+                  1
+                ],
+                [
+                  7,
+                  2
+                ]
+              ]
+            ]
+          }
+        }
+      },
+      "opencv_solution": {
+        "rows": [
+          "CATBOOKT",
+          "HAPPPDOG",
+          "SUNIREEN",
+          "FAUILYOW",
+          "TABUEUOO",
+          "COUBRAIN",
+          "LIGHTHOU",
+          "PENHOUSE"
+        ],
+        "rotation": 0,
+        "words": {
+          "CAT": {
+            "status": "exact",
+            "paths": [
+              [
+                [
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  1
+                ],
+                [
+                  0,
+                  2
+                ]
+              ]
+            ]
+          },
+          "BOOK": {
+            "status": "exact",
+            "paths": [
+              [
+                [
+                  0,
+                  3
+                ],
+                [
+                  0,
+                  4
+                ],
+                [
+                  0,
+                  5
+                ],
+                [
+                  0,
+                  6
+                ]
+              ]
+            ]
+          },
+          "HAPPY": {
+            "status": "not_found",
+            "paths": []
+          },
+          "DOG": {
+            "status": "exact",
+            "paths": [
+              [
+                [
+                  1,
+                  5
+                ],
+                [
+                  1,
+                  6
+                ],
+                [
+                  1,
+                  7
+                ]
+              ]
+            ]
+          },
+          "SUN": {
+            "status": "exact",
+            "paths": [
+              [
+                [
+                  2,
+                  0
+                ],
+                [
+                  2,
+                  1
+                ],
+                [
+                  2,
+                  2
+                ]
+              ]
+            ]
+          },
+          "TREE": {
+            "status": "not_found",
+            "paths": []
+          },
+          "LIGHT": {
+            "status": "exact",
+            "paths": [
+              [
+                [
+                  6,
+                  0
+                ],
+                [
+                  6,
+                  1
+                ],
+                [
+                  6,
+                  2
+                ],
+                [
+                  6,
+                  3
+                ],
+                [
+                  6,
+                  4
+                ]
+              ]
+            ]
+          },
+          "PEN": {
+            "status": "exact",
+            "paths": [
+              [
+                [
+                  7,
+                  0
+                ],
+                [
+                  7,
+                  1
+                ],
+                [
+                  7,
+                  2
+                ]
+              ]
+            ]
+          }
+        }
+      }
+    },
+    {
+      "file": "data/test_detection/positive/photo_5_2026-12-24_22-59-46.jpg",
+      "geometry": {
+        "dlt_px": 7.008091997329811e-08,
+        "ransac_px": 0.07097275314462913,
+        "points": 121,
+        "injected": 24,
+        "manual_mask_errors": 0,
+        "cv_mask_errors": 0,
+        "manual_truth_px": 0.13278988677927508,
+        "cv_truth_px": 0.12543759838700666
+      },
+      "warp_mae": 0.00012152777777777777,
+      "warp_max": 1,
+      "ncc": {
+        "max_abs": 3.566129453957956e-07,
+        "manual_peak": [
+          22,
+          22
+        ],
+        "opencv_peak": [
+          22,
+          22
+        ]
+      },
+      "morphology": {
+        "erosion": 0,
+        "dilation": 0,
+        "opening": 0,
+        "closing": 0
+      },
+      "components": {
+        "4": {
+          "manual": 141,
+          "opencv": 141,
+          "different_pixels": 0
+        },
+        "8": {
+          "manual": 137,
+          "opencv": 137,
+          "different_pixels": 0
+        }
+      },
+      "checks": {
+        "dlt": true,
+        "ransac": true,
+        "warp": true,
+        "ncc": true,
+        "morphology": true,
+        "components": true,
+        "solution": true
+      },
+      "manual_solution": {
+        "rows": [
+          "YEOPOETRYNL",
+          "RLAKYZYNJWA",
+          "AGURRVPOKJN",
+          "RSTAOLAVCNR",
+          "BKHMTRGEHOU",
+          "IXOKSVELAIO",
+          "LXROCLSWPTJ",
+          "EHBODSKKTCR",
+          "BLXBUWOXEIV",
+          "QAIXBPOBRFL",
+          "READRMBSEOA"
+        ],
+        "rotation": 0,
+        "words": {
+          "READ": {
+            "status": "exact",
+            "paths": [
+              [
+                [
+                  10,
+                  0
+                ],
+                [
+                  10,
+                  1
+                ],
+                [
+                  10,
+                  2
+                ],
+                [
+                  10,
+                  3
+                ]
+              ]
+            ]
+          },
+          "CHAPTER": {
+            "status": "exact",
+            "paths": [
+              [
+                [
+                  3,
+                  8
+                ],
+                [
+                  4,
+                  8
+                ],
+                [
+                  5,
+                  8
+                ],
+                [
+                  6,
+                  8
+                ],
+                [
+                  7,
+                  8
+                ],
+                [
+                  8,
+                  8
+                ],
+                [
+                  9,
+                  8
+                ]
+              ]
+            ]
+          },
+          "JOURNAL": {
+            "status": "exact",
+            "paths": [
+              [
+                [
+                  6,
+                  10
+                ],
+                [
+                  5,
+                  10
+                ],
+                [
+                  4,
+                  10
+                ],
+                [
+                  3,
+                  10
+                ],
+                [
+                  2,
+                  10
+                ],
+                [
+                  1,
+                  10
+                ],
+                [
+                  0,
+                  10
+                ]
+              ]
+            ]
+          },
+          "BOOKMARK": {
+            "status": "exact",
+            "paths": [
+              [
+                [
+                  8,
+                  3
+                ],
+                [
+                  7,
+                  3
+                ],
+                [
+                  6,
+                  3
+                ],
+                [
+                  5,
+                  3
+                ],
+                [
+                  4,
+                  3
+                ],
+                [
+                  3,
+                  3
+                ],
+                [
+                  2,
+                  3
+                ],
+                [
+                  1,
+                  3
+                ]
+              ]
+            ]
+          },
+          "NOVEL": {
+            "status": "exact",
+            "paths": [
+              [
+                [
+                  1,
+                  7
+                ],
+                [
+                  2,
+                  7
+                ],
+                [
+                  3,
+                  7
+                ],
+                [
+                  4,
+                  7
+                ],
+                [
+                  5,
+                  7
+                ]
+              ]
+            ]
+          },
+          "POETRY": {
+            "status": "exact",
+            "paths": [
+              [
+                [
+                  0,
+                  3
+                ],
+                [
+                  0,
+                  4
+                ],
+                [
+                  0,
+                  5
+                ],
+                [
+                  0,
+                  6
+                ],
+                [
+                  0,
+                  7
+                ],
+                [
+                  0,
+                  8
+                ]
+              ]
+            ]
+          },
+          "AUTHOR": {
+            "status": "exact",
+            "paths": [
+              [
+                [
+                  1,
+                  2
+                ],
+                [
+                  2,
+                  2
+                ],
+                [
+                  3,
+                  2
+                ],
+                [
+                  4,
+                  2
+                ],
+                [
+                  5,
+                  2
+                ],
+                [
+                  6,
+                  2
+                ]
+              ]
+            ]
+          },
+          "BOOKS": {
+            "status": "exact",
+            "paths": [
+              [
+                [
+                  10,
+                  6
+                ],
+                [
+                  9,
+                  6
+                ],
+                [
+                  8,
+                  6
+                ],
+                [
+                  7,
+                  6
+                ],
+                [
+                  6,
+                  6
+                ]
+              ]
+            ]
+          },
+          "FICTION": {
+            "status": "exact",
+            "paths": [
+              [
+                [
+                  9,
+                  9
+                ],
+                [
+                  8,
+                  9
+                ],
+                [
+                  7,
+                  9
+                ],
+                [
+                  6,
+                  9
+                ],
+                [
+                  5,
+                  9
+                ],
+                [
+                  4,
+                  9
+                ],
+                [
+                  3,
+                  9
+                ]
+              ]
+            ]
+          },
+          "LIBRARY": {
+            "status": "exact",
+            "paths": [
+              [
+                [
+                  6,
+                  0
+                ],
+                [
+                  5,
+                  0
+                ],
+                [
+                  4,
+                  0
+                ],
+                [
+                  3,
+                  0
+                ],
+                [
+                  2,
+                  0
+                ],
+                [
+                  1,
+                  0
+                ],
+                [
+                  0,
+                  0
+                ]
+              ]
+            ]
+          },
+          "PAGE": {
+            "status": "exact",
+            "paths": [
+              [
+                [
+                  2,
+                  6
+                ],
+                [
+                  3,
+                  6
+                ],
+                [
+                  4,
+                  6
+                ],
+                [
+                  5,
+                  6
+                ]
+              ]
+            ]
+          },
+          "STORY": {
+            "status": "exact",
+            "paths": [
+              [
+                [
+                  5,
+                  4
+                ],
+                [
+                  4,
+                  4
+                ],
+                [
+                  3,
+                  4
+                ],
+                [
+                  2,
+                  4
+                ],
+                [
+                  1,
+                  4
+                ]
+              ]
+            ]
+          }
+        }
+      },
+      "opencv_solution": {
+        "rows": [
+          "YEOPOETRYNL",
+          "RLAKYZYNJWA",
+          "AGURRVPOKJN",
+          "RSTAOLAVCNR",
+          "BKHMTRGEHOU",
+          "IXOKSVELAIO",
+          "LXROCLSWPTJ",
+          "EHBODSKKTCR",
+          "BLXBUWOXEIV",
+          "QAIXBPOBRFL",
+          "READRMBSEOA"
+        ],
+        "rotation": 0,
+        "words": {
+          "READ": {
+            "status": "exact",
+            "paths": [
+              [
+                [
+                  10,
+                  0
+                ],
+                [
+                  10,
+                  1
+                ],
+                [
+                  10,
+                  2
+                ],
+                [
+                  10,
+                  3
+                ]
+              ]
+            ]
+          },
+          "CHAPTER": {
+            "status": "exact",
+            "paths": [
+              [
+                [
+                  3,
+                  8
+                ],
+                [
+                  4,
+                  8
+                ],
+                [
+                  5,
+                  8
+                ],
+                [
+                  6,
+                  8
+                ],
+                [
+                  7,
+                  8
+                ],
+                [
+                  8,
+                  8
+                ],
+                [
+                  9,
+                  8
+                ]
+              ]
+            ]
+          },
+          "JOURNAL": {
+            "status": "exact",
+            "paths": [
+              [
+                [
+                  6,
+                  10
+                ],
+                [
+                  5,
+                  10
+                ],
+                [
+                  4,
+                  10
+                ],
+                [
+                  3,
+                  10
+                ],
+                [
+                  2,
+                  10
+                ],
+                [
+                  1,
+                  10
+                ],
+                [
+                  0,
+                  10
+                ]
+              ]
+            ]
+          },
+          "BOOKMARK": {
+            "status": "exact",
+            "paths": [
+              [
+                [
+                  8,
+                  3
+                ],
+                [
+                  7,
+                  3
+                ],
+                [
+                  6,
+                  3
+                ],
+                [
+                  5,
+                  3
+                ],
+                [
+                  4,
+                  3
+                ],
+                [
+                  3,
+                  3
+                ],
+                [
+                  2,
+                  3
+                ],
+                [
+                  1,
+                  3
+                ]
+              ]
+            ]
+          },
+          "NOVEL": {
+            "status": "exact",
+            "paths": [
+              [
+                [
+                  1,
+                  7
+                ],
+                [
+                  2,
+                  7
+                ],
+                [
+                  3,
+                  7
+                ],
+                [
+                  4,
+                  7
+                ],
+                [
+                  5,
+                  7
+                ]
+              ]
+            ]
+          },
+          "POETRY": {
+            "status": "exact",
+            "paths": [
+              [
+                [
+                  0,
+                  3
+                ],
+                [
+                  0,
+                  4
+                ],
+                [
+                  0,
+                  5
+                ],
+                [
+                  0,
+                  6
+                ],
+                [
+                  0,
+                  7
+                ],
+                [
+                  0,
+                  8
+                ]
+              ]
+            ]
+          },
+          "AUTHOR": {
+            "status": "exact",
+            "paths": [
+              [
+                [
+                  1,
+                  2
+                ],
+                [
+                  2,
+                  2
+                ],
+                [
+                  3,
+                  2
+                ],
+                [
+                  4,
+                  2
+                ],
+                [
+                  5,
+                  2
+                ],
+                [
+                  6,
+                  2
+                ]
+              ]
+            ]
+          },
+          "BOOKS": {
+            "status": "exact",
+            "paths": [
+              [
+                [
+                  10,
+                  6
+                ],
+                [
+                  9,
+                  6
+                ],
+                [
+                  8,
+                  6
+                ],
+                [
+                  7,
+                  6
+                ],
+                [
+                  6,
+                  6
+                ]
+              ]
+            ]
+          },
+          "FICTION": {
+            "status": "exact",
+            "paths": [
+              [
+                [
+                  9,
+                  9
+                ],
+                [
+                  8,
+                  9
+                ],
+                [
+                  7,
+                  9
+                ],
+                [
+                  6,
+                  9
+                ],
+                [
+                  5,
+                  9
+                ],
+                [
+                  4,
+                  9
+                ],
+                [
+                  3,
+                  9
+                ]
+              ]
+            ]
+          },
+          "LIBRARY": {
+            "status": "exact",
+            "paths": [
+              [
+                [
+                  6,
+                  0
+                ],
+                [
+                  5,
+                  0
+                ],
+                [
+                  4,
+                  0
+                ],
+                [
+                  3,
+                  0
+                ],
+                [
+                  2,
+                  0
+                ],
+                [
+                  1,
+                  0
+                ],
+                [
+                  0,
+                  0
+                ]
+              ]
+            ]
+          },
+          "PAGE": {
+            "status": "exact",
+            "paths": [
+              [
+                [
+                  2,
+                  6
+                ],
+                [
+                  3,
+                  6
+                ],
+                [
+                  4,
+                  6
+                ],
+                [
+                  5,
+                  6
+                ]
+              ]
+            ]
+          },
+          "STORY": {
+            "status": "exact",
+            "paths": [
+              [
+                [
+                  5,
+                  4
+                ],
+                [
+                  4,
+                  4
+                ],
+                [
+                  3,
+                  4
+                ],
+                [
+                  2,
+                  4
+                ],
+                [
+                  1,
+                  4
+                ]
+              ]
+            ]
+          }
+        }
+      }
+    },
+    {
+      "file": "data/test_detection/positive/photo_9_2026-12-24_22-59-46.jpg",
+      "geometry": {
+        "dlt_px": 9.35303661626227e-06,
+        "ransac_px": 0.02570911355664986,
+        "points": 121,
+        "injected": 24,
+        "manual_mask_errors": 0,
+        "cv_mask_errors": 0,
+        "manual_truth_px": 0.14485779020938935,
+        "cv_truth_px": 0.12485225689719148
+      },
+      "warp_mae": 5.208333333333334e-05,
+      "warp_max": 1,
+      "ncc": {
+        "max_abs": 3.0037401010929443e-07,
+        "manual_peak": [
+          22,
+          22
+        ],
+        "opencv_peak": [
+          22,
+          22
+        ]
+      },
+      "morphology": {
+        "erosion": 0,
+        "dilation": 0,
+        "opening": 0,
+        "closing": 0
+      },
+      "components": {
+        "4": {
+          "manual": 143,
+          "opencv": 143,
+          "different_pixels": 0
+        },
+        "8": {
+          "manual": 140,
+          "opencv": 140,
+          "different_pixels": 0
+        }
+      },
+      "checks": {
+        "dlt": true,
+        "ransac": true,
+        "warp": true,
+        "ncc": true,
+        "morphology": true,
+        "components": true,
+        "solution": true
+      },
+      "manual_solution": {
+        "rows": [
+          "RXPEERTYYIG",
+          "RSTREAMSSPQ",
+          "AYBIRDFEIZI",
+          "ILNGEWYSALL",
+          "NFKTFMJODZA",
+          "MRUSAKCRGAV",
+          "LEREGARDENE",
+          "FTIRREWOLFN",
+          "BTVOZAIYQND",
+          "EUEFEHXMPBE",
+          "DBRXAJYUDHR"
+        ],
+        "rotation": 0,
+        "words": {
+          "FLOWER": {
+            "status": "exact",
+            "paths": [
+              [
+                [
+                  7,
+                  9
+                ],
+                [
+                  7,
+                  8
+                ],
+                [
+                  7,
+                  7
+                ],
+                [
+                  7,
+                  6
+                ],
+                [
+                  7,
+                  5
+                ],
+                [
+                  7,
+                  4
+                ]
+              ]
+            ]
+          },
+          "FOREST": {
+            "status": "exact",
+            "paths": [
+              [
+                [
+                  9,
+                  3
+                ],
+                [
+                  8,
+                  3
+                ],
+                [
+                  7,
+                  3
+                ],
+                [
+                  6,
+                  3
+                ],
+                [
+                  5,
+                  3
+                ],
+                [
+                  4,
+                  3
+                ]
+              ]
+            ]
+          },
+          "RIVER": {
+            "status": "exact",
+            "paths": [
+              [
+                [
+                  6,
+                  2
+                ],
+                [
+                  7,
+                  2
+                ],
+                [
+                  8,
+                  2
+                ],
+                [
+                  9,
+                  2
+                ],
+                [
+                  10,
+                  2
+                ]
+              ]
+            ]
+          },
+          "BUTTERFLY": {
+            "status": "exact",
+            "paths": [
+              [
+                [
+                  10,
+                  1
+                ],
+                [
+                  9,
+                  1
+                ],
+                [
+                  8,
+                  1
+                ],
+                [
+                  7,
+                  1
+                ],
+                [
+                  6,
+                  1
+                ],
+                [
+                  5,
+                  1
+                ],
+                [
+                  4,
+                  1
+                ],
+                [
+                  3,
+                  1
+                ],
+                [
+                  2,
+                  1
+                ]
+              ]
+            ]
+          },
+          "STREAM": {
+            "status": "exact",
+            "paths": [
+              [
+                [
+                  1,
+                  1
+                ],
+                [
+                  1,
+                  2
+                ],
+                [
+                  1,
+                  3
+                ],
+                [
+                  1,
+                  4
+                ],
+                [
+                  1,
+                  5
+                ],
+                [
+                  1,
+                  6
+                ]
+              ]
+            ]
+          },
+          "BIRD": {
+            "status": "exact",
+            "paths": [
+              [
+                [
+                  2,
+                  2
+                ],
+                [
+                  2,
+                  3
+                ],
+                [
+                  2,
+                  4
+                ],
+                [
+                  2,
+                  5
+                ]
+              ]
+            ]
+          },
+          "DAISY": {
+            "status": "exact",
+            "paths": [
+              [
+                [
+                  4,
+                  8
+                ],
+                [
+                  3,
+                  8
+                ],
+                [
+                  2,
+                  8
+                ],
+                [
+                  1,
+                  8
+                ],
+                [
+                  0,
+                  8
+                ]
+              ]
+            ]
+          },
+          "GARDEN": {
+            "status": "exact",
+            "paths": [
+              [
+                [
+                  6,
+                  4
+                ],
+                [
+                  6,
+                  5
+                ],
+                [
+                  6,
+                  6
+                ],
+                [
+                  6,
+                  7
+                ],
+                [
+                  6,
+                  8
+                ],
+                [
+                  6,
+                  9
+                ]
+              ]
+            ]
+          },
+          "RAIN": {
+            "status": "exact",
+            "paths": [
+              [
+                [
+                  1,
+                  0
+                ],
+                [
+                  2,
+                  0
+                ],
+                [
+                  3,
+                  0
+                ],
+                [
+                  4,
+                  0
+                ]
+              ]
+            ]
+          },
+          "ROSE": {
+            "status": "exact",
+            "paths": [
+              [
+                [
+                  5,
+                  7
+                ],
+                [
+                  4,
+                  7
+                ],
+                [
+                  3,
+                  7
+                ],
+                [
+                  2,
+                  7
+                ]
+              ]
+            ]
+          },
+          "TREE": {
+            "status": "exact",
+            "paths": [
+              [
+                [
+                  0,
+                  6
+                ],
+                [
+                  0,
+                  5
+                ],
+                [
+                  0,
+                  4
+                ],
+                [
+                  0,
+                  3
+                ]
+              ]
+            ]
+          },
+          "LAVENDER": {
+            "status": "exact",
+            "paths": [
+              [
+                [
+                  3,
+                  10
+                ],
+                [
+                  4,
+                  10
+                ],
+                [
+                  5,
+                  10
+                ],
+                [
+                  6,
+                  10
+                ],
+                [
+                  7,
+                  10
+                ],
+                [
+                  8,
+                  10
+                ],
+                [
+                  9,
+                  10
+                ],
+                [
+                  10,
+                  10
+                ]
+              ]
+            ]
+          }
+        }
+      },
+      "opencv_solution": {
+        "rows": [
+          "RXPEERTYYIG",
+          "RSTREAMSSPQ",
+          "AYBIRDFEIZI",
+          "ILNGEWYSALL",
+          "NFKTFMJODZA",
+          "MRUSAKCRGAV",
+          "LEREGARDENE",
+          "FTIRREWOLFN",
+          "BTVOZAIYQND",
+          "EUEFEHXMPBE",
+          "DBRXAJYUDHR"
+        ],
+        "rotation": 0,
+        "words": {
+          "FLOWER": {
+            "status": "exact",
+            "paths": [
+              [
+                [
+                  7,
+                  9
+                ],
+                [
+                  7,
+                  8
+                ],
+                [
+                  7,
+                  7
+                ],
+                [
+                  7,
+                  6
+                ],
+                [
+                  7,
+                  5
+                ],
+                [
+                  7,
+                  4
+                ]
+              ]
+            ]
+          },
+          "FOREST": {
+            "status": "exact",
+            "paths": [
+              [
+                [
+                  9,
+                  3
+                ],
+                [
+                  8,
+                  3
+                ],
+                [
+                  7,
+                  3
+                ],
+                [
+                  6,
+                  3
+                ],
+                [
+                  5,
+                  3
+                ],
+                [
+                  4,
+                  3
+                ]
+              ]
+            ]
+          },
+          "RIVER": {
+            "status": "exact",
+            "paths": [
+              [
+                [
+                  6,
+                  2
+                ],
+                [
+                  7,
+                  2
+                ],
+                [
+                  8,
+                  2
+                ],
+                [
+                  9,
+                  2
+                ],
+                [
+                  10,
+                  2
+                ]
+              ]
+            ]
+          },
+          "BUTTERFLY": {
+            "status": "exact",
+            "paths": [
+              [
+                [
+                  10,
+                  1
+                ],
+                [
+                  9,
+                  1
+                ],
+                [
+                  8,
+                  1
+                ],
+                [
+                  7,
+                  1
+                ],
+                [
+                  6,
+                  1
+                ],
+                [
+                  5,
+                  1
+                ],
+                [
+                  4,
+                  1
+                ],
+                [
+                  3,
+                  1
+                ],
+                [
+                  2,
+                  1
+                ]
+              ]
+            ]
+          },
+          "STREAM": {
+            "status": "exact",
+            "paths": [
+              [
+                [
+                  1,
+                  1
+                ],
+                [
+                  1,
+                  2
+                ],
+                [
+                  1,
+                  3
+                ],
+                [
+                  1,
+                  4
+                ],
+                [
+                  1,
+                  5
+                ],
+                [
+                  1,
+                  6
+                ]
+              ]
+            ]
+          },
+          "BIRD": {
+            "status": "exact",
+            "paths": [
+              [
+                [
+                  2,
+                  2
+                ],
+                [
+                  2,
+                  3
+                ],
+                [
+                  2,
+                  4
+                ],
+                [
+                  2,
+                  5
+                ]
+              ]
+            ]
+          },
+          "DAISY": {
+            "status": "exact",
+            "paths": [
+              [
+                [
+                  4,
+                  8
+                ],
+                [
+                  3,
+                  8
+                ],
+                [
+                  2,
+                  8
+                ],
+                [
+                  1,
+                  8
+                ],
+                [
+                  0,
+                  8
+                ]
+              ]
+            ]
+          },
+          "GARDEN": {
+            "status": "exact",
+            "paths": [
+              [
+                [
+                  6,
+                  4
+                ],
+                [
+                  6,
+                  5
+                ],
+                [
+                  6,
+                  6
+                ],
+                [
+                  6,
+                  7
+                ],
+                [
+                  6,
+                  8
+                ],
+                [
+                  6,
+                  9
+                ]
+              ]
+            ]
+          },
+          "RAIN": {
+            "status": "exact",
+            "paths": [
+              [
+                [
+                  1,
+                  0
+                ],
+                [
+                  2,
+                  0
+                ],
+                [
+                  3,
+                  0
+                ],
+                [
+                  4,
+                  0
+                ]
+              ]
+            ]
+          },
+          "ROSE": {
+            "status": "exact",
+            "paths": [
+              [
+                [
+                  5,
+                  7
+                ],
+                [
+                  4,
+                  7
+                ],
+                [
+                  3,
+                  7
+                ],
+                [
+                  2,
+                  7
+                ]
+              ]
+            ]
+          },
+          "TREE": {
+            "status": "exact",
+            "paths": [
+              [
+                [
+                  0,
+                  6
+                ],
+                [
+                  0,
+                  5
+                ],
+                [
+                  0,
+                  4
+                ],
+                [
+                  0,
+                  3
+                ]
+              ]
+            ]
+          },
+          "LAVENDER": {
+            "status": "exact",
+            "paths": [
+              [
+                [
+                  3,
+                  10
+                ],
+                [
+                  4,
+                  10
+                ],
+                [
+                  5,
+                  10
+                ],
+                [
+                  6,
+                  10
+                ],
+                [
+                  7,
+                  10
+                ],
+                [
+                  8,
+                  10
+                ],
+                [
+                  9,
+                  10
+                ],
+                [
+                  10,
+                  10
+                ]
+              ]
+            ]
+          }
+        }
+      }
+    }
+  ]
+}

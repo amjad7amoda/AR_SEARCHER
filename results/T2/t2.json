@@ -1,0 +1,239 @@
+[
+  {
+    "file": "data/test_detection/positive/Screenshot (299).png",
+    "label": "Screenshot (299)",
+    "group": "positive",
+    "detected": true,
+    "expected_shape": [
+      10,
+      10
+    ],
+    "measured_shape": [
+      10,
+      10
+    ],
+    "reason": null,
+    "geometry": {
+      "square_cell_warp": true,
+      "max_center_roundtrip_error_px": 7.667446334380656e-05,
+      "centers_consistent": true,
+      "neighbors_correct": true
+    }
+  },
+  {
+    "file": "data/test_detection/positive/photo_1_2026-12-24_22-59-46.jpg",
+    "label": "photo_1",
+    "group": "positive",
+    "detected": true,
+    "expected_shape": [
+      12,
+      12
+    ],
+    "measured_shape": [
+      12,
+      12
+    ],
+    "reason": null,
+    "geometry": {
+      "square_cell_warp": true,
+      "max_center_roundtrip_error_px": 8.63167442730628e-05,
+      "centers_consistent": true,
+      "neighbors_correct": true
+    }
+  },
+  {
+    "file": "data/test_detection/positive/photo_2_2026-12-24_22-59-46.jpg",
+    "label": "photo_2",
+    "group": "positive",
+    "detected": true,
+    "expected_shape": [
+      8,
+      8
+    ],
+    "measured_shape": [
+      8,
+      8
+    ],
+    "reason": null,
+    "geometry": {
+      "square_cell_warp": true,
+      "max_center_roundtrip_error_px": 4.31583721365314e-05,
+      "centers_consistent": true,
+      "neighbors_correct": true
+    }
+  },
+  {
+    "file": "data/test_detection/positive/photo_3_2026-12-24_22-59-46.jpg",
+    "label": "photo_3",
+    "group": "positive",
+    "detected": true,
+    "expected_shape": [
+      8,
+      8
+    ],
+    "measured_shape": [
+      8,
+      8
+    ],
+    "reason": null,
+    "geometry": {
+      "square_cell_warp": true,
+      "max_center_roundtrip_error_px": 4.31583721365314e-05,
+      "centers_consistent": true,
+      "neighbors_correct": true
+    }
+  },
+  {
+    "file": "data/test_detection/positive/photo_4_2026-12-24_22-59-46.jpg",
+    "label": "photo_4",
+    "group": "positive",
+    "detected": true,
+    "expected_shape": [
+      11,
+      11
+    ],
+    "measured_shape": [
+      11,
+      11
+    ],
+    "reason": null,
+    "geometry": {
+      "square_cell_warp": true,
+      "max_center_roundtrip_error_px": 6.823938019806519e-05,
+      "centers_consistent": true,
+      "neighbors_correct": true
+    }
+  },
+  {
+    "file": "data/test_detection/positive/photo_5_2026-12-24_22-59-46.jpg",
+    "label": "photo_5",
+    "group": "positive",
+    "detected": true,
+    "expected_shape": [
+      11,
+      11
+    ],
+    "measured_shape": [
+      11,
+      11
+    ],
+    "reason": null,
+    "geometry": {
+      "square_cell_warp": true,
+      "max_center_roundtrip_error_px": 6.823938019806519e-05,
+      "centers_consistent": true,
+      "neighbors_correct": true
+    }
+  },
+  {
+    "file": "data/test_detection/positive/photo_6_2026-12-24_22-59-46.jpg",
+    "label": "photo_6",
+    "group": "positive",
+    "detected": true,
+    "expected_shape": [
+      10,
+      10
+    ],
+    "measured_shape": [
+      10,
+      10
+    ],
+    "reason": null,
+    "geometry": {
+      "square_cell_warp": true,
+      "max_center_roundtrip_error_px": 0.0001406790834153071,
+      "centers_consistent": true,
+      "neighbors_correct": true
+    }
+  },
+  {
+    "file": "data/test_detection/positive/photo_7_2026-12-24_22-59-46.jpg",
+    "label": "photo_7",
+    "group": "positive",
+    "detected": true,
+    "expected_shape": [
+      11,
+      11
+    ],
+    "measured_shape": [
+      11,
+      11
+    ],
+    "reason": null,
+    "geometry": {
+      "square_cell_warp": true,
+      "max_center_roundtrip_error_px": 6.823938019806519e-05,
+      "centers_consistent": true,
+      "neighbors_correct": true
+    }
+  },
+  {
+    "file": "data/test_detection/positive/photo_8_2026-12-24_22-59-46.jpg",
+    "label": "photo_8",
+    "group": "positive",
+    "detected": true,
+    "expected_shape": [
+      11,
+      11
+    ],
+    "measured_shape": [
+      11,
+      11
+    ],
+    "reason": null,
+    "geometry": {
+      "square_cell_warp": true,
+      "max_center_roundtrip_error_px": 6.103515625e-05,
+      "centers_consistent": true,
+      "neighbors_correct": true
+    }
+  },
+  {
+    "file": "data/test_detection/positive/photo_9_2026-12-24_22-59-46.jpg",
+    "label": "photo_9",
+    "group": "positive",
+    "detected": true,
+    "expected_shape": [
+      11,
+      11
+    ],
+    "measured_shape": [
+      11,
+      11
+    ],
+    "reason": null,
+    "geometry": {
+      "square_cell_warp": true,
+      "max_center_roundtrip_error_px": 6.823938019806519e-05,
+      "centers_consistent": true,
+      "neighbors_correct": true
+    }
+  },
+  {
+    "file": "data/test_detection/negative/Screenshot (266).png",
+    "label": "Screenshot (266)",
+    "group": "negative",
+    "detected": false,
+    "expected_shape": null,
+    "measured_shape": null,
+    "reason": "no_quad"
+  },
+  {
+    "file": "data/test_detection/negative/Screenshot (285).png",
+    "label": "Screenshot (285)",
+    "group": "negative",
+    "detected": false,
+    "expected_shape": null,
+    "measured_shape": null,
+    "reason": "bad_layout"
+  },
+  {
+    "file": "data/test_detection/negative/Screenshot (288).png",
+    "label": "Screenshot (288)",
+    "group": "negative",
+    "detected": false,
+    "expected_shape": null,
+    "measured_shape": null,
+    "reason": "no_quad"
+  }
+]

@@ -1,0 +1,102 @@
+{
+  "preprocessing": {
+    "noisy": {
+      "psnr_db": 25.79
+    },
+    "filters": [
+      {
+        "filter": "Gaussian",
+        "median_filter_ms": 0.232,
+        "psnr_db": 26.37
+      },
+      {
+        "filter": "Median",
+        "median_filter_ms": 0.896,
+        "psnr_db": 25.45
+      },
+      {
+        "filter": "Bilateral",
+        "median_filter_ms": 6.068,
+        "psnr_db": 33.68
+      }
+    ],
+    "salt_and_pepper": {
+      "noise_fraction": 0.05,
+      "noisy": {
+        "psnr_db": 16.52
+      },
+      "filters": [
+        {
+          "filter": "Gaussian",
+          "median_filter_ms": 0.248,
+          "psnr_db": 23.75
+        },
+        {
+          "filter": "Median",
+          "median_filter_ms": 0.891,
+          "psnr_db": 25.51
+        },
+        {
+          "filter": "Bilateral",
+          "median_filter_ms": 6.295,
+          "psnr_db": 16.56
+        }
+      ]
+    },
+    "uneven_light": {
+      "without_threshold": true,
+      "otsu": true,
+      "adaptive": true
+    },
+    "horizontal_motion_blur_17px": true
+  },
+  "snapshots": [
+    {
+      "file": "data/snapshots/1.jpg",
+      "grid_detected": false
+    },
+    {
+      "file": "data/snapshots/2.jpg",
+      "grid_detected": true
+    },
+    {
+      "file": "data/snapshots/3.jpg",
+      "grid_detected": false
+    },
+    {
+      "file": "data/snapshots/4.jpg",
+      "grid_detected": true
+    },
+    {
+      "file": "data/snapshots/5.jpg",
+      "grid_detected": true
+    },
+    {
+      "file": "data/snapshots/6.jpg",
+      "grid_detected": true
+    },
+    {
+      "file": "data/snapshots/7.jpg",
+      "grid_detected": true
+    },
+    {
+      "file": "data/snapshots/8.jpg",
+      "grid_detected": true
+    },
+    {
+      "file": "data/snapshots/9.jpg",
+      "grid_detected": true
+    },
+    {
+      "file": "data/snapshots/10.jpg",
+      "grid_detected": true
+    }
+  ],
+  "video": {
+    "video": "data/videos/test_video.mp4",
+    "width_px": 720,
+    "height_px": 1280,
+    "frames": 107,
+    "median_fps": 89.0
+  }
+}
