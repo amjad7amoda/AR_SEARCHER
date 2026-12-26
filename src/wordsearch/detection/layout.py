@@ -6,7 +6,7 @@ from wordsearch.detection.perspective import warp_grid
 from wordsearch.preprocessing.thresholding import letter_binary_mask
 
 
-def count_cells_from_profile(profile, min_n=3, max_n=None):
+def count_cells_from_profile(profile, min_n=8, max_n=16):
     L = len(profile)
     if max_n is None:
         max_n = max(min_n, L // 6)
@@ -91,7 +91,7 @@ def rule_count(mask):
         return None
     centers = np.array([g.mean() for g in np.split(peaks, np.where(np.diff(peaks)>3)[0]+1)])
     n = len(centers)-1
-    if n >= 3:
+    if n >= 8:
         error = abs(centers - np.linspace(0, mask.shape[1]-1, n+1)).max() * n / mask.shape[1]
         if error < .15:
             return n, 1-error
