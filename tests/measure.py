@@ -13,7 +13,7 @@ from wordsearch.preprocessing.filters import FILTERS, motion_blur
 from wordsearch.preprocessing.thresholding import threshold_cell
 from wordsearch.utils.timing import measure_execution_time
 
-SAMPLE = "data/images/example_1.png"
+SAMPLE = "data/en_grids/example_1.png"
 TRUTH = np.array([list(r) for r in ROWS["example"].split()])
 
 

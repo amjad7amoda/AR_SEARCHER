@@ -24,11 +24,11 @@ class Settings(QWidget):
         title.addStretch()
         self.examples = []
         samples = (
-            [("الحيوانات", "data/arabic/1.png", "examples/arabic_animals.txt"),
-             ("المفردات", "data/arabic/2.png", "examples/arabic_vocabulary.txt")]
+            [("الحيوانات", "data/ar_grids/1.png", "data/words/arabic_animals.txt"),
+             ("المفردات", "data/ar_grids/2.png", "data/words/arabic_vocabulary.txt")]
             if arabic else
-            [("Example image", "data/images/example_1.png", "data/example_words.txt"),
-             ("Example video", "data/videos/test_video.mp4", "data/example_words.txt")]
+            [("Example image", "data/en_grids/example_1.png", "data/words/example_words.txt"),
+             ("Example video", "data/videos/test_video.mp4", "data/words/example_words.txt")]
         )
         for name, image, words in samples:
             if Path(image).is_file() and Path(words).is_file():

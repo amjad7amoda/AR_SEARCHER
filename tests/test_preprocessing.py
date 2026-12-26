@@ -7,7 +7,7 @@ from wordsearch.preprocessing.video_source import VideoSource
 
 class SourceTests(TestCase):
     def test_folder(self):
-        stream = VideoSource("data/negatives")
+        stream = VideoSource("data/test_detection/negative")
         try:
             ok, frame = stream.read()
             self.assertTrue(ok)

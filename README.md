@@ -52,9 +52,9 @@ python -m wordsearch.ui
 5. اترك **OpenCV** محدداً للاستخدام العادي، أو اختر **يدوي** لتجربة المعالجة اليدوية الأبطأ.
 6. اضغط **ابدأ** وتأكد من ظهور الرقعة كاملة ووضوح الحروف والنقاط.
 
-**للعربية** استخدم الحروف الـ28 المنفصلة دون تشكيل أو همزات أو تاء مربوطة. اكتب الكلمات باتجاهها المعتاد، حتى لو كانت مطبوعة بالعكس داخل الرقعة. يُفضّل اختيار 5 إلى 10 كلمات. يمكنك معاينة [ملف كلمات الحيوانات](examples/arabic_animals.txt).
+**للعربية** استخدم الحروف الـ28 المنفصلة دون تشكيل أو همزات أو تاء مربوطة. اكتب الكلمات باتجاهها المعتاد، حتى لو كانت مطبوعة بالعكس داخل الرقعة. يُفضّل اختيار 5 إلى 10 كلمات. يمكنك معاينة [ملف كلمات الحيوانات](data/words/arabic_animals.txt).
 
-**للإنكليزية** استخدم الحروف من A إلى Z دون مسافات أو أرقام. يمكنك معاينة [ملف الكلمات الإنكليزي](data/example_words.txt).
+**للإنكليزية** استخدم الحروف من A إلى Z دون مسافات أو أرقام. يمكنك معاينة [ملف الكلمات الإنكليزي](data/words/example_words.txt).
 
 ## حلّ مجلّد صور
 
@@ -83,10 +83,10 @@ python -m wordsearch.ui
 
 | المصدر | الأمر |
 |---|---|
-| صورة واحدة | `ar-wordsearch --source "data/images/example_1.png" --words "data/example_words.txt" --no-display` |
-| فيديو | `ar-wordsearch --source "data/videos/test_video_2.mp4" --words "data/example_words.txt" --no-display` |
-| مجلّد صور | `ar-wordsearch --source "data/images" --words "data/example_words.txt" --no-display` |
-| كاميرا | `ar-wordsearch --source 0 --words "data/example_words.txt" --no-display --max-frames 120` |
+| صورة واحدة | `ar-wordsearch --source "data/en_grids/example_1.png" --words "data/words/example_words.txt" --no-display` |
+| فيديو | `ar-wordsearch --source "data/videos/test_video_2.mp4" --words "data/words/example_words.txt" --no-display` |
+| مجلّد صور | `ar-wordsearch --source "data/en_grids" --words "data/words/example_words.txt" --no-display` |
+| كاميرا | `ar-wordsearch --source 0 --words "data/words/example_words.txt" --no-display --max-frames 120` |
 
 يقرأ المجلّد الصور الموجودة فيه مباشرة حسب ترتيب أسمائها، ويطبع حالة آخر صورة عند انتهاء الأمر. للكاميرا، غيّر `0` لاختيار جهاز آخر، أو غيّر `--max-frames` لتحديد عدد الإطارات.
 

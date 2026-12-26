@@ -13,8 +13,8 @@ from wordsearch.evaluation.metrics import summarize_frames
 
 EASY = "CAT BOOK HAPPY DOG SUN TREE LIGHT PEN".split()
 NATURE = "FLOWER FOREST RIVER BUTTERFLY STREAM BIRD DAISY GARDEN RAIN ROSE TREE LAVENDER".split()
-READING = load_words("data/words.txt")
-EXAMPLE = load_words("data/example_words.txt")
+READING = load_words("data/words/words.txt")
+EXAMPLE = load_words("data/words/example_words.txt")
 # Printed rows, transcribed from the four English puzzle designs.
 ROWS = {
     "easy": "CATBOOKT HAPPYDOG SUNTREEN FAMILYOW TABLEMOO COMBRAIN LIGHTHOM PENHOUSE",
@@ -23,7 +23,7 @@ ROWS = {
     "example": "ELSBKQGBCN NGCHCERNBS DHDUUSRBSS MBHEBRMNEJ CAMERAROEN PERDTESIJL IRVRTFDSSS XUILGLDIRW EXICSBTVGP LFVRRENROC",
 }
 LISTS = {"easy": EASY, "nature": NATURE, "reading": READING, "example": EXAMPLE,
-         "unsupported": EXAMPLE, "negative": EXAMPLE}
+         "unsupported": EXAMPLE, "positive": EXAMPLE, "negative": EXAMPLE}
 
 
 def reference():
@@ -47,12 +47,15 @@ def reference():
 
 def cases():
     designs = "unsupported easy easy reading reading example nature nature nature".split()
+    positive = Path("data/test_detection/positive")
     for i, design in enumerate(designs, 1):
-        yield next(Path("data/t2_test").glob(f"photo_{i}_*.jpg")), design
-    yield Path("data/snapshots/nnnn.jpg"), "reading"
+        yield next(positive.glob(f"photo_{i}_*.jpg")), design
+    for path in sorted(positive.glob("Screenshot*.png")):
+        yield path, "positive"
+    yield Path("data/en_grids/nnnn.jpg"), "reading"
     for path in sorted(Path("data/snapshots").glob("iriun_raw*.png")):
         yield path, "reading"
-    for path in sorted(Path("data/negatives").glob("Screenshot*.png")):
+    for path in sorted(Path("data/test_detection/negative").glob("Screenshot*.png")):
         yield path, "negative"
 
 

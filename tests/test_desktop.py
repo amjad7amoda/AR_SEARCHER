@@ -21,7 +21,7 @@ from wordsearch.ui.cameras import linux_cameras
 from wordsearch.ui.window import Window
 
 
-@unittest.skipUnless(Path("data/images/example_1.png").exists(), "Example data required")
+@unittest.skipUnless(Path("data/en_grids/example_1.png").exists(), "Example data required")
 class DesktopTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
@@ -35,8 +35,8 @@ class DesktopTests(unittest.TestCase):
         self.w = Window()
         self.w.show()
         self.s = self.w.settings
-        self.s.image.path.setText("data/images/example_1.png")
-        self.s.file.path.setText("data/example_words.txt")
+        self.s.image.path.setText("data/en_grids/example_1.png")
+        self.s.file.path.setText("data/words/example_words.txt")
 
     def wait(self, condition):
         until = time.monotonic() + 60
@@ -52,7 +52,7 @@ class DesktopTests(unittest.TestCase):
 
     def test_validation(self):
         for mode, field, invalid in [(0, self.s.image, "data/videos/test_video.mp4"),
-                                     (1, self.s.video, "data/images/example_1.png")]:
+                                     (1, self.s.video, "data/en_grids/example_1.png")]:
             self.s.mode.button(mode).click()
             for name in ("", "missing.mp4", invalid):
                 field.path.setText(name)
@@ -64,7 +64,7 @@ class DesktopTests(unittest.TestCase):
             for i, index in enumerate((0, 7)):
                 self.s.device.setCurrentIndex(i)
                 self.assertEqual(self.s.session().source, index)
-            self.s.file.path.setText("data/images/example_1.png")
+            self.s.file.path.setText("data/en_grids/example_1.png")
             with self.assertRaises(ValueError):
                 self.s.session()
             self.s.method.button(1).click()
@@ -79,7 +79,7 @@ class DesktopTests(unittest.TestCase):
     def test_folder_filters_extensions_and_keeps_each_images_details(self):
         with TemporaryDirectory() as folder:
             root = Path(folder)
-            original = Path("data/images/example_1.png")
+            original = Path("data/en_grids/example_1.png")
             for name in ("a.png", "b.PNG", "excluded.jpg"):
                 copyfile(original, root / name)
             (root / "unreadable.png").write_text("invalid")
@@ -143,7 +143,7 @@ class DesktopTests(unittest.TestCase):
     def test_manual_and_snapshot(self):
         self.s.backend.button(1).click()
         self.s.method.button(1).click()
-        self.s.editor.setPlainText(Path("data/example_words.txt").read_text())
+        self.s.editor.setPlainText(Path("data/words/example_words.txt").read_text())
         with patch.object(core, "opening", wraps=core.opening) as opening:
             self.s.start.click()
             self.wait(lambda: self.w.worker is None)
@@ -181,7 +181,7 @@ class DesktopTests(unittest.TestCase):
 
     def test_camera_orientation_and_release(self):
         self.s.mode.button(2).click()
-        image = cv2.imread("data/images/example_1.png")
+        image = cv2.imread("data/en_grids/example_1.png")
         for index in (0, 7):
             with patch("cv2.VideoCapture") as capture:
                 capture.return_value.read.return_value = (True, cv2.flip(image, 1) if not index else image)

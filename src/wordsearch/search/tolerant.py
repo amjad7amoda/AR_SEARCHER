@@ -11,6 +11,7 @@ def find_word_tolerant(matrix, word, confidence, margins, candidates):
         seen = set()
         for r, c in np.ndindex(matrix.shape):
             for direction, (dr, dc) in DIRECTIONS.items():
+
                 end_r, end_c = r + (len(word) - 1) * dr, c + (len(word) - 1) * dc
                 if not (0 <= end_r < rows and 0 <= end_c < cols):
                     continue
@@ -18,11 +19,16 @@ def find_word_tolerant(matrix, word, confidence, margins, candidates):
                 if path in seen:
                     continue
                 changes = []
+
                 for pos, char in zip(path, word):
+
                     if matrix[pos] == char:
                         continue
+
+                    # If the current cell is a wildcard or we've exceeded the budget, break.    
                     if matrix[pos] == "?" or len(changes) >= budget or confidence[pos] > 0.81:
                         break
+
                     options = candidates.get(pos, [])
                     alternative = next((item for item in options[1:3] if item["letter"] == char), None)
                     if alternative is None or alternative["score"] < 0.76 or options[0]["score"] - alternative["score"] > 0.056:

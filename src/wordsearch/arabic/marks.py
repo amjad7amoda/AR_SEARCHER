@@ -59,14 +59,18 @@ def count_mark(mark, components):
 def split_arabic_letter(cell):
     border = max(1, round(min(cell.shape) / 16))
     ink = soft_ink(cell[border:-border, border:-border])
+    
     for plane in (ink, ink.T):
         plane[(plane > 20).mean(axis=1) > .85] = 0
     body, dots = np.zeros_like(ink), np.zeros_like(ink)
     if ink.max() < 12:
         return body, dots, 0
+    
     # Sharpen only for segmentation. Keep the original grayscale for NCC.
     sharp = cv2.addWeighted(ink, 1.8, cv2.GaussianBlur(ink, (0,0), 2), -.8, 0)
     _, mask = cv2.threshold(sharp, 0, 255, cv2.THRESH_BINARY + cv2.THRESH_OTSU)
+
+
     if backend.current_backend() == "manual":
         labels, stats = backend.component_stats(mask)
         count = len(stats)

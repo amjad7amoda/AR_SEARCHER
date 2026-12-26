@@ -27,7 +27,7 @@ def main(argv=None):
     source = int(args.source) if args.source.isdecimal() else args.source
     path = Path(args.words)
     if args.words == "words.txt" and not path.exists():
-        path = Path("data/words.txt")
+        path = Path("data/words/words.txt")
     try:
         with use_backend(args.backend):
             tracker, logs = run_ar_wordsearch(

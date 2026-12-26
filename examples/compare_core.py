@@ -29,7 +29,7 @@ def compare(function, repetitions=3):
 
 def main():
     cv2.setNumThreads(3)
-    frame = cv2.imread("data/images/example_1.png")
+    frame = cv2.imread("data/en_grids/example_1.png")
     gray = cv2.cvtColor(frame, cv2.COLOR_BGR2GRAY)
     grid, _ = detect_grid(frame)
     patch = grid["warped"]

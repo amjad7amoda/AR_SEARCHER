@@ -16,7 +16,7 @@ from wordsearch.tracking.tracker import GridTracker
 from wordsearch.tracking.tracker import track_board
 
 
-def run_ar_wordsearch(source=0, words_path=Path("data/words.txt"), *, mirror=False, correct=False,
+def run_ar_wordsearch(source=0, words_path=Path("data/words/words.txt"), *, mirror=False, correct=False,
                       debug=False, display=True, max_frames=None, analyze=False, free=False):
 
     words = load_words(words_path)

@@ -8,7 +8,6 @@ from .reader import ARABIC_LETTERS, score_board, classify_board
 
 
 def load_arabic_words(source):
-    """Read UTF-8 lines or an iterable, preserving spelling and input order."""
     lines = (Path(source).read_text(encoding="utf-8-sig").splitlines()
              if isinstance(source, (str, Path)) else source)
     words = list(dict.fromkeys(line.strip() for line in lines if line.strip()))
@@ -22,7 +21,6 @@ def load_arabic_words(source):
 
 
 def solve_arabic_frame(frame, words):
-    """Solve a BGR image with an Arabic word file or iterable, like solve_frame."""
     words = load_arabic_words(words)
     grid, info = detect_arabic_grid(frame)
     solution = solve_arabic_grid(grid, words) if grid is not None else None

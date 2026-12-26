@@ -6,8 +6,8 @@ from wordsearch import GridTracker, load_words
 
 class TrackingTests(TestCase):
     def test_still_loss_and_reset(self):
-        tracker = GridTracker(load_words("data/example_words.txt"))
-        frame = cv2.imread("data/images/example_1.png")
+        tracker = GridTracker(load_words("data/words/example_words.txt"))
+        frame = cv2.imread("data/en_grids/example_1.png")
         states = [tracker.step(frame)["state"] for _ in range(16)]
         self.assertEqual(set(states), {"LOCK", "READ", "TRACK"})
         self.assertEqual(tracker.detections, 1)
@@ -20,9 +20,9 @@ class TrackingTests(TestCase):
     def test_change_of_sheet(self):
         from wordsearch.evaluation.metrics import test_frame
 
-        tracker = GridTracker(load_words("data/example_words.txt"))
+        tracker = GridTracker(load_words("data/words/example_words.txt"))
         for path, size in [("example_1.png", 10), ("example_2.jpg", 12)]:
-            frame = test_frame("data/images/" + path)
+            frame = test_frame("data/en_grids/" + path)
             states = [tracker.step(frame)["state"] for _ in range(16)]
             self.assertEqual(states[-1], "TRACK")
             self.assertEqual(tracker.matrix.shape, (size, size))
@@ -31,8 +31,8 @@ class TrackingTests(TestCase):
     def test_corner_numbers_follow_rotation_and_short_loss(self):
         from wordsearch import WordOverlay
 
-        image = cv2.imread("data/images/example_1.png")
-        tracker = GridTracker(load_words("data/example_words.txt"))
+        image = cv2.imread("data/en_grids/example_1.png")
+        tracker = GridTracker(load_words("data/words/example_words.txt"))
         tracker.step(image)
         center = tracker.quad.mean(axis=0)
         scale = 240 / np.linalg.norm(tracker.quad - center, axis=1).max()

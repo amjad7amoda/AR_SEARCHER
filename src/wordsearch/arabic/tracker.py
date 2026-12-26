@@ -12,6 +12,7 @@ from .solver import solve_arabic_grid
 
 
 class ArabicGridTracker(GridTracker):
+    
     def reset(self):
         super().reset()
         self.dot_votes = deque(maxlen=self.votes.maxlen)

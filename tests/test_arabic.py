@@ -54,10 +54,10 @@ class ArabicTests(unittest.TestCase):
         self.assertIsNone(result["solution"])
         self.assertIsNotNone(result["detection"]["reason"])
 
-    @unittest.skipUnless(Path("data/images/arabic_grid.png").is_file(), "Sample required")
+    @unittest.skipUnless(Path("data/ar_grids/arabic_grid.png").is_file(), "Sample required")
     def test_orientation_and_paths(self):
         words = "حاسوب بكسل مرشح نقاط شبكات حروف تصوير خطوط غزال".split()
-        result = solve_arabic_frame(cv2.imread("data/images/arabic_grid.png"), words)
+        result = solve_arabic_frame(cv2.imread("data/ar_grids/arabic_grid.png"), words)
         grid = result["grid"]
         for turn in range(4):
             rotated = dict(grid, ocr_warped=np.rot90(grid["ocr_warped"], turn))
@@ -73,21 +73,21 @@ class ArabicTests(unittest.TestCase):
                     self.assertEqual("".join(matrix[p] for p in hit["original_cells"]), word)
             self.assertEqual(len(directions), 8)
 
-    @unittest.skipUnless(Path("data/t2_test/image.png").is_file(), "Faint grid required")
+    @unittest.skipUnless(Path("data/ar_grids/image.png").is_file(), "Faint grid required")
     def test_faint_lines(self):
-        result = solve_arabic_frame(cv2.imread("data/t2_test/image.png"), ["حفيد", "جد"])
+        result = solve_arabic_frame(cv2.imread("data/ar_grids/image.png"), ["حفيد", "جد"])
         self.assertEqual(result["solution"]["matrix"].shape, (10, 10))
         self.assertEqual(result["solution"]["score"][1], 2)
 
-    @unittest.skipUnless(Path("data/arabic/2.png").is_file(), "Vocabulary image required")
+    @unittest.skipUnless(Path("data/ar_grids/2.png").is_file(), "Vocabulary image required")
     def test_absent_words_do_not_flip_board(self):
-        result = solve_arabic_frame(cv2.imread("data/arabic/2.png"), ["عمه", "تيته"])
+        result = solve_arabic_frame(cv2.imread("data/ar_grids/2.png"), ["عمه", "تيته"])
         self.assertEqual(result["solution"]["rotation"], 0)
         self.assertEqual(result["solution"]["score"][0], 0)
 
 
-@unittest.skipUnless(QApplication and Path("data/arabic/1.png").is_file()
-                     and Path("data/arabic/2.png").is_file(), "Desktop extra and images required")
+@unittest.skipUnless(QApplication and Path("data/ar_grids/1.png").is_file()
+                     and Path("data/ar_grids/2.png").is_file(), "Desktop extra and images required")
 class ArabicDesktopTests(unittest.TestCase):
     def setUp(self):
         os.environ["QT_QPA_PLATFORM"] = "offscreen"
@@ -135,12 +135,12 @@ class ArabicDesktopTests(unittest.TestCase):
             with patch.object(QFileDialog, "exec", return_value=1), \
                     patch.object(QFileDialog, "selectedFiles", return_value=[path]):
                 w.save.click()
-            self.assertEqual(cv2.imread(path).shape, cv2.imread("data/arabic/1.png").shape)
+            self.assertEqual(cv2.imread(path).shape, cv2.imread("data/ar_grids/1.png").shape)
         w.switch_view.click()
         self.assertFalse(w.arabic)
         w.settings.editor.setPlainText("HELLO")
         w.language.click()
-        self.assertEqual(w.settings.image.path.text(), "data/arabic/1.png")
+        self.assertEqual(w.settings.image.path.text(), "data/ar_grids/1.png")
         w.settings.method.button(1).click()
         w.settings.editor.setPlainText("أخت")
         w.settings.start.click()
@@ -158,7 +158,7 @@ class ArabicDesktopTests(unittest.TestCase):
         w, s = self.w, self.w.settings
         with TemporaryDirectory() as tmp:
             path = str(Path(tmp) / "board.avi")
-            frame = cv2.imread("data/arabic/1.png")
+            frame = cv2.imread("data/ar_grids/1.png")
             writer = cv2.VideoWriter(path, cv2.VideoWriter_fourcc(*"MJPG"), 15, frame.shape[1::-1])
             try:
                 self.assertTrue(writer.isOpened())
@@ -168,7 +168,7 @@ class ArabicDesktopTests(unittest.TestCase):
                 writer.release()
             s.mode.button(1).click()
             s.video.path.setText(path)
-            s.file.path.setText("examples/arabic_animals.txt")
+            s.file.path.setText("data/words/arabic_animals.txt")
             s.backend.button(1).click()
             s.start.click()
             self.wait(lambda: w.view is not None)
@@ -184,8 +184,8 @@ class ArabicDesktopTests(unittest.TestCase):
         with patch("wordsearch.ui.settings.list_cameras", return_value=[(5, "USB")]):
             s.mode.button(2).click()
         s.method.button(1).click()
-        s.editor.setPlainText(Path("examples/arabic_animals.txt").read_text(encoding="utf-8"))
-        frame = cv2.imread("data/arabic/1.png")
+        s.editor.setPlainText(Path("data/words/arabic_animals.txt").read_text(encoding="utf-8"))
+        frame = cv2.imread("data/ar_grids/1.png")
         with patch("cv2.VideoCapture") as capture:
             capture.return_value.read.return_value = (True, cv2.flip(frame, 1))
             s.start.click()

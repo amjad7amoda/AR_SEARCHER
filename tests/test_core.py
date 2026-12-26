@@ -99,7 +99,7 @@ class PipelineTests(TestCase):
             stack.enter_context(use_backend("manual"))
             for name in forbidden:
                 stack.enter_context(patch.object(cv2, name, side_effect=AssertionError(name)))
-            tracker, logs = run_ar_wordsearch("data/images/example_1.png", "data/example_words.txt",
+            tracker, logs = run_ar_wordsearch("data/en_grids/example_1.png", "data/words/example_words.txt",
                                               display=False, max_frames=9)
             self.assertEqual(logs[-1]["state"], "TRACK")
             self.assertEqual(sum(r["found"] for r in tracker.results.values()), 8)
