@@ -4,27 +4,38 @@ from PySide6.QtCore import QSize, Qt, QTimer
 from PySide6.QtGui import QColor, QIcon, QPainter, QPixmap
 from PySide6.QtWidgets import (
     QFileDialog, QHBoxLayout, QListWidget, QListWidgetItem, QMessageBox,
-    QScrollArea, QSplitter, QStackedWidget, QStyle, QTabBar, QVBoxLayout, QWidget,
+    QProgressBar, QScrollArea, QSplitter, QStackedWidget, QStyle, QTabBar, QVBoxLayout, QWidget,
 )
 
 from wordsearch.config import AR_COLORS
 from .analysis import Analysis
 from .session import Worker
 from .settings import Settings
-from .style import glass_style, paint_background
-from .widgets import Canvas, Logo, button, card, label
+from .style import theme
+from .widgets import Canvas, Logo, logo_icon, button, card, label
+
+
+class SettingsStack(QStackedWidget):
+    """Let the visible form alone dictate the scroll area's minimum height."""
+
+    def hasHeightForWidth(self):
+        return False
+
+    def minimumSizeHint(self):
+        return self.currentWidget().minimumSizeHint().expandedTo(self.currentWidget().minimumSize())
 
 
 class Window(QStackedWidget):
     def __init__(self):
         super().__init__()
         self.setObjectName("root")
-        self.dark = True
-        self.setStyleSheet(glass_style(self.dark))
+        self.dark = False
         self.setWindowTitle("AR Searcher")
-        self.resize(1100, 730)
+        self.setWindowIcon(logo_icon())
+        self.resize(1120, 750)
         self.setMinimumSize(720, 480)
         self.worker = None
+        self.view = None
         self.pending = None
         self.timer = QTimer(self, interval=33)
         self.timer.timeout.connect(self.render)
@@ -32,30 +43,32 @@ class Window(QStackedWidget):
         scroll = QScrollArea()
         scroll.setWidgetResizable(True)
         setup = QWidget()
-        setup.setMinimumSize(640, 600)
+        setup.setMinimumWidth(640)
         setup.setObjectName("setup")
         scroll.setWidget(setup)
         setup.setAutoFillBackground(False)
         scroll.viewport().setAutoFillBackground(False)
         self.addWidget(scroll)
         layout = QVBoxLayout(setup)
-        layout.setContentsMargins(36, 26, 36, 28)
-        layout.setSpacing(28)
+        layout.setContentsMargins(32, 16, 32, 16)
+        layout.setSpacing(16)
         header = QHBoxLayout()
+        header.setSpacing(10)
         header.addWidget(Logo())
         header.addWidget(label(" AR Searcher", "brand"))
         header.addStretch()
         self.arabic = False
         self.language = button("العربية", self.switch_language)
         header.addWidget(self.language)
-        self.appearance = button("☼   Light mode", self.toggle_theme)
+        self.appearance = button("☾   Dark mode", self.toggle_theme)
         header.addWidget(self.appearance)
         layout.addLayout(header)
-        self.forms = QStackedWidget()
+        self.forms = SettingsStack()
         self.forms.addWidget(Settings(self.start))
         self.forms.addWidget(Settings(self.start, arabic=True))
         layout.addWidget(self.forms)
         self.build_viewer()
+        self.update_theme()
 
     @property
     def settings(self):
@@ -84,11 +97,9 @@ class Window(QStackedWidget):
     def update_theme(self):
         self.appearance.setText(self.text_for("☼   Light mode", "☼   فاتح") if self.dark
                                 else self.text_for("☾   Dark mode", "☾   داكن"))
-        self.setStyleSheet(glass_style(self.dark))
+        self.view_theme.setText(self.appearance.text())
+        self.setStyleSheet(theme(self.dark))
         self.update()
-
-    def paintEvent(self, event):
-        paint_background(self)
 
     def build_viewer(self):
         page = QWidget()
@@ -98,12 +109,16 @@ class Window(QStackedWidget):
         layout.setSpacing(16)
         top = QHBoxLayout()
         layout.addLayout(top)
+        top.setSpacing(10)
         top.addWidget(Logo())
         top.addWidget(label(" AR Searcher", "brand"))
         top.addStretch()
         self.source = label("", "tag")
+        self.source.setMinimumWidth(0)
         top.addWidget(self.source)
         top.addSpacing(12)
+        self.view_theme = button("", self.toggle_theme)
+        top.addWidget(self.view_theme)
         self.switch_view = button("العربية", self.switch_language)
         top.addWidget(self.switch_view)
         self.back = button("←  Settings", lambda: self.finish("back"))
@@ -160,6 +175,10 @@ class Window(QStackedWidget):
         self.all_paths = button("All paths", lambda: self.words.setCurrentRow(-1))
         word_tools.addWidget(self.all_paths)
         results.addLayout(word_tools)
+        self.progress = QProgressBar()
+        self.progress.setFixedHeight(6)
+        self.progress.setTextVisible(False)
+        results.addWidget(self.progress)
         self.words = QListWidget()
         results.addWidget(self.words, 1)
         self.paths = label("Select a word to inspect its path.")
@@ -196,7 +215,6 @@ class Window(QStackedWidget):
         self.save.setObjectName("primary")
         self.path_index = 0
         self.next = button("Next path (N)", self.next_path)
-        self.next.setShortcut("N")
         for control in (self.next, self.pause, self.reset, self.stop, self.save):
             controls.addWidget(control)
 
@@ -228,7 +246,7 @@ class Window(QStackedWidget):
 
     def next_path(self):
         self.path_index += 1
-        self.update_image()
+        self.inspect_word(self.words.currentRow())
 
     def update_image(self):
         if self.view is not None:
@@ -244,18 +262,28 @@ class Window(QStackedWidget):
         word = self.session.words[index]
         result = self.view.diagnostics.results.get(word, {})
         paths = []
-        for hit in result.get("matches", []):
+        matches = result.get("matches", [])
+        prefix = ""
+        if self.session.free and matches:
+            current = self.path_index % len(matches)
+            prefix = self.text_for("Path", "المسار") + f" {current + 1}/{len(matches)}"
+            matches = [matches[current]]
+        for hit in matches:
             cells = " → ".join(f"R{r+1} C{c+1}" for r, c in hit["cells"])
-            paths.append(f"{hit.get('direction', 'free')}   {cells}")
+            paths.append(f"{prefix or hit.get('direction', '')}   {cells}")
         text = "\n".join(paths) or result.get("status", "Pending").replace("_", " ").title()
+        if not paths and self.arabic:
+            text = {"not_found": "غير موجودة", "ambiguous": "عدّة احتمالات"}.get(result.get("status"), "انتظار")
         self.paths.setText(text if len(text) <= 85 else text[:80] + "…")
         self.paths.setToolTip(text)
 
     def start(self):
-        self.settings.error.clear()
+        self.settings.delay.stop()
+        self.settings.refresh()
         try:
             self.session = self.settings.session()
         except (ValueError, OSError) as exc:
+            self.settings.summary.clear()
             self.settings.error.setText(str(exc))
             return
         self.mirror.setChecked(False)
@@ -284,6 +312,9 @@ class Window(QStackedWidget):
         self.stop.setText(self.text_for("Stop", "إيقاف"))
         self.canvas.empty_text = self.text_for("Reading source…", "جارٍ فتح المصدر…")
         self.resize_analysis("restore")
+        self.canvas.reset_zoom()
+        self.canvas.setToolTip(self.text_for("Scroll to zoom · Drag to pan · Double-click to fit",
+                                             "عجلة الفأرة للتكبير، اسحب للتحريك وانقر مرتين لإعادة الحجم"))
         self.canvas.image = None
         self.canvas.update()
         self.state.setText(self.text_for("INITIALIZING", "جارٍ التحضير"))
@@ -306,6 +337,8 @@ class Window(QStackedWidget):
             control.setShortcut(key)
         self.pause.setVisible(mode in (1, 2))
         self.path_index = 0
+        self.next.setText(self.text_for("Next path (N)", "المسار التالي (N)"))
+        self.next.setShortcut("N")
         self.next.setVisible(self.session.free)
         self.pause.setText(self.text_for("Pause", "إيقاف مؤقت"))
         self.pause.setEnabled(True)
@@ -324,9 +357,11 @@ class Window(QStackedWidget):
         found = statuses.count("exact")
         uncertain = statuses.count("uncertain") + statuses.count("ambiguous")
         missing = statuses.count("not_found")
+        self.progress.setRange(0, len(statuses))
+        self.progress.setValue(found)
         self.total.setWordWrap(True)
-        self.total.setText(self.text_for(f"{found} found · {missing} missing · {uncertain} uncertain",
-                                          f"{found} مطابقة · {missing} غائبة · {uncertain} غير مؤكدة"))
+        self.total.setText(self.text_for(f"{found}/{len(statuses)} found · {missing} missing · {uncertain} uncertain",
+                                          f"{found}/{len(statuses)} مطابقة · {missing} غائبة · {uncertain} غير مؤكدة"))
         for i, (word, status) in enumerate(zip(self.session.words, statuses)):
             tag = {None: "Pending", "exact": "Found", "not_found": "Missing"}.get(status, "Uncertain")
             if self.arabic:
@@ -366,6 +401,7 @@ class Window(QStackedWidget):
         self.path_index = 0
         self.words.setCurrentRow(-1)
         self.view = None
+        self.canvas.reset_zoom()
         view = self.folder_views[index]
         if view is not None:
             self.show_view(view)
@@ -383,6 +419,8 @@ class Window(QStackedWidget):
         self.message.setText(self.canvas.empty_text)
 
     def render(self):
+        if self.worker is None:
+            return
         if self.worker.paused.is_set() and not self.worker.isFinished():
             return
         view = self.worker.latest
@@ -449,6 +487,7 @@ class Window(QStackedWidget):
         self.stop.setEnabled(False)
         self.reset.setEnabled(True)
         if error and not self.pending:
+            self.settings.summary.clear()
             self.settings.error.setText(error)
             self.pending = "back"
         self.transition()
@@ -489,4 +528,5 @@ class Window(QStackedWidget):
         dialog.selectFile(name)
         if dialog.exec():
             if not image.save(dialog.selectedFiles()[0], "PNG"):
-                QMessageBox.warning(self, "Save failed", "Choose a writable location.")
+                QMessageBox.warning(self, self.text_for("Save failed", "تعذّر الحفظ"),
+                                    self.text_for("Choose a writable location.", "اختر مجلّداً قابلاً للكتابة."))

@@ -82,7 +82,7 @@ class WordOverlay:
                         cv2.arrowedLine(image, tail, tip, value, thick, cv2.LINE_AA, tipLength=0.5)
         return np.dstack((colors, alpha))
 
-    def draw(self, frame, tracker, elapsed_ms, debug=False, *, mirror=False):
+    def draw(self, frame, tracker, elapsed_ms=None, debug=False, *, mirror=False):
         visible = tracker.quad is not None and tracker.state != TrackingState.LOST
         if visible and self.board_id == tracker.board_id and self.quad is not None:
             motion = np.mean(np.linalg.norm(self.quad - tracker.quad, axis=1))

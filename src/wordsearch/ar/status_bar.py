@@ -19,7 +19,9 @@ def _arabic_chip(text, height):
 
 
 def status_bar(out, tracker, elapsed_ms, debug, path_index=0):
-    title = f"{tracker.state.value}  |  {1000 / max(elapsed_ms, 0.01):.1f} FPS"
+    title = tracker.state.value
+    if elapsed_ms is not None:
+        title += f"  |  {1000 / max(elapsed_ms, 0.01):.1f} FPS"
     lines = [(title, (255, 255, 255))]
     if debug:
         lines.append(("  ".join(f"{key} {ms:.1f}ms" for key, ms in tracker.timings.items()), (205, 215, 225)))

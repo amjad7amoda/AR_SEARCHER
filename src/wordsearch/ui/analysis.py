@@ -226,6 +226,7 @@ class Stages(QWidget):
         self.data = None
         self.token = object()
         self.canvas.image = None
+        self.canvas.reset_zoom()
         self.canvas.update()
         self.caption.clear()
 

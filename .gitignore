@@ -1,12 +1,13 @@
+# Each checkout creates its own environment.
 venv/
+.venv/
+.venv-build/
 __pycache__/
+*.py[cod]
 .ipynb_checkpoints/
 Main_Project_*
 .codex/
-
 *.egg-info/
 build/
 dist/
 .pytest_cache/
-
-.venv/

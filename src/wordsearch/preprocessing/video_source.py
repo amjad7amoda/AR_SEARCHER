@@ -1,5 +1,6 @@
 from pathlib import Path
 import cv2
+import numpy as np
 
 
 class VideoSource:
@@ -73,7 +74,12 @@ class VideoSource:
 
         image_path = self.image_paths[self.image_index]
         self.image_index += 1
-        frame = cv2.imread(str(image_path))
+        # Let Python open Unicode paths, including Arabic filenames on Windows.
+        try:
+            data = np.fromfile(image_path, dtype=np.uint8)
+        except OSError:
+            return False, None
+        frame = cv2.imdecode(data, cv2.IMREAD_COLOR) if data.size else None
 
         if frame is None:
             return False, None

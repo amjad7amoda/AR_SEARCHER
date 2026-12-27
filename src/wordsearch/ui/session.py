@@ -17,19 +17,24 @@ IMAGES = sorted(VideoSource.IMAGE_EXTENSIONS)
 VIDEOS = ".mp4 .avi .mov .mkv .webm .m4v .mpg .mpeg".split()
 
 
-def media_path(name, extensions):
+def media_path(name, extensions, arabic=False):
     path = Path(name)
     if not path.is_file() or path.suffix.lower() not in extensions:
+        if arabic:
+            raise ValueError(f"اختر ملفاً موجوداً بإحدى الصيغ التالية ({', '.join(extensions)}).")
         raise ValueError(f"Choose an existing file ({', '.join(extensions)}).")
     return path
 
 
 def read_words(path=None, text="", arabic=False):
     if path is not None:
-        file = media_path(path, [".txt"])
+        file = media_path(path, [".txt"], arabic)
         if file.stat().st_size > 1024 * 1024:
-            raise ValueError("Choose a word list under 1 MB.")
-        text = file.read_text(encoding="utf-8-sig")
+            raise ValueError("اختر ملف كلمات لا يتجاوز ١ ميغابايت." if arabic else "Choose a word list up to 1 MB.")
+        try:
+            text = file.read_text(encoding="utf-8-sig")
+        except UnicodeDecodeError as exc:
+            raise ValueError("احفظ ملف الكلمات بترميز UTF-8." if arabic else "Save the word list as UTF-8.") from exc
     lines = text.splitlines()
     if arabic:
         return load_arabic_words(lines)
@@ -67,8 +72,7 @@ class View:
             return self.image
         overlay = WordOverlay(selected=index if index >= 0 else None)
         overlay.path_index = path_index
-        frame = overlay.draw(self.diagnostics.frame, self.geometry,
-                             self.diagnostics.timings["Tracker"][0], mirror=mirror)
+        frame = overlay.draw(self.diagnostics.frame, self.geometry, mirror=mirror)
         return image_copy(frame)
 
 
@@ -150,7 +154,7 @@ class Worker(QThread):
             metrics = tracker.step(frame)
             rendering = perf_counter()
             mirrored = self.mirror.is_set()
-            output = overlay.draw(frame, tracker, metrics["ms"], mirror=mirrored)
+            output = overlay.draw(frame, tracker, mirror=mirrored)
             render_ms = (perf_counter() - rendering) * 1000
             diagnostics = recorder.snapshot(frame, tracker, metrics, read_ms, render_ms)
             image = image_copy(output)

@@ -1,0 +1,8 @@
+# Portable builds only. Qt owns the display, so no second copy of Qt via cv2.
+pyinstaller>=6.10,<7
+numpy>=1.26,<2.3
+opencv-python-headless>=4.10,<5
+matplotlib>=3.9,<3.11
+pillow>=10
+PySide6-Essentials>=6.8,<6.10
+PySide6-Addons>=6.8,<6.10; sys_platform == "win32"
